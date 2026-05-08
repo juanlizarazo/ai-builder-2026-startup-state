@@ -1,111 +1,139 @@
 <div class="intake-page">
-  <div class="intake-header">
-    <div class="intake-eyebrow">Startup State &nbsp;·&nbsp; Founder Briefing</div>
-    <h1 class="intake-title">Tell us about your startup.</h1>
-    <p class="intake-subtitle">60 seconds. We'll surface the programs most relevant to where you are right now.</p>
-  </div>
+  <div class="intake-container">
 
-  <div class="sentence-builder">
-    <!-- Stage -->
-    <div class="sentence-line">
-      <span class="sentence-text">I'm a</span>
-      <button
-        class="token-btn"
-        [class.filled]="selectedStage"
-        (click)="openPicker('stage')">
-        {{ selectedStage || 'stage' }}
-      </button>
-      <span class="sentence-text">startup,</span>
+    <div class="intake-header">
+      <div class="intake-eyebrow">Startup State &nbsp;·&nbsp; Founder Briefing</div>
+      <h1 class="intake-title">Tell us about your startup.</h1>
+      <p class="intake-subtitle">60 seconds. We'll surface the programs most relevant to where you are right now.</p>
     </div>
 
-    <!-- Industries -->
-    <div class="sentence-line">
-      <span class="sentence-text">building in the</span>
-      <div class="token-group">
-        @for (industry of selectedIndustries; track industry) {
-          <span class="token-chip">
-            {{ industry }}
-            <button
-              class="remove-chip-btn"
-              (click)="removeIndustry(industry)"
-              [attr.aria-label]="'Remove ' + industry">×</button>
-          </span>
-        }
-        <button class="add-token-btn" (click)="openPicker('industries')">
-          @if (selectedIndustries.length === 0) {
-            <span>sector</span>
-          } @else {
-            <span>+ add</span>
-          }
-        </button>
+    <div class="sentence-builder">
+
+      <!-- Stage -->
+      <div class="sentence-line">
+        <span class="sentence-step">01</span>
+        <div class="sentence-content">
+          <span class="sentence-text">I'm a</span>
+          <button
+            class="token-btn"
+            [class.filled]="selectedStage"
+            (click)="openPicker('stage')">
+            {{ selectedStage || 'stage' }}
+          </button>
+          <span class="sentence-text">startup,</span>
+        </div>
       </div>
-      <span class="sentence-text">space,</span>
-    </div>
 
-    <!-- County -->
-    <div class="sentence-line">
-      <span class="sentence-text">based in</span>
-      <button
-        class="token-btn"
-        [class.filled]="selectedCounty"
-        (click)="openPicker('county')">
-        {{ selectedCounty ? selectedCounty + ' County' : 'county' }}
-      </button>
-    </div>
-
-    <!-- Needs -->
-    <div class="sentence-line">
-      <span class="sentence-text">focused on</span>
-      <div class="token-group">
-        @for (need of selectedNeeds; track need) {
-          <span class="token-chip">
-            {{ need }}
-            <button
-              class="remove-chip-btn"
-              (click)="removeNeed(need)"
-              [attr.aria-label]="'Remove ' + need">×</button>
-          </span>
-        }
-        <button class="add-token-btn" (click)="openPicker('needs')">
-          @if (selectedNeeds.length === 0) {
-            <span>what I need</span>
-          } @else {
-            <span>+ add</span>
-          }
-        </button>
+      <!-- Industries -->
+      <div class="sentence-line">
+        <span class="sentence-step">02</span>
+        <div class="sentence-content">
+          <span class="sentence-text">building in the</span>
+          <div class="token-group">
+            @for (industry of selectedIndustries; track industry) {
+              <span class="token-chip">
+                {{ industry }}
+                <button
+                  class="remove-chip-btn"
+                  (click)="removeIndustry(industry)"
+                  [attr.aria-label]="'Remove ' + industry">×</button>
+              </span>
+            }
+            <button class="add-token-btn" (click)="openPicker('industries')">
+              @if (selectedIndustries.length === 0) {
+                <span>sector</span>
+              } @else {
+                <span>+ add</span>
+              }
+            </button>
+          </div>
+          <span class="sentence-text">space,</span>
+        </div>
       </div>
+
+      <!-- County -->
+      <div class="sentence-line">
+        <span class="sentence-step">03</span>
+        <div class="sentence-content">
+          <span class="sentence-text">based in</span>
+          <button
+            class="token-btn"
+            [class.filled]="selectedCounty"
+            (click)="openPicker('county')">
+            {{ selectedCounty ? selectedCounty + ' County' : 'county' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Needs -->
+      <div class="sentence-line">
+        <span class="sentence-step">04</span>
+        <div class="sentence-content">
+          <span class="sentence-text">focused on</span>
+          <div class="token-group">
+            @for (need of selectedNeeds; track need) {
+              <span class="token-chip">
+                {{ need }}
+                <button
+                  class="remove-chip-btn"
+                  (click)="removeNeed(need)"
+                  [attr.aria-label]="'Remove ' + need">×</button>
+              </span>
+            }
+            <button class="add-token-btn" (click)="openPicker('needs')">
+              @if (selectedNeeds.length === 0) {
+                <span>what I need</span>
+              } @else {
+                <span>+ add</span>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urgency -->
+      <div class="sentence-line">
+        <span class="sentence-step">05</span>
+        <div class="sentence-content">
+          <span class="sentence-text">and moving</span>
+          <button
+            class="token-btn"
+            [class.filled]="selectedUrgency"
+            (click)="openPicker('urgency')">
+            {{ selectedUrgency ? urgencyLabel(selectedUrgency) : 'at my own pace' }}
+          </button>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Urgency -->
-    <div class="sentence-line">
-      <span class="sentence-text">and moving</span>
+    @if (submitError) {
+      <div class="intake-error">
+        <ss-alert-banner [message]="submitError" (dismissed)="submitError = ''"></ss-alert-banner>
+      </div>
+    }
+
+    <div class="intake-actions">
+      <div class="completion-dots">
+        <span class="dot" [class.active]="selectedStage"></span>
+        <span class="dot" [class.active]="selectedIndustries.length > 0"></span>
+        <span class="dot" [class.active]="selectedCounty"></span>
+        <span class="dot" [class.active]="selectedNeeds.length > 0"></span>
+        <span class="dot" [class.active]="selectedUrgency"></span>
+      </div>
       <button
-        class="token-btn"
-        [class.filled]="selectedUrgency"
-        (click)="openPicker('urgency')">
-        {{ selectedUrgency ? urgencyLabel(selectedUrgency) : 'urgency' }}
+        mat-flat-button
+        class="submit-btn"
+        [disabled]="!isComplete || isSubmitting"
+        (click)="onSubmit()">
+        @if (isSubmitting) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          Prepare my briefing →
+        }
       </button>
     </div>
-  </div>
 
-  @if (submitError) {
-    <div class="intake-error">
-      <ss-alert-banner [message]="submitError" (dismissed)="submitError = ''"></ss-alert-banner>
-    </div>
-  }
-
-  <div class="intake-actions">
-    <button
-      mat-flat-button
-      class="submit-btn"
-      [disabled]="!isComplete || isSubmitting"
-      (click)="onSubmit()">
-      @if (isSubmitting) {
-        <mat-spinner diameter="20"></mat-spinner>
-      } @else {
-        Prepare my briefing
-      }
-    </button>
   </div>
 </div>
 
