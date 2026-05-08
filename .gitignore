@@ -18,6 +18,7 @@ yarn-error.log*
 
 # Environment files
 /.env.*
+.envrc
 .idea/
 
 # Root node_modules

@@ -144,6 +144,7 @@ var(--app-theme--border, #e0e0e0)       // Border color (gray)
 
 - `[PKG-01]` Use `--exact` flag when installing packages (no `~` or `^` in versions)
   - Example: `yarn add --exact package-name`
+- `[PKG-02]` Use **yarn** as the package manager (not npm). Use `yarn` for installs and `yarn run` for scripts.
 
 ### Error Handling
 
