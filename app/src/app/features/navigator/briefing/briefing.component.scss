@@ -1,5 +1,5 @@
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -52,11 +52,11 @@
 // ─── Page ─────────────────────────────────────────────────────────────────────
 .briefing-page {
   min-height: 100vh;
-  background: #fff;
+  background: #f9fafb;
 }
 
 .briefing-inner {
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
   padding: 48px 28px 80px;
 }
@@ -68,7 +68,7 @@
   align-items: center;
   padding-bottom: 16px;
   border-bottom: 1px solid #e5e7eb;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   animation: fadeUp 0.35s ease both;
 }
 
@@ -88,7 +88,7 @@
 .brand-pipe { color: #d1d5db; }
 
 .brand-sub {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   color: #9ca3af;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -112,28 +112,28 @@
 
 .briefing-date {
   font-size: 0.68rem;
-  color: #9ca3af;  // was #d1d5db — invisible
+  color: #9ca3af;
 }
 
 // ─── Intro ────────────────────────────────────────────────────────────────────
 .briefing-intro {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   animation: fadeUp 0.35s 0.05s ease both;
 }
 
 .briefing-headline {
   font-family: 'Fraunces', serif;
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 600;
   color: #111827;
-  margin: 0 0 10px 0;
-  line-height: 1.25;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .briefing-subhead {
   font-size: 0.875rem;
-  color: #6b7280;  // was #9ca3af — too light
+  color: #6b7280;
   line-height: 1.65;
   margin: 0;
   max-width: 540px;
@@ -141,9 +141,9 @@
 
 // ─── What we heard ────────────────────────────────────────────────────────────
 .what-we-heard {
-  margin-bottom: 24px;
-  padding: 16px 18px;
-  background: #f9fafb;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   animation: fadeUp 0.35s 0.08s ease both;
@@ -153,15 +153,15 @@
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #9ca3af;  // was #d1d5db — invisible
-  margin: 0 0 12px 0;
+  color: #9ca3af;
+  margin: 0 0 10px 0;
   text-transform: uppercase;
 }
 
 .heard-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .heard-row {
@@ -171,33 +171,33 @@
 }
 
 .heard-label {
-  font-size: 0.62rem;
-  color: #9ca3af;  // was #d1d5db — invisible
+  font-size: 0.6rem;
+  color: #9ca3af;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
-  min-width: 52px;
+  min-width: 50px;
   flex-shrink: 0;
 }
 
 .heard-token {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
+  gap: 5px;
+  padding: 2px 9px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 4px;
   color: #1d4ed8;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
   transition: all 0.15s ease;
 
   .edit-hint {
-    font-size: 0.6rem;
-    opacity: 0.5;
+    font-size: 0.58rem;
+    opacity: 0.45;
     font-weight: 400;
     font-style: italic;
   }
@@ -217,12 +217,12 @@
 }
 
 .heard-tag {
-  padding: 3px 8px;
+  padding: 2px 8px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 4px;
   color: #1d4ed8;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -230,9 +230,9 @@
   background: none;
   border: 1px dashed #d1d5db;
   border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 0.62rem;
-  color: #9ca3af;  // was #d1d5db — invisible
+  padding: 2px 7px;
+  font-size: 0.6rem;
+  color: #9ca3af;
   cursor: pointer;
   font-family: inherit;
   font-style: italic;
@@ -261,29 +261,42 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #374151;  // was #d1d5db — THIS was "YOUR RECOMMENDED RESOURCES" invisible
+  color: #374151;
 }
 
 .bridge-count {
   font-size: 0.72rem;
-  color: #6b7280;  // was #e5e7eb — completely invisible
+  color: #6b7280;
   font-style: italic;
 }
 
 // ─── Tiers ────────────────────────────────────────────────────────────────────
 .briefing-tier {
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
+// Tier header: label left + count badge + full rule
 .tier-eyebrow {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  margin: 0 0 10px 0;
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: 0 0 12px 0;
+
+  .tier-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tier-count {
+    font-size: 0.6rem;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
 
   &::after {
     content: '';
@@ -292,25 +305,37 @@
   }
 
   &.tier-most-relevant {
-    color: #0284c7;
+    .tier-label { color: #0369a1; }
+    .tier-count {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
     &::after { background: #e0f2fe; }
   }
 
   &.tier-worth-knowing {
-    color: #6b7280;  // was #d1d5db — invisible
+    .tier-label { color: #6b7280; }
+    .tier-count {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
     &::after { background: #f3f4f6; }
   }
 
   &.tier-save-for-later {
-    color: #9ca3af;  // was #e5e7eb — invisible
-    &::after { background: #f9fafb; }
+    .tier-label { color: #9ca3af; }
+    .tier-count {
+      background: #f9fafb;
+      color: #9ca3af;
+    }
+    &::after { background: #f3f4f6; }
   }
 }
 
 .resource-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 // ─── Resource card ────────────────────────────────────────────────────────────
@@ -318,9 +343,9 @@
   display: flex;
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
   animation: fadeUp 0.35s ease both;
 
   @for $i from 1 through 8 {
@@ -329,34 +354,47 @@
     }
   }
 
-  &:hover {
-    border-color: #d1d5db;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  }
-
   .card-rule {
-    width: 3px;
+    width: 4px;
     flex-shrink: 0;
   }
 
   .card-body {
     flex: 1;
-    padding: 16px 18px;
+    padding: 20px 22px;
     min-width: 0;
   }
 
+  // Most Relevant — elevated, distinct
   &.card-most-relevant {
     border-color: #bae6fd;
+    box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08), 0 4px 12px rgba(2, 132, 199, 0.05);
 
-    &:hover { border-color: #7dd3fc; }
+    &:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12), 0 8px 24px rgba(2, 132, 199, 0.07);
+    }
+
     .card-rule { background: #0284c7; }
   }
 
   &.card-worth-knowing {
+    &:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
     .card-rule { background: #d1d5db; }
   }
 
   &.card-save-for-later {
+    background: #fafafa;
+
+    &:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
     .card-rule { background: #e5e7eb; }
   }
 }
@@ -366,7 +404,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .card-chip {
@@ -374,11 +412,11 @@
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 3px;
-  font-size: 0.6rem;
-  font-weight: 600;
+  font-size: 0.58rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #6b7280;  // was #9ca3af — slightly stronger
+  color: #6b7280;
 
   &--stage {
     background: #eff6ff;
@@ -389,45 +427,47 @@
 
 .card-title {
   font-family: 'Fraunces', serif;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: #111827;
-  margin: 0 0 6px 0;
-  line-height: 1.35;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
 .card-description {
-  font-size: 0.845rem;
-  color: #4b5563;  // was #6b7280 — stronger
-  line-height: 1.6;
-  margin: 0 0 12px 0;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0 0 14px 0;
 }
 
+// Rationale — the most important secondary content, treat it that way
 .card-rationale {
-  margin: 0 0 14px 0;
-  padding: 8px 12px;
+  margin: 0 0 16px 0;
+  padding: 12px 14px;
   background: #f0f9ff;
-  border-left: 2px solid #0284c7;
-  border-radius: 0 4px 4px 0;
+  border-left: 3px solid #0284c7;
+  border-radius: 0 6px 6px 0;
 }
 
 .rationale-label {
   display: block;
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #0284c7;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .rationale-text {
-  font-size: 0.845rem;
-  color: #374151;  // was #374151 — good, keep
-  line-height: 1.55;
+  font-size: 0.95rem;  // was 0.845rem — this is the main fix
+  color: #1e3a5f;
+  line-height: 1.6;
   margin: 0;
   font-style: italic;
+  font-weight: 400;
 }
 
 // ─── Card actions ─────────────────────────────────────────────────────────────
@@ -438,13 +478,13 @@
   a[mat-flat-button] {
     background: #111827 !important;
     color: #fff !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
     font-size: 0.75rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.03em !important;
-    height: 28px !important;
-    line-height: 28px !important;
-    padding: 0 12px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    padding: 0 14px !important;
     transition: background 0.15s ease !important;
 
     &:hover { background: #1f2937 !important; }
@@ -453,13 +493,12 @@
   a[mat-stroked-button] {
     color: #6b7280 !important;
     border-color: #d1d5db !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
     font-size: 0.75rem !important;
     font-weight: 600 !important;
-    letter-spacing: 0.03em !important;
-    height: 28px !important;
-    line-height: 28px !important;
-    padding: 0 12px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    padding: 0 14px !important;
     transition: all 0.15s ease !important;
 
     &:hover {
@@ -496,7 +535,7 @@
 
   &:hover {
     border-color: #0284c7;
-    color: #0284c7;
+    color: #0369a1;
     background: #f0f9ff;
   }
 
@@ -528,12 +567,12 @@
   justify-content: center;
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid #e5e7eb;
 
   button[mat-stroked-button] {
-    color: #9ca3af !important;  // was #d1d5db — invisible
+    color: #9ca3af !important;
     border-color: #e5e7eb !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
     font-size: 0.8rem !important;
     transition: all 0.15s ease !important;
 
@@ -560,7 +599,7 @@
 
   .masthead-meta { align-items: flex-start; }
 
-  .briefing-headline { font-size: 1.55rem; }
+  .briefing-headline { font-size: 1.6rem; }
 
   .heard-row {
     flex-direction: column;
@@ -568,7 +607,7 @@
     gap: 5px;
   }
 
-  .card-body { padding: 14px 15px; }
+  .card-body { padding: 16px; }
 
   .recommendations-bridge {
     flex-direction: column;

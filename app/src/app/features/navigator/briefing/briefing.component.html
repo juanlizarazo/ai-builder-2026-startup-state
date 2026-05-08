@@ -109,7 +109,10 @@
     <!-- Most Relevant -->
     @if (mostRelevant.length > 0) {
       <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-most-relevant">MOST RELEVANT</h2>
+        <h2 class="tier-eyebrow tier-most-relevant">
+          <span class="tier-label">Most Relevant</span>
+          <span class="tier-count">{{ mostRelevant.length }}</span>
+        </h2>
         <div class="resource-cards">
           @for (rec of mostRelevant; track rec.resourceId) {
             <div class="resource-card card-most-relevant">
@@ -148,7 +151,10 @@
     <!-- Worth Knowing -->
     @if (worthKnowing.length > 0) {
       <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-worth-knowing">WORTH KNOWING</h2>
+        <h2 class="tier-eyebrow tier-worth-knowing">
+          <span class="tier-label">Worth Knowing</span>
+          <span class="tier-count">{{ worthKnowing.length }}</span>
+        </h2>
         <div class="resource-cards">
           @for (rec of worthKnowing; track rec.resourceId) {
             <div class="resource-card card-worth-knowing">
@@ -187,7 +193,10 @@
     <!-- Save for Later -->
     @if (saveForLater.length > 0) {
       <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-save-for-later">SAVE FOR LATER</h2>
+        <h2 class="tier-eyebrow tier-save-for-later">
+          <span class="tier-label">Save for Later</span>
+          <span class="tier-count">{{ saveForLater.length }}</span>
+        </h2>
         <div class="resource-cards">
           @for (rec of saveForLater; track rec.resourceId) {
             <div class="resource-card card-save-for-later">
