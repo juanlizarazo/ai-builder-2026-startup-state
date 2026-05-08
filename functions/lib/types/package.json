@@ -1,0 +1,6 @@
+{
+  "name": "@startup-state/api-types",
+  "version": "1.0.0",
+  "main": "index.d.ts",
+  "types": "index.d.ts"
+}
