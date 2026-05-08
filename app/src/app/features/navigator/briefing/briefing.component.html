@@ -57,9 +57,29 @@
         <span class="brand-pipe">|</span>
         <span class="brand-sub">Founder Briefing</span>
       </div>
-      <div class="masthead-meta">
-        <span class="briefing-number">BRIEFING N°{{ shortId }}</span>
-        <span class="briefing-date">{{ sessionDate }}</span>
+      <div class="masthead-actions">
+        @if (!isOwner) {
+          <span class="read-only-badge">
+            <mat-icon>visibility</mat-icon>
+            Read only
+          </span>
+        }
+        <button class="share-btn" (click)="copyShareLink()" [class.copied]="linkCopied">
+          <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
+          <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
+        </button>
+        @if (isOwner) {
+          <button mat-flat-button class="email-btn" (click)="openEmailPanel()">
+            <div class="btn-content">
+              <mat-icon>mail</mat-icon>
+              <span>Email me this</span>
+            </div>
+          </button>
+        }
+        <div class="masthead-meta">
+          <span class="briefing-number">BRIEFING N°{{ shortId }}</span>
+          <span class="briefing-date">{{ sessionDate }}</span>
+        </div>
       </div>
     </header>
 
@@ -94,7 +114,7 @@
             </div>
             <div class="resource-cards">
               @for (rec of mostRelevant; track rec.resourceId) {
-                <div class="resource-card card-most-relevant">
+                <div class="resource-card card-most-relevant" [id]="'resource-' + rec.resourceId">
                   <div class="card-body">
                     <div class="card-meta-chips">
                       @for (need of rec.resource.needs; track need) {
@@ -132,7 +152,7 @@
             </div>
             <div class="resource-cards">
               @for (rec of worthKnowing; track rec.resourceId) {
-                <div class="resource-card card-worth-knowing">
+                <div class="resource-card card-worth-knowing" [id]="'resource-' + rec.resourceId">
                   <div class="card-body">
                     <div class="card-meta-chips">
                       @for (need of rec.resource.needs; track need) {
@@ -170,7 +190,7 @@
             </div>
             <div class="resource-cards">
               @for (rec of saveForLater; track rec.resourceId) {
-                <div class="resource-card card-save-for-later">
+                <div class="resource-card card-save-for-later" [id]="'resource-' + rec.resourceId">
                   <div class="card-body">
                     <div class="card-meta-chips">
                       @for (need of rec.resource.needs; track need) {
@@ -211,9 +231,11 @@
               <div class="heard-values">
                 <span class="heard-tag">{{ profile.stage }}</span>
               </div>
-              <button class="heard-edit" (click)="openPicker('stage')" aria-label="Edit stage">
-                <mat-icon>edit</mat-icon>
-              </button>
+              @if (isOwner) {
+                <button class="heard-edit" (click)="openPicker('stage')" aria-label="Edit stage">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
             </div>
 
             <div class="heard-row">
@@ -223,9 +245,11 @@
                   <span class="heard-tag">{{ industry }}</span>
                 }
               </div>
-              <button class="heard-edit" (click)="openPicker('industries')" aria-label="Edit sectors">
-                <mat-icon>edit</mat-icon>
-              </button>
+              @if (isOwner) {
+                <button class="heard-edit" (click)="openPicker('industries')" aria-label="Edit sectors">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
             </div>
 
             <div class="heard-row">
@@ -233,9 +257,11 @@
               <div class="heard-values">
                 <span class="heard-tag">{{ profile.county }}</span>
               </div>
-              <button class="heard-edit" (click)="openPicker('county')" aria-label="Edit county">
-                <mat-icon>edit</mat-icon>
-              </button>
+              @if (isOwner) {
+                <button class="heard-edit" (click)="openPicker('county')" aria-label="Edit county">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
             </div>
 
             <div class="heard-row">
@@ -245,9 +271,11 @@
                   <span class="heard-tag">{{ need }}</span>
                 }
               </div>
-              <button class="heard-edit" (click)="openPicker('needs')" aria-label="Edit needs">
-                <mat-icon>edit</mat-icon>
-              </button>
+              @if (isOwner) {
+                <button class="heard-edit" (click)="openPicker('needs')" aria-label="Edit needs">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
             </div>
 
             <div class="heard-row">
@@ -255,9 +283,11 @@
               <div class="heard-values">
                 <span class="heard-tag">{{ urgencyLabel(profile.urgency) }}</span>
               </div>
-              <button class="heard-edit" (click)="openPicker('urgency')" aria-label="Edit pace">
-                <mat-icon>edit</mat-icon>
-              </button>
+              @if (isOwner) {
+                <button class="heard-edit" (click)="openPicker('urgency')" aria-label="Edit pace">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
             </div>
 
           </div>
@@ -268,102 +298,127 @@
     </div>
 
     <footer class="briefing-footer">
-      <button mat-stroked-button routerLink="/intake">Start a new briefing</button>
+      @if (isOwner) {
+        <button mat-stroked-button routerLink="/intake">Start a new briefing</button>
+      } @else {
+        <button mat-flat-button routerLink="/intake">Create your own briefing</button>
+      }
     </footer>
 
   </div>
   </div>
 
-  <!-- Edit pickers -->
-  <ss-side-panel
-    title="Change your stage"
-    [isOpen]="activePicker === 'stage'"
-    (closed)="closePicker()">
-    <div class="picker-options">
-      @for (option of stageOptions; track option) {
-        <button
-          class="picker-option"
-          [class.selected]="profile.stage === option"
-          (click)="selectStage(option)">
-          {{ option }}
-        </button>
-      }
+  <!-- Navigator chat dock (owner only) -->
+  @if (isOwner) {
+    <div class="chat-dock-wrapper">
+      <ss-chat-dock
+        [sessionId]="sessionId"
+        (citationClicked)="scrollToCard($event)"
+      ></ss-chat-dock>
     </div>
-  </ss-side-panel>
+  }
 
-  <ss-side-panel
-    title="Change your sectors"
-    [isOpen]="activePicker === 'industries'"
-    (closed)="closePicker()">
-    <div class="picker-options">
-      @for (option of industryOptions; track option) {
-        <button
-          class="picker-option"
-          [class.selected]="profile.industries.includes(option)"
-          (click)="toggleIndustry(option)">
-          @if (profile.industries.includes(option)) {
-            <span class="check-mark">✓</span>
-          }
-          {{ option }}
-        </button>
-      }
-    </div>
-    <div class="picker-actions">
-      <button mat-flat-button (click)="applyIndustries()">Update briefing</button>
-    </div>
-  </ss-side-panel>
+  <!-- Email briefing panel -->
+  @if (isOwner) {
+    <ss-email-briefing
+      [sessionId]="sessionId"
+      [isOpen]="emailPanelOpen"
+      (closed)="closeEmailPanel()"
+    ></ss-email-briefing>
+  }
 
-  <ss-side-panel
-    title="Change your county"
-    [isOpen]="activePicker === 'county'"
-    (closed)="closePicker()">
-    <div class="picker-options">
-      @for (option of countyOptions; track option) {
-        <button
-          class="picker-option"
-          [class.selected]="profile.county === option"
-          (click)="selectCounty(option)">
-          {{ option }} County
-        </button>
-      }
-    </div>
-  </ss-side-panel>
+  <!-- Edit pickers (owner only) -->
+  @if (isOwner) {
+    <ss-side-panel
+      title="Change your stage"
+      [isOpen]="activePicker === 'stage'"
+      (closed)="closePicker()">
+      <div class="picker-options">
+        @for (option of stageOptions; track option) {
+          <button
+            class="picker-option"
+            [class.selected]="profile.stage === option"
+            (click)="selectStage(option)">
+            {{ option }}
+          </button>
+        }
+      </div>
+    </ss-side-panel>
 
-  <ss-side-panel
-    title="Change your needs"
-    [isOpen]="activePicker === 'needs'"
-    (closed)="closePicker()">
-    <div class="picker-options">
-      @for (option of needsOptions; track option.value) {
-        <button
-          class="picker-option"
-          [class.selected]="profile.needs.includes(option.value)"
-          (click)="toggleNeed(option.value)">
-          @if (profile.needs.includes(option.value)) {
-            <span class="check-mark">✓</span>
-          }
-          {{ option.label }}
-        </button>
-      }
-    </div>
-    <div class="picker-actions">
-      <button mat-flat-button (click)="applyNeeds()">Update briefing</button>
-    </div>
-  </ss-side-panel>
+    <ss-side-panel
+      title="Change your sectors"
+      [isOpen]="activePicker === 'industries'"
+      (closed)="closePicker()">
+      <div class="picker-options">
+        @for (option of industryOptions; track option) {
+          <button
+            class="picker-option"
+            [class.selected]="profile.industries.includes(option)"
+            (click)="toggleIndustry(option)">
+            @if (profile.industries.includes(option)) {
+              <span class="check-mark">✓</span>
+            }
+            {{ option }}
+          </button>
+        }
+      </div>
+      <div class="picker-actions">
+        <button mat-flat-button (click)="applyIndustries()">Update briefing</button>
+      </div>
+    </ss-side-panel>
 
-  <ss-side-panel
-    title="Change your pace"
-    [isOpen]="activePicker === 'urgency'"
-    (closed)="closePicker()">
-    <div class="picker-options">
-      @for (option of urgencyOptions; track option.value) {
-        <button
-          class="picker-option"
-          [class.selected]="profile.urgency === option.value"
-          (click)="selectUrgency(option.value)">
-          {{ option.label }}
-        </button>
-      }
-    </div>
-  </ss-side-panel>
+    <ss-side-panel
+      title="Change your county"
+      [isOpen]="activePicker === 'county'"
+      (closed)="closePicker()">
+      <div class="picker-options">
+        @for (option of countyOptions; track option) {
+          <button
+            class="picker-option"
+            [class.selected]="profile.county === option"
+            (click)="selectCounty(option)">
+            {{ option }} County
+          </button>
+        }
+      </div>
+    </ss-side-panel>
+
+    <ss-side-panel
+      title="Change your needs"
+      [isOpen]="activePicker === 'needs'"
+      (closed)="closePicker()">
+      <div class="picker-options">
+        @for (option of needsOptions; track option.value) {
+          <button
+            class="picker-option"
+            [class.selected]="profile.needs.includes(option.value)"
+            (click)="toggleNeed(option.value)">
+            @if (profile.needs.includes(option.value)) {
+              <span class="check-mark">✓</span>
+            }
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <div class="picker-actions">
+        <button mat-flat-button (click)="applyNeeds()">Update briefing</button>
+      </div>
+    </ss-side-panel>
+
+    <ss-side-panel
+      title="Change your pace"
+      [isOpen]="activePicker === 'urgency'"
+      (closed)="closePicker()">
+      <div class="picker-options">
+        @for (option of urgencyOptions; track option.value) {
+          <button
+            class="picker-option"
+            [class.selected]="profile.urgency === option.value"
+            (click)="selectUrgency(option.value)">
+            {{ option.label }}
+          </button>
+        }
+      </div>
+    </ss-side-panel>
+  }
 }

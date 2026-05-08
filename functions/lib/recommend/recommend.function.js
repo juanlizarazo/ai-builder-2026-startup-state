@@ -42,7 +42,7 @@ const https_1 = require("firebase-functions/v2/https");
 const sdk_1 = __importDefault(require("@anthropic-ai/sdk"));
 const logger = __importStar(require("firebase-functions/logger"));
 exports.recommend = (0, https_1.onCall)({ secrets: ['ANTHROPIC_API_KEY'] }, async (request) => {
-    var _a;
+    var _a, _b, _c;
     if (!((_a = request.auth) === null || _a === void 0 ? void 0 : _a.uid)) {
         throw new https_1.HttpsError('unauthenticated', 'Sign in to get recommendations');
     }
@@ -102,11 +102,15 @@ FOUNDER PROFILE:
 CANDIDATE RESOURCES (${candidates.length} pre-filtered by tag match):
 ${candidateSummaries}
 
-Return a JSON array of exactly 6 objects. Assign tiers: "most-relevant" (2 resources), "worth-knowing" (2 resources), "save-for-later" (2 resources). Write a 1-2 sentence rationale referencing the founder's specific stage, county, or needs.
+Return a JSON object with two fields:
 
-[{"resourceId":"...","tier":"most-relevant","rationale":"..."},...]
+1. "summary": A 2-3 sentence paragraph written directly to the founder. Reference their specific stage, location, industry, and needs. Explain what types of resources were prioritized for them and why. Be direct and personal — this is the first thing they read.
 
-Return ONLY the JSON array.`;
+2. "recommendations": An array of exactly 6 objects. Assign tiers: "most-relevant" (2 resources), "worth-knowing" (2 resources), "save-for-later" (2 resources). Write a 1-2 sentence rationale referencing the founder's specific stage, county, or needs.
+
+{"summary":"...","recommendations":[{"resourceId":"...","tier":"most-relevant","rationale":"..."},...]}
+
+Return ONLY the JSON object.`;
     const message = await anthropic.messages.create({
         model: 'claude-sonnet-4-6',
         max_tokens: 1024,
@@ -116,11 +120,14 @@ Return ONLY the JSON array.`;
     if (responseContent.type !== 'text') {
         throw new https_1.HttpsError('internal', 'Unexpected response format from AI service');
     }
+    let summary;
     let recommendations;
     try {
         const jsonText = responseContent.text.trim();
-        const jsonMatch = jsonText.match(/\[[\s\S]*\]/);
-        recommendations = JSON.parse(jsonMatch ? jsonMatch[0] : jsonText);
+        const jsonMatch = jsonText.match(/\{[\s\S]*\}/);
+        const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : jsonText);
+        summary = (_b = parsed.summary) !== null && _b !== void 0 ? _b : '';
+        recommendations = (_c = parsed.recommendations) !== null && _c !== void 0 ? _c : parsed;
     }
     catch (parseError) {
         logger.error('Failed to parse Claude response', {
@@ -137,6 +144,7 @@ Return ONLY the JSON array.`;
         uid,
         profileSnapshot: profile,
         recommendations,
+        summary,
         createdAt: firestore_1.FieldValue.serverTimestamp()
     });
     await db
@@ -151,6 +159,6 @@ Return ONLY the JSON array.`;
         sessionId: sessionRef.id,
         candidateCount: candidates.length
     });
-    return { sessionId: sessionRef.id, recommendations };
+    return { sessionId: sessionRef.id, summary, recommendations };
 });
 //# sourceMappingURL=recommend.function.js.map

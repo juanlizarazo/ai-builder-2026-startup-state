@@ -163,11 +163,24 @@
   top: 32px;
 }
 
+// ─── Card pulse animation ─────────────────────────────────────────────────────
+@keyframes cardPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+  50%  { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); border-color: #7dd3fc; }
+  100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+}
+
+.resource-card.card-pulse {
+  animation: cardPulse 1.2s ease !important;
+}
+
 // ─── Masthead ─────────────────────────────────────────────────────────────────
 .briefing-masthead {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   padding-bottom: 20px;
   border-bottom: 1px solid #f3f4f6;
   margin-bottom: 48px;
@@ -200,11 +213,99 @@
   font-weight: 600;
 }
 
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.read-only-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+
+  mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+  }
+
+  &.copied {
+    background: rgba(50, 163, 47, 0.08);
+    border-color: #86efac;
+    color: #15803d;
+  }
+}
+
+.email-btn {
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+
+  .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    mat-icon {
+      font-size: 14px !important;
+      width: 14px !important;
+      height: 14px !important;
+    }
+  }
+}
+
 .masthead-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 3px;
+}
+
+.chat-dock-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 100vw - 32px);
+  z-index: 100;
 }
 
 .briefing-number {

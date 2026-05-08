@@ -33,9 +33,17 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.recommend = void 0;
+exports.setAdminRole = exports.sendBriefingEmail = exports.chatSuggestions = exports.chat = exports.recommend = void 0;
 const admin = __importStar(require("firebase-admin"));
 admin.initializeApp();
 var recommend_function_1 = require("./recommend/recommend.function");
 Object.defineProperty(exports, "recommend", { enumerable: true, get: function () { return recommend_function_1.recommend; } });
+var chat_function_1 = require("./ai/chat.function");
+Object.defineProperty(exports, "chat", { enumerable: true, get: function () { return chat_function_1.chat; } });
+var chat_suggestions_function_1 = require("./ai/chat-suggestions.function");
+Object.defineProperty(exports, "chatSuggestions", { enumerable: true, get: function () { return chat_suggestions_function_1.chatSuggestions; } });
+var send_briefing_function_1 = require("./email/send-briefing.function");
+Object.defineProperty(exports, "sendBriefingEmail", { enumerable: true, get: function () { return send_briefing_function_1.sendBriefingEmail; } });
+var set_role_function_1 = require("./admin/set-role.function");
+Object.defineProperty(exports, "setAdminRole", { enumerable: true, get: function () { return set_role_function_1.setAdminRole; } });
 //# sourceMappingURL=index.js.map

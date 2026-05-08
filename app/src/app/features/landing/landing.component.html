@@ -1,1 +1,72 @@
-<h1 class="page-title">Startup State</h1>
+<div class="landing-page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-wordmark">
+        <span class="wordmark-name">Startup State</span>
+        <span class="wordmark-pill">Utah</span>
+      </div>
+
+      <h1 class="hero-headline">Your personal briefing on Utah's startup resources.</h1>
+      <p class="hero-subhead">Answer five questions about your company. We filter 213 programs, funds, and organizations — and give you the six that actually fit.</p>
+
+      @if (briefingsCount > 0) {
+        <div class="counter-badge">
+          <span class="counter-dot"></span>
+          <span class="counter-text">{{ briefingsCount }} briefings prepared</span>
+        </div>
+      }
+
+      <div class="hero-actions">
+        <button mat-flat-button class="cta-primary" (click)="startBriefing()">
+          <div class="btn-content">
+            <mat-icon>auto_awesome</mat-icon>
+            <span>Prepare my briefing</span>
+          </div>
+        </button>
+        <button mat-stroked-button class="cta-secondary" (click)="exploreMap()">
+          <div class="btn-content">
+            <mat-icon>map</mat-icon>
+            <span>Explore the ecosystem</span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What's inside -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>filter_list</mat-icon>
+        </div>
+        <h3 class="feature-title">Filtered for you</h3>
+        <p class="feature-desc">Not a list dump. We match your stage, industry, county, and needs to surface the resources worth your time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>auto_awesome</mat-icon>
+        </div>
+        <h3 class="feature-title">AI-ranked</h3>
+        <p class="feature-desc">Claude reads your profile and ranks candidates — with a reason for each one, written for your specific situation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>bolt</mat-icon>
+        </div>
+        <h3 class="feature-title">60 seconds</h3>
+        <p class="feature-desc">Five sentence-builder tokens. One button. A tailored briefing in under four seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer nudge -->
+  <footer class="landing-footer">
+    <p class="footer-text">Powered by Utah Governor's Office of Economic Opportunity · AI Builder Day 2026</p>
+  </footer>
+
+</div>
