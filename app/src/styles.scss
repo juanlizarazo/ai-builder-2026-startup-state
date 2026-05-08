@@ -12,8 +12,8 @@ $app-theme: mat.define-theme(
         scale: 0
       ),
       typography: (
-        plain-family: 'Mulish, sans-serif',
-        brand-family: 'Mulish, sans-serif'
+        plain-family: 'Inter Tight, sans-serif',
+        brand-family: 'Fraunces, serif'
       )
     )
 );
@@ -29,15 +29,20 @@ body {
 
 body {
   margin: 0;
-  font-family: 'Mulish', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
 
   &.no-scroll {
     overflow: hidden;
   }
 }
 
+html {
+  background-color: var(--app-theme--bg, #FAF8F4);
+}
+
 :root {
-  --app-theme--primary: #15445b;
+  --app-theme--primary: #3B4CCA;
+  --app-theme--bg: #FAF8F4;
   --app-theme--tertiary: #32a32f;
   --app-theme--tertiary-bg: #e8f5e9;
   --app-theme--accent: #d97706;

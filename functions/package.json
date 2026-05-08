@@ -11,20 +11,29 @@
     "logs": "firebase functions:log",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "ingest:resources": "npx ts-node --project tsconfig.json src/ingest/import-resources.ts",
+    "ingest:resources:process": "npx ts-node --project tsconfig.json src/ingest/import-resources-process.ts",
+    "ingest:resources:save": "npx ts-node --project tsconfig.json src/ingest/import-resources-save.ts",
+    "ingest:companies": "npx ts-node --project tsconfig.json src/ingest/import-companies.ts",
+    "ingest:resources:patch-links": "npx ts-node --project tsconfig.json src/ingest/patch-resources-links.ts"
   },
   "engines": {
     "node": "22"
   },
   "main": "lib/index.js",
   "dependencies": {
+    "@anthropic-ai/sdk": "0.53.0",
     "firebase-admin": "13.7.0",
-    "firebase-functions": "6.3.2"
+    "firebase-functions": "6.3.2",
+    "xlsx": "0.18.5"
   },
   "devDependencies": {
     "@startup-state/api-types": "file:./lib/types",
     "@startup-state/firestore-types": "file:./lib/firestore",
     "@types/jest": "30.0.0",
+    "@types/node": "22.15.3",
+    "ts-node": "10.9.2",
     "@typescript-eslint/eslint-plugin": "5.12.1",
     "@typescript-eslint/parser": "5.12.1",
     "eslint": "8.9.0",

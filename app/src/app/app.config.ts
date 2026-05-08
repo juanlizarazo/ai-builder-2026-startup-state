@@ -1,4 +1,4 @@
-import { ApplicationConfig, isDevMode, provideZoneChangeDetection } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, isDevMode, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
@@ -10,6 +10,7 @@ import { routes } from './app.routes';
 import { connectFunctionsEmulator, getFunctions, provideFunctions } from '@angular/fire/functions';
 import { getStorage, provideStorage } from '@angular/fire/storage';
 import { getAnalytics, provideAnalytics } from '@angular/fire/analytics';
+import { AuthService } from '@app/core';
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyD9flWip1oZyLO3STjrPbLoC3dwJRUa9Bc',
@@ -42,6 +43,12 @@ export const appConfig: ApplicationConfig = {
       }
 
       return functions;
-    })
+    }),
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (authService: AuthService) => () => authService.initializeAnonymousAuth(),
+      deps: [AuthService],
+      multi: true
+    }
   ]
 };
