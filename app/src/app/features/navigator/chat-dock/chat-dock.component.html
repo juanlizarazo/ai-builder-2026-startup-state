@@ -1,0 +1,112 @@
+<!-- Chat dock toggle bar -->
+<div class="dock-bar" (click)="toggleOpen()">
+  <div class="dock-bar-left">
+    <div class="dock-icon">
+      <mat-icon>auto_awesome</mat-icon>
+    </div>
+    <div class="dock-labels">
+      <span class="dock-title">Navigator</span>
+      <span class="dock-subtitle">Ask follow-up questions</span>
+    </div>
+  </div>
+  <button class="dock-toggle" mat-icon-button aria-label="Toggle chat">
+    <mat-icon>{{ isOpen ? 'expand_more' : 'expand_less' }}</mat-icon>
+  </button>
+</div>
+
+<!-- Chat panel -->
+@if (isOpen) {
+  <div class="dock-panel">
+    <!-- Messages area -->
+    <div class="dock-messages" #messagesList>
+
+      @if (messages.length === 0) {
+        <!-- Empty state with suggestions -->
+        <div class="dock-empty">
+          <p class="dock-empty-hint">Ask me anything about your briefing or Utah's startup resources.</p>
+          <div class="dock-suggestions">
+            @for (suggestion of suggestions; track suggestion) {
+              <button class="suggestion-chip" (click)="sendSuggestion(suggestion)">
+                {{ suggestion }}
+              </button>
+            }
+          </div>
+        </div>
+      } @else {
+        @for (message of messages; track $index) {
+          <div class="message" [class.message-user]="message.role === 'user'" [class.message-assistant]="message.role === 'assistant'">
+            @if (message.role === 'assistant') {
+              <div class="message-avatar">
+                <mat-icon>auto_awesome</mat-icon>
+              </div>
+            }
+            <div class="message-bubble">
+              @if (message.isTyping && message.segments.length === 0) {
+                <div class="typing-dots">
+                  <span></span><span></span><span></span>
+                </div>
+              } @else {
+                @for (segment of message.segments; track $index) {
+                  @if (segment.type === 'text') {
+                    <span class="message-text">{{ segment.content }}</span>
+                  } @else if (segment.type === 'citation' && segment.resourceId) {
+                    <button class="citation-chip" (click)="onCitationClick(segment.resourceId)">
+                      <mat-icon>article</mat-icon>
+                      View resource
+                    </button>
+                  }
+                }
+                @if (message.isTyping) {
+                  <span class="cursor-blink">|</span>
+                }
+              }
+            </div>
+          </div>
+        }
+      }
+
+      @if (isLoading && messages[messages.length - 1]?.role === 'user') {
+        <div class="message message-assistant">
+          <div class="message-avatar">
+            <mat-icon>auto_awesome</mat-icon>
+          </div>
+          <div class="message-bubble">
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Error banner -->
+    @if (hasError) {
+      <div class="dock-error">{{ hasError }}</div>
+    }
+
+    <!-- Input area -->
+    <div class="dock-input-row">
+      <input
+        class="dock-input"
+        type="text"
+        placeholder="Ask about your briefing…"
+        [(ngModel)]="inputText"
+        (keydown.enter)="sendMessage()"
+        [disabled]="isLoading"
+      />
+      <button
+        class="dock-send"
+        mat-icon-button
+        (click)="sendMessage()"
+        [disabled]="isLoading || !inputText.trim()"
+        aria-label="Send message"
+      >
+        @if (isLoading) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          <mat-icon>send</mat-icon>
+        }
+      </button>
+    </div>
+  </div>
+}

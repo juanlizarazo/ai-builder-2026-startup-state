@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "ai-builder-2026-startup-state"
+  },
+  "targets": {},
+  "etags": {
+    "ai-builder-2026-startup-state": {
+      "extensionInstances": {
+        "firestore-send-email": "cc3391360d6611386cc277e122f6ba74053ad4374ef14fb68d73d0b657adefa4"
+      }
+    }
   }
 }

@@ -9,6 +9,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
+import { ChatDockComponent } from '../chat-dock/chat-dock.component';
 import { NavigatorService } from '../services/navigator.service';
 import {
   INTAKE_STAGE_OPTIONS,
@@ -45,7 +46,8 @@ interface IDisplayRecommendation {
     MatIconModule,
     MatProgressSpinnerModule,
     SidePanelComponent,
-    AlertBannerComponent
+    AlertBannerComponent,
+    ChatDockComponent
   ],
   templateUrl: './briefing.component.html',
   styleUrl: './briefing.component.scss'
@@ -68,6 +70,8 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public shortId = '';
   public sessionDate = '';
   public profile: StartupState.Firestore.Profile.IProfile | null = null;
+  public isOwner = false;
+  public linkCopied = false;
 
   public summary = '';
   public mostRelevant: IDisplayRecommendation[] = [];
@@ -79,6 +83,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
 
   private _preparingInterval?: ReturnType<typeof setInterval>;
   private _routeSub?: Subscription;
+  private _linkCopiedTimeout?: ReturnType<typeof setTimeout>;
 
   public get preparingMessage(): string {
     return PREPARING_MESSAGES[this.preparingMessageIndex];
@@ -104,7 +109,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
   }
 
   public urgencyLabel(urgency: string): string {
-    return this.urgencyOptions.find((o) => o.value === urgency)?.label ?? urgency;
+    return this.urgencyOptions.find((option) => option.value === urgency)?.label ?? urgency;
   }
 
   public openPicker(token: PickerToken): void {
@@ -113,6 +118,46 @@ export class BriefingComponent implements OnInit, OnDestroy {
 
   public closePicker(): void {
     this.activePicker = null;
+  }
+
+  public async copyShareLink(): Promise<void> {
+    const url = window.location.href;
+
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+    }
+
+    this.linkCopied = true;
+
+    if (this._linkCopiedTimeout) {
+      clearTimeout(this._linkCopiedTimeout);
+    }
+
+    this._linkCopiedTimeout = setTimeout(() => {
+      this.linkCopied = false;
+    }, 2000);
+  }
+
+  public scrollToCard(resourceId: string): void {
+    const cardEl = document.getElementById(`resource-${resourceId}`);
+
+    if (!cardEl) {
+      return;
+    }
+
+    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cardEl.classList.add('card-pulse');
+
+    setTimeout(() => {
+      cardEl.classList.remove('card-pulse');
+    }, 1200);
   }
 
   public async selectStage(stage: string): Promise<void> {
@@ -133,7 +178,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
     const current = this.profile.industries;
 
     if (current.includes(industry)) {
-      this.profile = { ...this.profile, industries: current.filter((i) => i !== industry) };
+      this.profile = { ...this.profile, industries: current.filter((item) => item !== industry) };
     } else {
       this.profile = { ...this.profile, industries: [...current, industry] };
     }
@@ -162,7 +207,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
     const current = this.profile.needs;
 
     if (current.includes(need)) {
-      this.profile = { ...this.profile, needs: current.filter((n) => n !== need) };
+      this.profile = { ...this.profile, needs: current.filter((item) => item !== need) };
     } else {
       this.profile = { ...this.profile, needs: [...current, need] };
     }
@@ -201,6 +246,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
       this._clearTimers();
       this.errorMessage = 'Authentication required. Please refresh and try again.';
       this.state = 'error';
+
       return;
     }
 
@@ -225,6 +271,9 @@ export class BriefingComponent implements OnInit, OnDestroy {
       this.shortId = session.id.substring(0, 6).toUpperCase();
       this.profile = session.profileSnapshot;
       this.summary = session.summary ?? '';
+
+      const currentUid = this._auth.currentUser?.uid;
+      this.isOwner = !!currentUid && currentUid === session.uid;
 
       const createdAtTs = session.createdAt as StartupState.Firestore.Timestamp;
       const createdAtDate = createdAtTs?.toDate ? createdAtTs.toDate() : new Date();
@@ -277,6 +326,11 @@ export class BriefingComponent implements OnInit, OnDestroy {
     if (this._preparingInterval) {
       clearInterval(this._preparingInterval);
       this._preparingInterval = undefined;
+    }
+
+    if (this._linkCopiedTimeout) {
+      clearTimeout(this._linkCopiedTimeout);
+      this._linkCopiedTimeout = undefined;
     }
   }
 }

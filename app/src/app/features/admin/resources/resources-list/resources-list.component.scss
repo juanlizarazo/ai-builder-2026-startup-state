@@ -1,1 +1,153 @@
+.admin-list {
+  padding: 32px 24px;
+  max-width: 1100px;
+}
 
+.list-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 240px;
+}
+
+.status-filter {
+  width: 160px;
+}
+
+.list-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.list-count {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.table-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.resources-table {
+  width: 100%;
+
+  th.mat-header-cell {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    background: #fafafa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px 16px;
+  }
+
+  td.mat-cell {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+  }
+
+  tr.mat-row:last-child td {
+    border-bottom: none;
+  }
+}
+
+.resource-row {
+  cursor: pointer;
+  transition: background 0.1s ease;
+
+  &:hover td {
+    background: #f8fafc;
+  }
+}
+
+.cell-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.cell-subtitle {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.stage-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  &.status-published {
+    background: rgba(50, 163, 47, 0.1);
+    color: #15803d;
+  }
+
+  &.status-draft {
+    background: #f3f4f6;
+    color: #9ca3af;
+  }
+}
+
+.industries-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.industry-chip {
+  padding: 2px 7px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+
+  &--more {
+    background: #e5e7eb;
+    color: #9ca3af;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 0;
+  color: #9ca3af;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  p {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+}

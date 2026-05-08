@@ -1,1 +1,163 @@
-<h1 class="page-title">Edit Resource</h1>
+<ss-screen-toolbar
+  [title]="isNew ? 'New Resource' : 'Edit Resource'"
+  (backClick)="goBack()"
+></ss-screen-toolbar>
+
+<div class="edit-container">
+
+  @if (isLoading) {
+    <div class="edit-loading">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="resource-form">
+
+      @if (saveError) {
+        <ss-alert-banner [message]="saveError" (dismissed)="saveError = ''"></ss-alert-banner>
+      }
+
+      <!-- Status toggle -->
+      <div class="status-row">
+        <mat-slide-toggle formControlName="status" [checked]="form.value.status === 'published'" (change)="form.patchValue({ status: $event.checked ? 'published' : 'draft' })">
+          {{ form.value.status === 'published' ? 'Published' : 'Draft' }}
+        </mat-slide-toggle>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Core fields -->
+      <section class="form-section">
+        <h3 class="section-label">Details</h3>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="Program or organization name" />
+          @if (form.controls.title.invalid && form.controls.title.touched) {
+            <mat-error>Title is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="4" placeholder="What does this program do and who is it for?"></textarea>
+          @if (form.controls.description.invalid && form.controls.description.touched) {
+            <mat-error>Description is required</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="two-col">
+          <mat-form-field appearance="outline">
+            <mat-label>Website URL</mat-label>
+            <input matInput formControlName="link" type="url" placeholder="https://..." />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Contact email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="contact@program.org" />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="stage-field">
+          <mat-label>Stage</mat-label>
+          <mat-select formControlName="stage">
+            @for (stage of stageOptions; track stage) {
+              <mat-option [value]="stage">{{ stage }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Industries -->
+      <section class="form-section">
+        <h3 class="section-label">Industries</h3>
+        <div class="checkbox-grid">
+          @for (industry of industryOptions; track industry) {
+            <mat-checkbox
+              [checked]="isIndustrySelected(industry)"
+              (change)="toggleIndustry(industry)"
+            >{{ industry }}</mat-checkbox>
+          }
+        </div>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Locations -->
+      <section class="form-section">
+        <h3 class="section-label">Locations / Counties</h3>
+        <div class="checkbox-grid">
+          <mat-checkbox
+            [checked]="isLocationSelected('Statewide')"
+            (change)="toggleLocation('Statewide')"
+          >Statewide</mat-checkbox>
+          @for (county of countyOptions; track county) {
+            <mat-checkbox
+              [checked]="isLocationSelected(county)"
+              (change)="toggleLocation(county)"
+            >{{ county }} County</mat-checkbox>
+          }
+        </div>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Needs -->
+      <section class="form-section">
+        <h3 class="section-label">Needs</h3>
+        <div class="checkbox-row">
+          @for (need of needsOptions; track need.value) {
+            <mat-checkbox
+              [checked]="isNeedSelected(need.value)"
+              (change)="toggleNeed(need.value)"
+            >{{ need.label }}</mat-checkbox>
+          }
+        </div>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Form actions -->
+      <div class="form-actions">
+        <div class="form-actions-left">
+          @if (!isNew) {
+            <button
+              mat-stroked-button
+              type="button"
+              class="delete-btn"
+              [disabled]="isDeleting || isSubmitting"
+              (click)="openDeleteConfirm()"
+            >
+              @if (isDeleting) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                <ng-container>
+                  <mat-icon>delete</mat-icon>
+                  Delete
+                </ng-container>
+              }
+            </button>
+          }
+        </div>
+
+        <div class="form-actions-right">
+          <button mat-button type="button" [disabled]="isSubmitting" (click)="goBack()">Cancel</button>
+          <button
+            mat-flat-button
+            type="submit"
+            [disabled]="form.invalid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              {{ isNew ? 'Create resource' : 'Save changes' }}
+            }
+          </button>
+        </div>
+      </div>
+
+    </form>
+  }
+
+</div>

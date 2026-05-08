@@ -1,1 +1,228 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
+@keyframes counterPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.landing-page {
+  min-height: 100vh;
+  background: #FAF8F4;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 60px;
+}
+
+.hero-inner {
+  max-width: 640px;
+  width: 100%;
+  animation: fadeUp 0.5s ease both;
+}
+
+.hero-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.wordmark-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.wordmark-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #3B4CCA;
+  background: rgba(59, 76, 202, 0.08);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.hero-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 20px;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+}
+
+.hero-subhead {
+  font-size: 1.05rem;
+  color: #6b7280;
+  line-height: 1.7;
+  margin: 0 0 32px;
+  max-width: 520px;
+}
+
+.counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(50, 163, 47, 0.08);
+  border: 1px solid rgba(50, 163, 47, 0.2);
+  border-radius: 20px;
+  margin-bottom: 28px;
+  animation: counterPulse 2s ease-in-out infinite;
+}
+
+.counter-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #32a32f;
+  animation: dotBlink 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.counter-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #15803d;
+  letter-spacing: 0.02em;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cta-primary {
+  height: 48px !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  padding: 0 24px !important;
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.cta-secondary {
+  height: 48px !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  padding: 0 24px !important;
+  color: #374151 !important;
+  border-color: #d1d5db !important;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ─── Features ─────────────────────────────────────────────────────────────────
+.features {
+  background: #ffffff;
+  border-top: 1px solid #f3f4f6;
+  padding: 56px 24px;
+}
+
+.features-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+
+  @media (max-width: 599.98px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(59, 76, 202, 0.08);
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #3B4CCA;
+  }
+}
+
+.feature-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.feature-desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.7;
+  margin: 0;
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+.landing-footer {
+  padding: 20px 24px;
+  text-align: center;
+  border-top: 1px solid #f3f4f6;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+@media (max-width: 599.98px) {
+  .hero {
+    padding: 48px 18px 40px;
+  }
+
+  .hero-headline {
+    margin-bottom: 16px;
+  }
+
+  .hero-subhead {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+}
