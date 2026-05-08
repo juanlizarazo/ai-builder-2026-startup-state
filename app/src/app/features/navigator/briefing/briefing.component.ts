@@ -10,7 +10,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { ChatDockComponent } from '../chat-dock/chat-dock.component';
-import { EmailBriefingComponent } from '../email-briefing/email-briefing.component';
 import { NavigatorService } from '../services/navigator.service';
 import {
   INTAKE_STAGE_OPTIONS,
@@ -48,8 +47,7 @@ interface IDisplayRecommendation {
     MatProgressSpinnerModule,
     SidePanelComponent,
     AlertBannerComponent,
-    ChatDockComponent,
-    EmailBriefingComponent
+    ChatDockComponent
   ],
   templateUrl: './briefing.component.html',
   styleUrl: './briefing.component.scss'
@@ -74,7 +72,6 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public profile: StartupState.Firestore.Profile.IProfile | null = null;
   public isOwner = false;
   public linkCopied = false;
-  public emailPanelOpen = false;
 
   public summary = '';
   public mostRelevant: IDisplayRecommendation[] = [];
@@ -146,14 +143,6 @@ export class BriefingComponent implements OnInit, OnDestroy {
     this._linkCopiedTimeout = setTimeout(() => {
       this.linkCopied = false;
     }, 2000);
-  }
-
-  public openEmailPanel(): void {
-    this.emailPanelOpen = true;
-  }
-
-  public closeEmailPanel(): void {
-    this.emailPanelOpen = false;
   }
 
   public scrollToCard(resourceId: string): void {

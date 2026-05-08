@@ -68,14 +68,6 @@
           <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
           <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
         </button>
-        @if (isOwner) {
-          <button mat-flat-button class="email-btn" (click)="openEmailPanel()">
-            <div class="btn-content">
-              <mat-icon>mail</mat-icon>
-              <span>Email me this</span>
-            </div>
-          </button>
-        }
         <div class="masthead-meta">
           <span class="briefing-number">BRIEFING N°{{ shortId }}</span>
           <span class="briefing-date">{{ sessionDate }}</span>
@@ -318,14 +310,6 @@
     </div>
   }
 
-  <!-- Email briefing panel -->
-  @if (isOwner) {
-    <ss-email-briefing
-      [sessionId]="sessionId"
-      [isOpen]="emailPanelOpen"
-      (closed)="closeEmailPanel()"
-    ></ss-email-briefing>
-  }
 
   <!-- Edit pickers (owner only) -->
   @if (isOwner) {
