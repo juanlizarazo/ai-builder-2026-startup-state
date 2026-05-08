@@ -2,11 +2,30 @@
 @if (state === 'preparing') {
   <div class="preparing-screen">
     <div class="preparing-content">
-      <div class="preparing-brand">Startup State</div>
-      <div class="preparing-spinner-wrap">
-        <mat-spinner diameter="32"></mat-spinner>
+      <div class="preparing-wordmark" aria-label="Startup State">
+        <span class="preparing-letter" style="--i:0">S</span>
+        <span class="preparing-letter" style="--i:1">t</span>
+        <span class="preparing-letter" style="--i:2">a</span>
+        <span class="preparing-letter" style="--i:3">r</span>
+        <span class="preparing-letter" style="--i:4">t</span>
+        <span class="preparing-letter" style="--i:5">u</span>
+        <span class="preparing-letter" style="--i:6">p</span>
+        <span class="preparing-word-space"></span>
+        <span class="preparing-letter" style="--i:7">S</span>
+        <span class="preparing-letter" style="--i:8">t</span>
+        <span class="preparing-letter" style="--i:9">a</span>
+        <span class="preparing-letter" style="--i:10">t</span>
+        <span class="preparing-letter" style="--i:11">e</span>
       </div>
-      <p class="preparing-message">{{ preparingMessage }}</p>
+      <div class="preparing-track">
+        <div class="preparing-bar"></div>
+      </div>
+      @switch (preparingMessageIndex) {
+        @case (0) { <p class="preparing-message">{{ preparingMessage }}</p> }
+        @case (1) { <p class="preparing-message">{{ preparingMessage }}</p> }
+        @case (2) { <p class="preparing-message">{{ preparingMessage }}</p> }
+        @case (3) { <p class="preparing-message">{{ preparingMessage }}</p> }
+      }
     </div>
   </div>
 }
@@ -14,7 +33,7 @@
 <!-- Loading state -->
 @if (state === 'loading') {
   <div class="loading-screen">
-    <mat-spinner diameter="36"></mat-spinner>
+    <mat-spinner diameter="32"></mat-spinner>
   </div>
 }
 
@@ -31,7 +50,7 @@
   <div class="briefing-page">
   <div class="briefing-inner">
 
-    <!-- Masthead -->
+    <!-- Masthead — full width -->
     <header class="briefing-masthead">
       <div class="masthead-brand">
         <span class="brand-name">Startup State</span>
@@ -44,198 +63,209 @@
       </div>
     </header>
 
-    <!-- Intro -->
-    <section class="briefing-intro">
-      <h1 class="briefing-headline">Your briefing for a {{ profile.stage | lowercase }} startup in {{ profile.county }} County.</h1>
-      <p class="briefing-subhead">We filtered 213 real programs, funds, and organizations from Utah's startup support network and ranked the ones that fit your stage, location, and needs. Everything below is a real resource — a grant, accelerator, lender, or support org.</p>
-    </section>
+    <!-- Two-column body -->
+    <div class="briefing-body">
 
-    <!-- What we heard -->
-    <section class="what-we-heard">
-      <h2 class="section-eyebrow">BASED ON WHAT YOU TOLD US</h2>
-      <div class="heard-grid">
-        <div class="heard-row">
-          <span class="heard-label">Stage</span>
-          <button class="heard-token" (click)="openPicker('stage')">
-            {{ profile.stage }}
-            <span class="edit-hint">edit</span>
-          </button>
-        </div>
+      <!-- Main column -->
+      <div class="briefing-main">
 
-        <div class="heard-row">
-          <span class="heard-label">Sectors</span>
-          <div class="heard-tag-group">
-            @for (industry of profile.industries; track industry) {
-              <span class="heard-tag">{{ industry }}</span>
-            }
-            <button class="heard-edit-btn" (click)="openPicker('industries')">edit</button>
+        <section class="briefing-intro">
+          <h1 class="briefing-headline">Your briefing for a {{ profile.stage | lowercase }} startup in {{ profile.county }} County.</h1>
+        </section>
+
+        <!-- Recommendations section header -->
+        <div class="recommendations-header">
+          <div class="recommendations-title-row">
+            <h2 class="recommendations-title">Your Recommended Resources</h2>
+            <span class="recommendations-count">{{ mostRelevant.length + worthKnowing.length + saveForLater.length }} of 213</span>
           </div>
+          @if (summary) {
+            <p class="recommendations-summary">{{ summary }}</p>
+          }
         </div>
 
-        <div class="heard-row">
-          <span class="heard-label">County</span>
-          <button class="heard-token" (click)="openPicker('county')">
-            {{ profile.county }} County
-            <span class="edit-hint">edit</span>
-          </button>
-        </div>
+        <!-- Most Relevant -->
+        @if (mostRelevant.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-most-relevant">
+              <span class="tier-badge">Most Relevant</span>
+              <span class="tier-count">{{ mostRelevant.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of mostRelevant; track rec.resourceId) {
+                <div class="resource-card card-most-relevant">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @for (need of rec.resource.needs; track need) {
+                        <span class="card-chip">{{ need }}</span>
+                      }
+                      <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                    </div>
+                    <h3 class="card-title">{{ rec.resource.title }}</h3>
+                    <p class="card-description">{{ rec.resource.description }}</p>
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits you</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      @if (rec.resource.link) {
+                        <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">Visit website<mat-icon class="btn-arrow">arrow_forward</mat-icon></a>
+                      } @else if (rec.resource.email) {
+                        <a mat-stroked-button [href]="'mailto:' + rec.resource.email">Get in touch</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
 
-        <div class="heard-row">
-          <span class="heard-label">Needs</span>
-          <div class="heard-tag-group">
-            @for (need of profile.needs; track need) {
-              <span class="heard-tag">{{ need }}</span>
-            }
-            <button class="heard-edit-btn" (click)="openPicker('needs')">edit</button>
+        <!-- Worth Knowing -->
+        @if (worthKnowing.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-worth-knowing">
+              <span class="tier-badge">Worth Knowing</span>
+              <span class="tier-count">{{ worthKnowing.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of worthKnowing; track rec.resourceId) {
+                <div class="resource-card card-worth-knowing">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @for (need of rec.resource.needs; track need) {
+                        <span class="card-chip">{{ need }}</span>
+                      }
+                      <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                    </div>
+                    <h3 class="card-title">{{ rec.resource.title }}</h3>
+                    <p class="card-description">{{ rec.resource.description }}</p>
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits you</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      @if (rec.resource.link) {
+                        <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">Visit website<mat-icon class="btn-arrow">arrow_forward</mat-icon></a>
+                      } @else if (rec.resource.email) {
+                        <a mat-stroked-button [href]="'mailto:' + rec.resource.email">Get in touch</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Save for Later -->
+        @if (saveForLater.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-save-for-later">
+              <span class="tier-badge">Save for Later</span>
+              <span class="tier-count">{{ saveForLater.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of saveForLater; track rec.resourceId) {
+                <div class="resource-card card-save-for-later">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @for (need of rec.resource.needs; track need) {
+                        <span class="card-chip">{{ need }}</span>
+                      }
+                      <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                    </div>
+                    <h3 class="card-title">{{ rec.resource.title }}</h3>
+                    <p class="card-description">{{ rec.resource.description }}</p>
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits you</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      @if (rec.resource.link) {
+                        <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">Visit website<mat-icon class="btn-arrow">arrow_forward</mat-icon></a>
+                      } @else if (rec.resource.email) {
+                        <a mat-stroked-button [href]="'mailto:' + rec.resource.email">Get in touch</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="briefing-sidebar">
+        <div class="what-we-heard">
+          <p class="section-eyebrow">Based on what you told us</p>
+          <div class="heard-grid">
+
+            <div class="heard-row">
+              <span class="heard-label">Stage</span>
+              <div class="heard-values">
+                <span class="heard-tag">{{ profile.stage }}</span>
+              </div>
+              <button class="heard-edit" (click)="openPicker('stage')" aria-label="Edit stage">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Sectors</span>
+              <div class="heard-values">
+                @for (industry of profile.industries; track industry) {
+                  <span class="heard-tag">{{ industry }}</span>
+                }
+              </div>
+              <button class="heard-edit" (click)="openPicker('industries')" aria-label="Edit sectors">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">County</span>
+              <div class="heard-values">
+                <span class="heard-tag">{{ profile.county }}</span>
+              </div>
+              <button class="heard-edit" (click)="openPicker('county')" aria-label="Edit county">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Needs</span>
+              <div class="heard-values">
+                @for (need of profile.needs; track need) {
+                  <span class="heard-tag">{{ need }}</span>
+                }
+              </div>
+              <button class="heard-edit" (click)="openPicker('needs')" aria-label="Edit needs">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Pace</span>
+              <div class="heard-values">
+                <span class="heard-tag">{{ urgencyLabel(profile.urgency) }}</span>
+              </div>
+              <button class="heard-edit" (click)="openPicker('urgency')" aria-label="Edit pace">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+
           </div>
+          <p class="sidebar-context">We filtered 213 real programs, funds, and organizations from Utah's startup network and ranked the ones that fit your profile.</p>
         </div>
+      </aside>
 
-        <div class="heard-row">
-          <span class="heard-label">Pace</span>
-          <button class="heard-token" (click)="openPicker('urgency')">
-            {{ urgencyLabel(profile.urgency) }}
-            <span class="edit-hint">edit</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recommendations section header -->
-    <div class="recommendations-header">
-      <div class="recommendations-title-row">
-        <h2 class="recommendations-title">Your Recommended Resources</h2>
-        <span class="recommendations-count">{{ mostRelevant.length + worthKnowing.length + saveForLater.length }} of 213</span>
-      </div>
-      @if (summary) {
-        <p class="recommendations-summary">{{ summary }}</p>
-      }
     </div>
-
-    <!-- Most Relevant -->
-    @if (mostRelevant.length > 0) {
-      <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-most-relevant">
-          <span class="tier-label">Most Relevant</span>
-          <span class="tier-count">{{ mostRelevant.length }}</span>
-        </h2>
-        <div class="resource-cards">
-          @for (rec of mostRelevant; track rec.resourceId) {
-            <div class="resource-card card-most-relevant">
-              <div class="card-rule"></div>
-              <div class="card-body">
-                <div class="card-meta-chips">
-                  @for (need of rec.resource.needs; track need) {
-                    <span class="card-chip">{{ need }}</span>
-                  }
-                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
-                </div>
-                <h3 class="card-title">{{ rec.resource.title }}</h3>
-                <p class="card-description">{{ rec.resource.description }}</p>
-                <div class="card-rationale">
-                  <span class="rationale-label">Why this fits you</span>
-                  <p class="rationale-text">{{ rec.rationale }}</p>
-                </div>
-                <div class="card-actions">
-                  @if (rec.resource.link) {
-                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Visit website
-                    </a>
-                  } @else if (rec.resource.email) {
-                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
-                      Get in touch
-                    </a>
-                  }
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </section>
-    }
-
-    <!-- Worth Knowing -->
-    @if (worthKnowing.length > 0) {
-      <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-worth-knowing">
-          <span class="tier-label">Worth Knowing</span>
-          <span class="tier-count">{{ worthKnowing.length }}</span>
-        </h2>
-        <div class="resource-cards">
-          @for (rec of worthKnowing; track rec.resourceId) {
-            <div class="resource-card card-worth-knowing">
-              <div class="card-rule"></div>
-              <div class="card-body">
-                <div class="card-meta-chips">
-                  @for (need of rec.resource.needs; track need) {
-                    <span class="card-chip">{{ need }}</span>
-                  }
-                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
-                </div>
-                <h3 class="card-title">{{ rec.resource.title }}</h3>
-                <p class="card-description">{{ rec.resource.description }}</p>
-                <div class="card-rationale">
-                  <span class="rationale-label">Why this fits you</span>
-                  <p class="rationale-text">{{ rec.rationale }}</p>
-                </div>
-                <div class="card-actions">
-                  @if (rec.resource.link) {
-                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Visit website
-                    </a>
-                  } @else if (rec.resource.email) {
-                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
-                      Get in touch
-                    </a>
-                  }
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </section>
-    }
-
-    <!-- Save for Later -->
-    @if (saveForLater.length > 0) {
-      <section class="briefing-tier">
-        <h2 class="tier-eyebrow tier-save-for-later">
-          <span class="tier-label">Save for Later</span>
-          <span class="tier-count">{{ saveForLater.length }}</span>
-        </h2>
-        <div class="resource-cards">
-          @for (rec of saveForLater; track rec.resourceId) {
-            <div class="resource-card card-save-for-later">
-              <div class="card-rule"></div>
-              <div class="card-body">
-                <div class="card-meta-chips">
-                  @for (need of rec.resource.needs; track need) {
-                    <span class="card-chip">{{ need }}</span>
-                  }
-                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
-                </div>
-                <h3 class="card-title">{{ rec.resource.title }}</h3>
-                <p class="card-description">{{ rec.resource.description }}</p>
-                <div class="card-rationale">
-                  <span class="rationale-label">Why this fits you</span>
-                  <p class="rationale-text">{{ rec.rationale }}</p>
-                </div>
-                <div class="card-actions">
-                  @if (rec.resource.link) {
-                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Visit website
-                    </a>
-                  } @else if (rec.resource.email) {
-                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
-                      Get in touch
-                    </a>
-                  }
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </section>
-    }
 
     <footer class="briefing-footer">
       <button mat-stroked-button routerLink="/intake">Start a new briefing</button>
