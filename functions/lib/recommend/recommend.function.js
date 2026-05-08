@@ -37,7 +37,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.recommend = void 0;
-const admin = __importStar(require("firebase-admin"));
+const firestore_1 = require("firebase-admin/firestore");
 const https_1 = require("firebase-functions/v2/https");
 const sdk_1 = __importDefault(require("@anthropic-ai/sdk"));
 const logger = __importStar(require("firebase-functions/logger"));
@@ -51,7 +51,7 @@ exports.recommend = (0, https_1.onCall)({ secrets: ['ANTHROPIC_API_KEY'] }, asyn
     if (profileId !== uid) {
         throw new https_1.HttpsError('permission-denied', 'Can only generate recommendations for your own profile');
     }
-    const db = admin.firestore();
+    const db = (0, firestore_1.getFirestore)();
     const profileSnap = await db.collection('profiles').doc(profileId).get();
     if (!profileSnap.exists) {
         throw new https_1.HttpsError('not-found', 'Profile not found. Please complete the intake form first.');
@@ -137,14 +137,14 @@ Return ONLY the JSON array.`;
         uid,
         profileSnapshot: profile,
         recommendations,
-        createdAt: admin.firestore.FieldValue.serverTimestamp()
+        createdAt: firestore_1.FieldValue.serverTimestamp()
     });
     await db
         .collection('metrics')
         .doc('briefings')
         .set({
-        briefingsCount: admin.firestore.FieldValue.increment(1),
-        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        briefingsCount: firestore_1.FieldValue.increment(1),
+        updatedAt: firestore_1.FieldValue.serverTimestamp()
     }, { merge: true });
     logger.info('Recommend completed', {
         uid,

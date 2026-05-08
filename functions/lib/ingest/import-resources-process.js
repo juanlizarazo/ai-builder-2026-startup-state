@@ -41,7 +41,7 @@ const path = __importStar(require("path"));
 const fs = __importStar(require("fs"));
 const XLSX = __importStar(require("xlsx"));
 const sdk_1 = __importDefault(require("@anthropic-ai/sdk"));
-admin.initializeApp();
+admin.initializeApp({ projectId: 'ai-builder-2026-startup-state' });
 const db = admin.firestore();
 db.settings({ ignoreUndefinedProperties: true });
 const anthropic = new sdk_1.default({ apiKey: process.env['ANTHROPIC_API_KEY'] });
@@ -108,23 +108,28 @@ JSON array only, no explanation.`
     return [];
 }
 async function processRow(row) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
     const title = String((_b = (_a = row['Name']) !== null && _a !== void 0 ? _a : row['Title']) !== null && _b !== void 0 ? _b : '').trim();
     if (!title) {
         return null;
     }
     const description = String((_c = row['Description']) !== null && _c !== void 0 ? _c : '').trim();
-    const link = String((_f = (_e = (_d = row['Link']) !== null && _d !== void 0 ? _d : row['URL']) !== null && _e !== void 0 ? _e : row['Website']) !== null && _f !== void 0 ? _f : '').trim() || null;
-    const email = String((_g = row['Email']) !== null && _g !== void 0 ? _g : '').trim() || null;
-    const industries = splitPipeList(String((_h = row['Industries']) !== null && _h !== void 0 ? _h : ''));
-    const locations = splitPipeList(String((_k = (_j = row['Locations']) !== null && _j !== void 0 ? _j : row['Counties']) !== null && _k !== void 0 ? _k : ''));
-    const communities = splitPipeList(String((_l = row['Communities']) !== null && _l !== void 0 ? _l : ''));
-    const topics = splitPipeList(String((_m = row['Topics']) !== null && _m !== void 0 ? _m : ''));
-    const stage = normalizeStage(String((_o = row['Stage']) !== null && _o !== void 0 ? _o : ''));
+    const link = String((_g = (_f = (_e = (_d = row['link']) !== null && _d !== void 0 ? _d : row['Link']) !== null && _e !== void 0 ? _e : row['URL']) !== null && _f !== void 0 ? _f : row['Website']) !== null && _g !== void 0 ? _g : '').trim() || null;
+    const email = String((_j = (_h = row['email']) !== null && _h !== void 0 ? _h : row['Email']) !== null && _j !== void 0 ? _j : '').trim() || null;
+    const industries = splitPipeList(String((_k = row['Industries']) !== null && _k !== void 0 ? _k : ''));
+    const locations = splitPipeList(String((_m = (_l = row['Locations']) !== null && _l !== void 0 ? _l : row['Counties']) !== null && _m !== void 0 ? _m : ''));
+    const communities = splitPipeList(String((_o = row['Communities']) !== null && _o !== void 0 ? _o : ''));
+    const topics = splitPipeList(String((_p = row['Topics']) !== null && _p !== void 0 ? _p : ''));
+    const stage = normalizeStage(String((_q = row['Stage']) !== null && _q !== void 0 ? _q : ''));
     const needs = await classifyNeeds(title, description, topics);
     return { title, description, link, email, industries, locations, communities, topics, stage, needs, status: 'published' };
 }
 async function verifyConnection() {
+    const expectedProject = 'ai-builder-2026-startup-state';
+    const actualProject = admin.app().options.projectId;
+    if (actualProject !== expectedProject) {
+        throw new Error(`Wrong project! Expected "${expectedProject}" but connected to "${actualProject}". Check your GOOGLE_APPLICATION_CREDENTIALS.`);
+    }
     const testRef = db.collection('_ingest_test').doc('ping');
     await testRef.set({ ts: admin.firestore.FieldValue.serverTimestamp() });
     const snap = await testRef.get();
@@ -132,7 +137,7 @@ async function verifyConnection() {
         throw new Error('Test write succeeded but doc not found — check project config');
     }
     await testRef.delete();
-    console.log(`✅ Firestore connected — project: ${admin.app().options.projectId}`);
+    console.log(`✅ Firestore connected — project: ${actualProject}`);
 }
 async function saveToFirestore(resources) {
     const batch = db.batch();
