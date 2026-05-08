@@ -1,3 +1,20 @@
+// ─── Keyframes ────────────────────────────────────────────────────────────────
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
 // ─── Preparing / loading / error states ───────────────────────────────────────
 .preparing-screen,
 .loading-screen,
@@ -21,10 +38,10 @@
 
 .preparing-brand {
   font-family: 'Fraunces', serif;
-  font-size: 1.1rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #f0c96a;
-  letter-spacing: 0.12em;
+  color: #c8972a;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
@@ -36,48 +53,62 @@
 
 .preparing-message {
   font-family: 'Fraunces', serif;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 300;
-  color: rgba(240, 235, 224, 0.7);
+  color: rgba(240, 235, 224, 0.6);
   font-style: italic;
   margin: 0;
   min-height: 2em;
-  transition: opacity 0.3s ease;
 }
 
 .error-screen {
-  background: #fff;
   gap: 20px;
-  max-width: 480px;
-  margin: 0 auto;
+
+  .error-content {
+    max-width: 420px;
+    width: 100%;
+  }
 }
 
-// ─── Briefing page ────────────────────────────────────────────────────────────
+// ─── Page shell ───────────────────────────────────────────────────────────────
 .briefing-page {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 52px 28px 80px;
-  background: #faf8f4;
   min-height: 100vh;
+  background: #0c1219;
+  padding: 52px 28px 80px;
   position: relative;
+  overflow: hidden;
 
   &::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: #faf8f4;
-    z-index: -1;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -5%, rgba(21, 68, 91, 0.5) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 30% at 90% 95%, rgba(0, 217, 166, 0.06) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
   }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.briefing-inner {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 // ─── Masthead ─────────────────────────────────────────────────────────────────
 .briefing-masthead {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 18px;
-  border-bottom: 3px solid #1a1a1a;
-  margin-bottom: 44px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 48px;
+  animation: fadeUp 0.5s ease both;
 }
 
 .masthead-brand {
@@ -88,22 +119,21 @@
 
 .brand-name {
   font-family: 'Fraunces', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #1a1a1a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f0ebe0;
   letter-spacing: -0.01em;
 }
 
 .brand-pipe {
-  color: #ccc;
-  font-weight: 300;
+  color: rgba(255, 255, 255, 0.15);
 }
 
 .brand-sub {
-  font-size: 0.72rem;
-  color: #999;
+  font-size: 0.65rem;
+  color: rgba(240, 235, 224, 0.35);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   font-weight: 600;
 }
 
@@ -116,66 +146,65 @@
 
 .briefing-number {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #15445b;
+  color: #c8972a;
   letter-spacing: 0.14em;
 }
 
 .briefing-date {
-  font-size: 0.72rem;
-  color: #bbb;
+  font-size: 0.68rem;
+  color: rgba(240, 235, 224, 0.3);
   letter-spacing: 0.03em;
 }
 
 // ─── Intro ────────────────────────────────────────────────────────────────────
 .briefing-intro {
   margin-bottom: 36px;
+  animation: fadeUp 0.5s 0.1s ease both;
 }
 
 .briefing-headline {
   font-family: 'Fraunces', serif;
-  font-size: 2.2rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-size: 2.1rem;
+  font-weight: 500;
+  color: #f0ebe0;
   margin: 0 0 14px 0;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .briefing-subhead {
-  font-size: 0.93rem;
-  color: #777;
-  line-height: 1.65;
+  font-size: 0.875rem;
+  color: rgba(240, 235, 224, 0.45);
+  line-height: 1.7;
   margin: 0;
-  max-width: 580px;
-  border-left: 3px solid #e8e0d0;
-  padding-left: 16px;
+  max-width: 560px;
 }
 
 // ─── What we heard ────────────────────────────────────────────────────────────
 .what-we-heard {
-  margin-bottom: 36px;
-  padding: 22px 24px;
-  background: #fff;
-  border: 1px solid #e8e3da;
+  margin-bottom: 32px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  animation: fadeUp 0.5s 0.15s ease both;
 }
 
 .section-eyebrow {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #bbb;
-  margin: 0 0 18px 0;
+  letter-spacing: 0.2em;
+  color: rgba(240, 235, 224, 0.25);
+  margin: 0 0 16px 0;
   text-transform: uppercase;
 }
 
 .heard-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .heard-row {
@@ -185,12 +214,12 @@
 }
 
 .heard-label {
-  font-size: 0.68rem;
-  color: #bbb;
+  font-size: 0.65rem;
+  color: rgba(240, 235, 224, 0.25);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
-  min-width: 58px;
+  min-width: 56px;
   flex-shrink: 0;
 }
 
@@ -198,32 +227,29 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 12px;
-  background: #f5f0e8;
-  border: 1px solid #e0d8c8;
+  padding: 4px 11px;
+  background: rgba(200, 151, 42, 0.12);
+  border: 1px solid rgba(200, 151, 42, 0.25);
   border-radius: 4px;
-  color: #5a4a2f;
-  font-size: 0.85rem;
+  color: #f0c96a;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
   transition: all 0.18s ease;
 
   .edit-hint {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     opacity: 0.4;
     font-weight: 400;
     font-style: italic;
   }
 
   &:hover {
-    background: #ede7d8;
-    border-color: #c8972a;
-    color: #8a6310;
+    background: rgba(200, 151, 42, 0.2);
+    border-color: rgba(200, 151, 42, 0.5);
 
-    .edit-hint {
-      opacity: 0.9;
-    }
+    .edit-hint { opacity: 0.9; }
   }
 }
 
@@ -235,29 +261,29 @@
 }
 
 .heard-tag {
-  padding: 4px 10px;
-  background: #f5f0e8;
-  border: 1px solid #e0d8c8;
+  padding: 3px 9px;
+  background: rgba(200, 151, 42, 0.12);
+  border: 1px solid rgba(200, 151, 42, 0.25);
   border-radius: 4px;
-  color: #5a4a2f;
-  font-size: 0.82rem;
+  color: #f0c96a;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
 .heard-edit-btn {
   background: none;
-  border: 1px dashed #d0c8b8;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
   border-radius: 4px;
-  padding: 3px 9px;
-  font-size: 0.7rem;
-  color: #bbb;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  color: rgba(240, 235, 224, 0.3);
   cursor: pointer;
   font-family: inherit;
   font-style: italic;
   transition: all 0.18s ease;
 
   &:hover {
-    border-color: #c8972a;
+    border-color: rgba(200, 151, 42, 0.4);
     color: #c8972a;
   }
 }
@@ -268,28 +294,29 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;
-  border-top: 1px solid #e8e3da;
-  border-bottom: 1px solid #e8e3da;
-  margin-bottom: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 32px;
+  animation: fadeUp 0.5s 0.2s ease both;
 }
 
 .bridge-label {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #999;
+  color: rgba(240, 235, 224, 0.3);
 }
 
 .bridge-count {
-  font-size: 0.72rem;
-  color: #bbb;
+  font-size: 0.7rem;
+  color: rgba(240, 235, 224, 0.2);
   font-style: italic;
 }
 
 // ─── Tiers ────────────────────────────────────────────────────────────────────
 .briefing-tier {
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 
 .tier-eyebrow {
@@ -297,7 +324,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  margin: 0 0 14px 0;
+  margin: 0 0 12px 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -309,71 +336,79 @@
   }
 
   &.tier-most-relevant {
-    color: #15445b;
+    color: #00d9a6;
 
-    &::after {
-      background: #15445b;
-      opacity: 0.2;
-    }
+    &::after { background: rgba(0, 217, 166, 0.2); }
   }
 
   &.tier-worth-knowing {
-    color: #888;
+    color: rgba(240, 235, 224, 0.4);
 
-    &::after {
-      background: #ccc;
-    }
+    &::after { background: rgba(255, 255, 255, 0.07); }
   }
 
   &.tier-save-for-later {
-    color: #bbb;
+    color: rgba(240, 235, 224, 0.2);
 
-    &::after {
-      background: #e0e0e0;
-    }
+    &::after { background: rgba(255, 255, 255, 0.04); }
   }
 }
 
 .resource-cards {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
+// ─── Resource card ────────────────────────────────────────────────────────────
 .resource-card {
   display: flex;
-  background: #fff;
-  border: 1px solid #e8e3da;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  animation: fadeUp 0.45s ease both;
+
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.25 + ($i - 1) * 0.07}s;
+    }
+  }
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .card-rule {
-    width: 5px;
+    width: 4px;
     flex-shrink: 0;
   }
 
   .card-body {
     flex: 1;
-    padding: 20px 22px;
+    padding: 18px 20px;
     min-width: 0;
   }
 
-  &.card-most-relevant .card-rule {
-    background: #15445b;
+  &.card-most-relevant {
+    border-color: rgba(0, 217, 166, 0.2);
+
+    &:hover { border-color: rgba(0, 217, 166, 0.35); }
+
+    .card-rule {
+      background: linear-gradient(180deg, #00d9a6 0%, #00b88a 100%);
+      box-shadow: 2px 0 12px rgba(0, 217, 166, 0.4);
+    }
   }
 
   &.card-worth-knowing .card-rule {
-    background: #c0bdb4;
+    background: rgba(240, 235, 224, 0.2);
   }
 
   &.card-save-for-later .card-rule {
-    background: #e0ddd8;
+    background: rgba(240, 235, 224, 0.08);
   }
 }
 
@@ -386,53 +421,53 @@
 }
 
 .card-chip {
-  padding: 2px 8px;
-  background: #f5f2ed;
-  border: 1px solid #e8e3da;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 3px;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #888;
+  letter-spacing: 0.07em;
+  color: rgba(240, 235, 224, 0.4);
 
   &--stage {
-    background: #f0f7f4;
-    border-color: #c8ddd5;
-    color: #3a7a62;
+    background: rgba(0, 217, 166, 0.08);
+    border-color: rgba(0, 217, 166, 0.2);
+    color: rgba(0, 217, 166, 0.7);
   }
 }
 
 .card-title {
   font-family: 'Fraunces', serif;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #f0ebe0;
   margin: 0 0 8px 0;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
 .card-description {
-  font-size: 0.875rem;
-  color: #666;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  color: rgba(240, 235, 224, 0.5);
+  line-height: 1.65;
   margin: 0 0 14px 0;
 }
 
 .card-rationale {
   margin: 0 0 16px 0;
-  padding: 10px 14px;
-  background: #fffcf5;
+  padding: 9px 13px;
+  background: rgba(200, 151, 42, 0.08);
   border-left: 3px solid #c8972a;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 5px 5px 0;
 }
 
 .rationale-label {
   display: block;
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #c8972a;
   margin-bottom: 5px;
@@ -440,19 +475,58 @@
 }
 
 .rationale-text {
-  font-size: 0.875rem;
-  color: #5a4a2f;
+  font-size: 0.845rem;
+  color: rgba(240, 195, 100, 0.75);
   line-height: 1.55;
   margin: 0;
   font-style: italic;
 }
 
+// ─── Card actions — override Material in dark context ─────────────────────────
 .card-actions {
   display: flex;
   gap: 8px;
+
+  a[mat-flat-button] {
+    background: rgba(0, 217, 166, 0.15) !important;
+    color: #00d9a6 !important;
+    border: 1px solid rgba(0, 217, 166, 0.3) !important;
+    border-radius: 5px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 14px !important;
+    transition: background 0.18s ease, border-color 0.18s ease !important;
+
+    &:hover {
+      background: rgba(0, 217, 166, 0.25) !important;
+      border-color: rgba(0, 217, 166, 0.5) !important;
+    }
+  }
+
+  a[mat-stroked-button] {
+    color: rgba(200, 151, 42, 0.8) !important;
+    border-color: rgba(200, 151, 42, 0.3) !important;
+    border-radius: 5px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 14px !important;
+    transition: all 0.18s ease !important;
+
+    &:hover {
+      background: rgba(200, 151, 42, 0.08) !important;
+      border-color: rgba(200, 151, 42, 0.55) !important;
+      color: #c8972a !important;
+    }
+  }
 }
 
-// ─── Picker styles ────────────────────────────────────────────────────────────
+// ─── Picker styles (inside side panels — light surface) ───────────────────────
 .picker-options {
   display: flex;
   flex-direction: column;
@@ -509,20 +583,36 @@
   display: flex;
   justify-content: center;
   margin-top: 56px;
-  padding-top: 32px;
-  border-top: 1px solid #e8e3da;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+  button[mat-stroked-button] {
+    color: rgba(240, 235, 224, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 5px !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.04em !important;
+    transition: all 0.18s ease !important;
+
+    &:hover {
+      color: #f0ebe0 !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+  }
 }
 
 // ─── Responsive ───────────────────────────────────────────────────────────────
 @media (max-width: 599.98px) {
   .briefing-page {
-    padding: 28px 16px 56px;
+    padding: 32px 16px 64px;
   }
 
   .briefing-masthead {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+    margin-bottom: 36px;
   }
 
   .masthead-meta {
@@ -540,7 +630,7 @@
   }
 
   .card-body {
-    padding: 16px;
+    padding: 14px 16px;
   }
 
   .recommendations-bridge {
