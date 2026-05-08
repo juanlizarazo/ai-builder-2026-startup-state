@@ -59,6 +59,7 @@ declare namespace StartupState {
         uid: string;
         profileSnapshot: Profile.IProfile;
         recommendations: IRecommendedResource[];
+        summary?: string;
         createdAt: Timestamp;
       }
     }

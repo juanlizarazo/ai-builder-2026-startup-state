@@ -6,6 +6,7 @@ declare namespace StartupState.API {
     }
     export interface IResponse {
       sessionId: string;
+      summary: string;
       recommendations: Array<{
         resourceId: string;
         tier: 'most-relevant' | 'worth-knowing' | 'save-for-later';

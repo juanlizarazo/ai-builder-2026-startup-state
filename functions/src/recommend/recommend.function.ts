@@ -125,11 +125,15 @@ FOUNDER PROFILE:
 CANDIDATE RESOURCES (${candidates.length} pre-filtered by tag match):
 ${candidateSummaries}
 
-Return a JSON array of exactly 6 objects. Assign tiers: "most-relevant" (2 resources), "worth-knowing" (2 resources), "save-for-later" (2 resources). Write a 1-2 sentence rationale referencing the founder's specific stage, county, or needs.
+Return a JSON object with two fields:
 
-[{"resourceId":"...","tier":"most-relevant","rationale":"..."},...]
+1. "summary": A 2-3 sentence paragraph written directly to the founder. Reference their specific stage, location, industry, and needs. Explain what types of resources were prioritized for them and why. Be direct and personal — this is the first thing they read.
 
-Return ONLY the JSON array.`;
+2. "recommendations": An array of exactly 6 objects. Assign tiers: "most-relevant" (2 resources), "worth-knowing" (2 resources), "save-for-later" (2 resources). Write a 1-2 sentence rationale referencing the founder's specific stage, county, or needs.
+
+{"summary":"...","recommendations":[{"resourceId":"...","tier":"most-relevant","rationale":"..."},...]}
+
+Return ONLY the JSON object.`;
 
   const message = await anthropic.messages.create({
     model: 'claude-sonnet-4-6',
@@ -143,12 +147,16 @@ Return ONLY the JSON array.`;
     throw new HttpsError('internal', 'Unexpected response format from AI service');
   }
 
+  let summary: string;
   let recommendations: IRecommendedResource[];
 
   try {
     const jsonText = responseContent.text.trim();
-    const jsonMatch = jsonText.match(/\[[\s\S]*\]/);
-    recommendations = JSON.parse(jsonMatch ? jsonMatch[0] : jsonText);
+    const jsonMatch = jsonText.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : jsonText);
+
+    summary = parsed.summary ?? '';
+    recommendations = parsed.recommendations ?? parsed;
   } catch (parseError) {
     logger.error('Failed to parse Claude response', {
       response: responseContent.text,
@@ -167,6 +175,7 @@ Return ONLY the JSON array.`;
     uid,
     profileSnapshot: profile,
     recommendations,
+    summary,
     createdAt: FieldValue.serverTimestamp()
   });
 
@@ -187,5 +196,5 @@ Return ONLY the JSON array.`;
     candidateCount: candidates.length
   });
 
-  return { sessionId: sessionRef.id, recommendations };
+  return { sessionId: sessionRef.id, summary, recommendations };
 });

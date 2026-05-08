@@ -100,10 +100,15 @@
       </div>
     </section>
 
-    <!-- Recommendations bridge -->
-    <div class="recommendations-bridge">
-      <span class="bridge-label">YOUR RECOMMENDED RESOURCES</span>
-      <span class="bridge-count">{{ mostRelevant.length + worthKnowing.length + saveForLater.length }} of 213 matched to your profile</span>
+    <!-- Recommendations section header -->
+    <div class="recommendations-header">
+      <div class="recommendations-title-row">
+        <h2 class="recommendations-title">Your Recommended Resources</h2>
+        <span class="recommendations-count">{{ mostRelevant.length + worthKnowing.length + saveForLater.length }} of 213</span>
+      </div>
+      @if (summary) {
+        <p class="recommendations-summary">{{ summary }}</p>
+      }
     </div>
 
     <!-- Most Relevant -->

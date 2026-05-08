@@ -69,6 +69,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public sessionDate = '';
   public profile: StartupState.Firestore.Profile.IProfile | null = null;
 
+  public summary = '';
   public mostRelevant: IDisplayRecommendation[] = [];
   public worthKnowing: IDisplayRecommendation[] = [];
   public saveForLater: IDisplayRecommendation[] = [];
@@ -223,6 +224,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
       this.sessionId = session.id;
       this.shortId = session.id.substring(0, 6).toUpperCase();
       this.profile = session.profileSnapshot;
+      this.summary = session.summary ?? '';
 
       const createdAtTs = session.createdAt as StartupState.Firestore.Timestamp;
       const createdAtDate = createdAtTs?.toDate ? createdAtTs.toDate() : new Date();

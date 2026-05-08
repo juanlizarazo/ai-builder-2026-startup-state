@@ -54,6 +54,7 @@ declare namespace StartupState.Firestore {
       uid: string;
       profileSnapshot: Profile.IProfile;
       recommendations: IRecommendedResource[];
+      summary?: string;
       createdAt: Timestamp | FieldValue;
     }
   }
