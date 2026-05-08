@@ -33,6 +33,9 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.recommend = void 0;
 const admin = __importStar(require("firebase-admin"));
 admin.initializeApp();
+var recommend_function_1 = require("./recommend/recommend.function");
+Object.defineProperty(exports, "recommend", { enumerable: true, get: function () { return recommend_function_1.recommend; } });
 //# sourceMappingURL=index.js.map

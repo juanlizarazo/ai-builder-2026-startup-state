@@ -1,1 +1,285 @@
-<h1 class="page-title">Your briefing</h1>
+<!-- Preparing state -->
+@if (state === 'preparing') {
+  <div class="preparing-screen">
+    <div class="preparing-content">
+      <div class="preparing-brand">Startup State</div>
+      <mat-spinner diameter="36"></mat-spinner>
+      <p class="preparing-message">{{ preparingMessage }}</p>
+    </div>
+  </div>
+}
+
+<!-- Loading state -->
+@if (state === 'loading') {
+  <div class="loading-screen">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+}
+
+<!-- Error state -->
+@if (state === 'error') {
+  <div class="error-screen">
+    <ss-alert-banner [message]="errorMessage"></ss-alert-banner>
+    <button mat-flat-button routerLink="/intake">Start over</button>
+  </div>
+}
+
+<!-- Ready state -->
+@if (state === 'ready' && profile) {
+  <div class="briefing-page">
+
+    <!-- Masthead -->
+    <header class="briefing-masthead">
+      <div class="masthead-brand">
+        <span class="brand-name">Startup State</span>
+        <span class="brand-pipe">|</span>
+        <span class="brand-sub">Founder Briefing</span>
+      </div>
+      <div class="masthead-meta">
+        <span class="briefing-number">BRIEFING N°{{ shortId }}</span>
+        <span class="briefing-date">{{ sessionDate }}</span>
+      </div>
+    </header>
+
+    <!-- What we heard -->
+    <section class="what-we-heard">
+      <h2 class="section-eyebrow">WHAT WE HEARD</h2>
+      <div class="heard-grid">
+        <div class="heard-row">
+          <span class="heard-label">Stage</span>
+          <button class="heard-token" (click)="openPicker('stage')">
+            {{ profile.stage }}
+            <span class="edit-hint">edit</span>
+          </button>
+        </div>
+
+        <div class="heard-row">
+          <span class="heard-label">Sectors</span>
+          <div class="heard-tag-group">
+            @for (industry of profile.industries; track industry) {
+              <span class="heard-tag">{{ industry }}</span>
+            }
+            <button class="heard-edit-btn" (click)="openPicker('industries')">edit</button>
+          </div>
+        </div>
+
+        <div class="heard-row">
+          <span class="heard-label">County</span>
+          <button class="heard-token" (click)="openPicker('county')">
+            {{ profile.county }} County
+            <span class="edit-hint">edit</span>
+          </button>
+        </div>
+
+        <div class="heard-row">
+          <span class="heard-label">Needs</span>
+          <div class="heard-tag-group">
+            @for (need of profile.needs; track need) {
+              <span class="heard-tag">{{ need }}</span>
+            }
+            <button class="heard-edit-btn" (click)="openPicker('needs')">edit</button>
+          </div>
+        </div>
+
+        <div class="heard-row">
+          <span class="heard-label">Pace</span>
+          <button class="heard-token" (click)="openPicker('urgency')">
+            {{ urgencyLabel(profile.urgency) }}
+            <span class="edit-hint">edit</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Most Relevant -->
+    @if (mostRelevant.length > 0) {
+      <section class="briefing-tier">
+        <h2 class="tier-eyebrow tier-most-relevant">MOST RELEVANT</h2>
+        <div class="resource-cards">
+          @for (rec of mostRelevant; track rec.resourceId) {
+            <div class="resource-card card-most-relevant">
+              <div class="card-rule"></div>
+              <div class="card-body">
+                <span class="card-eyebrow">MOST RELEVANT</span>
+                <h3 class="card-title">{{ rec.resource.title }}</h3>
+                <p class="card-description">{{ rec.resource.description }}</p>
+                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-actions">
+                  @if (rec.resource.link) {
+                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
+                      Learn more
+                    </a>
+                  } @else if (rec.resource.email) {
+                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
+                      Get in touch
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Worth Knowing -->
+    @if (worthKnowing.length > 0) {
+      <section class="briefing-tier">
+        <h2 class="tier-eyebrow tier-worth-knowing">WORTH KNOWING</h2>
+        <div class="resource-cards">
+          @for (rec of worthKnowing; track rec.resourceId) {
+            <div class="resource-card card-worth-knowing">
+              <div class="card-rule"></div>
+              <div class="card-body">
+                <span class="card-eyebrow">WORTH KNOWING</span>
+                <h3 class="card-title">{{ rec.resource.title }}</h3>
+                <p class="card-description">{{ rec.resource.description }}</p>
+                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-actions">
+                  @if (rec.resource.link) {
+                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
+                      Learn more
+                    </a>
+                  } @else if (rec.resource.email) {
+                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
+                      Get in touch
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Save for Later -->
+    @if (saveForLater.length > 0) {
+      <section class="briefing-tier">
+        <h2 class="tier-eyebrow tier-save-for-later">SAVE FOR LATER</h2>
+        <div class="resource-cards">
+          @for (rec of saveForLater; track rec.resourceId) {
+            <div class="resource-card card-save-for-later">
+              <div class="card-rule"></div>
+              <div class="card-body">
+                <span class="card-eyebrow">SAVE FOR LATER</span>
+                <h3 class="card-title">{{ rec.resource.title }}</h3>
+                <p class="card-description">{{ rec.resource.description }}</p>
+                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-actions">
+                  @if (rec.resource.link) {
+                    <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
+                      Learn more
+                    </a>
+                  } @else if (rec.resource.email) {
+                    <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
+                      Get in touch
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <footer class="briefing-footer">
+      <button mat-stroked-button routerLink="/intake">Start a new briefing</button>
+    </footer>
+
+  </div>
+
+  <!-- Edit pickers -->
+  <ss-side-panel
+    title="Change your stage"
+    [isOpen]="activePicker === 'stage'"
+    (closed)="closePicker()">
+    <div class="picker-options">
+      @for (option of stageOptions; track option) {
+        <button
+          class="picker-option"
+          [class.selected]="profile.stage === option"
+          (click)="selectStage(option)">
+          {{ option }}
+        </button>
+      }
+    </div>
+  </ss-side-panel>
+
+  <ss-side-panel
+    title="Change your sectors"
+    [isOpen]="activePicker === 'industries'"
+    (closed)="closePicker()">
+    <div class="picker-options">
+      @for (option of industryOptions; track option) {
+        <button
+          class="picker-option"
+          [class.selected]="profile.industries.includes(option)"
+          (click)="toggleIndustry(option)">
+          @if (profile.industries.includes(option)) {
+            <span class="check-mark">✓</span>
+          }
+          {{ option }}
+        </button>
+      }
+    </div>
+    <div class="picker-actions">
+      <button mat-flat-button (click)="applyIndustries()">Update briefing</button>
+    </div>
+  </ss-side-panel>
+
+  <ss-side-panel
+    title="Change your county"
+    [isOpen]="activePicker === 'county'"
+    (closed)="closePicker()">
+    <div class="picker-options">
+      @for (option of countyOptions; track option) {
+        <button
+          class="picker-option"
+          [class.selected]="profile.county === option"
+          (click)="selectCounty(option)">
+          {{ option }} County
+        </button>
+      }
+    </div>
+  </ss-side-panel>
+
+  <ss-side-panel
+    title="Change your needs"
+    [isOpen]="activePicker === 'needs'"
+    (closed)="closePicker()">
+    <div class="picker-options">
+      @for (option of needsOptions; track option.value) {
+        <button
+          class="picker-option"
+          [class.selected]="profile.needs.includes(option.value)"
+          (click)="toggleNeed(option.value)">
+          @if (profile.needs.includes(option.value)) {
+            <span class="check-mark">✓</span>
+          }
+          {{ option.label }}
+        </button>
+      }
+    </div>
+    <div class="picker-actions">
+      <button mat-flat-button (click)="applyNeeds()">Update briefing</button>
+    </div>
+  </ss-side-panel>
+
+  <ss-side-panel
+    title="Change your pace"
+    [isOpen]="activePicker === 'urgency'"
+    (closed)="closePicker()">
+    <div class="picker-options">
+      @for (option of urgencyOptions; track option.value) {
+        <button
+          class="picker-option"
+          [class.selected]="profile.urgency === option.value"
+          (click)="selectUrgency(option.value)">
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </ss-side-panel>
+}
