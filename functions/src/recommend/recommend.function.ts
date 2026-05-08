@@ -1,4 +1,4 @@
-import * as admin from 'firebase-admin';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import Anthropic from '@anthropic-ai/sdk';
 import * as logger from 'firebase-functions/logger';
@@ -48,7 +48,7 @@ export const recommend = onCall<
     throw new HttpsError('permission-denied', 'Can only generate recommendations for your own profile');
   }
 
-  const db = admin.firestore();
+  const db = getFirestore();
 
   const profileSnap = await db.collection('profiles').doc(profileId).get();
 
@@ -167,7 +167,7 @@ Return ONLY the JSON array.`;
     uid,
     profileSnapshot: profile,
     recommendations,
-    createdAt: admin.firestore.FieldValue.serverTimestamp()
+    createdAt: FieldValue.serverTimestamp()
   });
 
   await db
@@ -175,8 +175,8 @@ Return ONLY the JSON array.`;
     .doc('briefings')
     .set(
       {
-        briefingsCount: admin.firestore.FieldValue.increment(1),
-        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        briefingsCount: FieldValue.increment(1),
+        updatedAt: FieldValue.serverTimestamp()
       },
       { merge: true }
     );

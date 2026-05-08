@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { LowerCasePipe } from '@angular/common';
+import { Subscription } from 'rxjs';
 import { Auth } from '@angular/fire/auth';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -38,6 +40,7 @@ interface IDisplayRecommendation {
   standalone: true,
   imports: [
     RouterLink,
+    LowerCasePipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
@@ -74,25 +77,29 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public activePicker: PickerToken | null = null;
 
   private _preparingInterval?: ReturnType<typeof setInterval>;
+  private _routeSub?: Subscription;
 
   public get preparingMessage(): string {
     return PREPARING_MESSAGES[this.preparingMessageIndex];
   }
 
-  public async ngOnInit(): Promise<void> {
-    const id = this._route.snapshot.paramMap.get('id');
+  public ngOnInit(): void {
+    this._routeSub = this._route.paramMap.subscribe((params) => {
+      const id = params.get('id');
 
-    if (id === 'new') {
-      await this._runPreparing();
-    } else if (id) {
-      await this._loadSession(id);
-    } else {
-      await this._router.navigate(['/intake']);
-    }
+      if (id === 'new') {
+        this._runPreparing();
+      } else if (id) {
+        this._loadSession(id);
+      } else {
+        this._router.navigate(['/intake']);
+      }
+    });
   }
 
   public ngOnDestroy(): void {
     this._clearTimers();
+    this._routeSub?.unsubscribe();
   }
 
   public urgencyLabel(urgency: string): string {

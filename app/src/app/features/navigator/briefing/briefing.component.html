@@ -3,7 +3,9 @@
   <div class="preparing-screen">
     <div class="preparing-content">
       <div class="preparing-brand">Startup State</div>
-      <mat-spinner diameter="36"></mat-spinner>
+      <div class="preparing-spinner-wrap">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
       <p class="preparing-message">{{ preparingMessage }}</p>
     </div>
   </div>
@@ -12,7 +14,7 @@
 <!-- Loading state -->
 @if (state === 'loading') {
   <div class="loading-screen">
-    <mat-spinner diameter="40"></mat-spinner>
+    <mat-spinner diameter="36"></mat-spinner>
   </div>
 }
 
@@ -41,9 +43,15 @@
       </div>
     </header>
 
+    <!-- Intro -->
+    <section class="briefing-intro">
+      <h1 class="briefing-headline">Your briefing for a {{ profile.stage | lowercase }} startup in {{ profile.county }} County.</h1>
+      <p class="briefing-subhead">We filtered 213 real programs, funds, and organizations from Utah's startup support network and ranked the ones that fit your stage, location, and needs. Everything below is a real resource — a grant, accelerator, lender, or support org.</p>
+    </section>
+
     <!-- What we heard -->
     <section class="what-we-heard">
-      <h2 class="section-eyebrow">WHAT WE HEARD</h2>
+      <h2 class="section-eyebrow">BASED ON WHAT YOU TOLD US</h2>
       <div class="heard-grid">
         <div class="heard-row">
           <span class="heard-label">Stage</span>
@@ -91,6 +99,12 @@
       </div>
     </section>
 
+    <!-- Recommendations bridge -->
+    <div class="recommendations-bridge">
+      <span class="bridge-label">YOUR RECOMMENDED RESOURCES</span>
+      <span class="bridge-count">{{ mostRelevant.length + worthKnowing.length + saveForLater.length }} of 213 matched to your profile</span>
+    </div>
+
     <!-- Most Relevant -->
     @if (mostRelevant.length > 0) {
       <section class="briefing-tier">
@@ -100,14 +114,22 @@
             <div class="resource-card card-most-relevant">
               <div class="card-rule"></div>
               <div class="card-body">
-                <span class="card-eyebrow">MOST RELEVANT</span>
+                <div class="card-meta-chips">
+                  @for (need of rec.resource.needs; track need) {
+                    <span class="card-chip">{{ need }}</span>
+                  }
+                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                </div>
                 <h3 class="card-title">{{ rec.resource.title }}</h3>
                 <p class="card-description">{{ rec.resource.description }}</p>
-                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-rationale">
+                  <span class="rationale-label">Why this fits you</span>
+                  <p class="rationale-text">{{ rec.rationale }}</p>
+                </div>
                 <div class="card-actions">
                   @if (rec.resource.link) {
                     <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Learn more
+                      Visit website
                     </a>
                   } @else if (rec.resource.email) {
                     <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
@@ -131,14 +153,22 @@
             <div class="resource-card card-worth-knowing">
               <div class="card-rule"></div>
               <div class="card-body">
-                <span class="card-eyebrow">WORTH KNOWING</span>
+                <div class="card-meta-chips">
+                  @for (need of rec.resource.needs; track need) {
+                    <span class="card-chip">{{ need }}</span>
+                  }
+                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                </div>
                 <h3 class="card-title">{{ rec.resource.title }}</h3>
                 <p class="card-description">{{ rec.resource.description }}</p>
-                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-rationale">
+                  <span class="rationale-label">Why this fits you</span>
+                  <p class="rationale-text">{{ rec.rationale }}</p>
+                </div>
                 <div class="card-actions">
                   @if (rec.resource.link) {
                     <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Learn more
+                      Visit website
                     </a>
                   } @else if (rec.resource.email) {
                     <a mat-stroked-button [href]="'mailto:' + rec.resource.email">
@@ -162,14 +192,22 @@
             <div class="resource-card card-save-for-later">
               <div class="card-rule"></div>
               <div class="card-body">
-                <span class="card-eyebrow">SAVE FOR LATER</span>
+                <div class="card-meta-chips">
+                  @for (need of rec.resource.needs; track need) {
+                    <span class="card-chip">{{ need }}</span>
+                  }
+                  <span class="card-chip card-chip--stage">{{ rec.resource.stage }}</span>
+                </div>
                 <h3 class="card-title">{{ rec.resource.title }}</h3>
                 <p class="card-description">{{ rec.resource.description }}</p>
-                <p class="card-rationale">"{{ rec.rationale }}"</p>
+                <div class="card-rationale">
+                  <span class="rationale-label">Why this fits you</span>
+                  <p class="rationale-text">{{ rec.rationale }}</p>
+                </div>
                 <div class="card-actions">
                   @if (rec.resource.link) {
                     <a mat-flat-button [href]="rec.resource.link" target="_blank" rel="noopener noreferrer">
-                      Learn more
+                      Visit website
                     </a>
                   } @else if (rec.resource.email) {
                     <a mat-stroked-button [href]="'mailto:' + rec.resource.email">

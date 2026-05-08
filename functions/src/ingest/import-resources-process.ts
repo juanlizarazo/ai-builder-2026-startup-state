@@ -108,8 +108,8 @@ async function processRow(row: RawRow): Promise<ProcessedResource | null> {
   }
 
   const description = String(row['Description'] ?? '').trim();
-  const link = String(row['Link'] ?? row['URL'] ?? row['Website'] ?? '').trim() || null;
-  const email = String(row['Email'] ?? '').trim() || null;
+  const link = String(row['link'] ?? row['Link'] ?? row['URL'] ?? row['Website'] ?? '').trim() || null;
+  const email = String(row['email'] ?? row['Email'] ?? '').trim() || null;
   const industries = splitPipeList(String(row['Industries'] ?? ''));
   const locations = splitPipeList(String(row['Locations'] ?? row['Counties'] ?? ''));
   const communities = splitPipeList(String(row['Communities'] ?? ''));

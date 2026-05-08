@@ -15,7 +15,8 @@
     "ingest:resources": "npx ts-node --project tsconfig.json src/ingest/import-resources.ts",
     "ingest:resources:process": "npx ts-node --project tsconfig.json src/ingest/import-resources-process.ts",
     "ingest:resources:save": "npx ts-node --project tsconfig.json src/ingest/import-resources-save.ts",
-    "ingest:companies": "npx ts-node --project tsconfig.json src/ingest/import-companies.ts"
+    "ingest:companies": "npx ts-node --project tsconfig.json src/ingest/import-companies.ts",
+    "ingest:resources:patch-links": "npx ts-node --project tsconfig.json src/ingest/patch-resources-links.ts"
   },
   "engines": {
     "node": "22"
