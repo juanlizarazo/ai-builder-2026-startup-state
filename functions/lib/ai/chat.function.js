@@ -121,7 +121,7 @@ Instructions:
 - Focus on actionable advice for this founder's specific context`;
     const anthropic = new sdk_1.default({ apiKey: process.env['ANTHROPIC_API_KEY'] });
     const message = await anthropic.messages.create({
-        model: 'claude-sonnet-4-6',
+        model: 'claude-haiku-4-5-20251001',
         max_tokens: 1024,
         system: systemPrompt,
         messages: messages
