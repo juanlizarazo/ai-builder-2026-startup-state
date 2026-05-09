@@ -46,6 +46,10 @@ export class CompanyDetailComponent implements OnInit {
   }
 
   public get canClaim(): boolean {
+    if (localStorage.getItem('hackathon_role') === 'admin') {
+      return false;
+    }
+
     return !this.company?.claimedBy && !!this._auth.currentUser && !this._auth.currentUser.isAnonymous;
   }
 

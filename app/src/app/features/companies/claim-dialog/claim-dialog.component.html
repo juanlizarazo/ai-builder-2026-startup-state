@@ -5,8 +5,8 @@
     </div>
     <h2 mat-dialog-title>Check your email</h2>
     <p class="success-body">
-      We sent a verification link to <strong>{{ form.value.claimerEmail }}</strong>.
-      Click it to verify your work email and claim <strong>{{ data.companyName }}</strong>.
+      We sent a verification link to <strong>{{ claimerEmail }}</strong>.
+      Click it to verify and claim <strong>{{ data.companyName }}</strong>.
     </p>
     <p class="success-note">The link expires in 24 hours.</p>
     <div mat-dialog-actions align="end">
@@ -18,7 +18,7 @@
 
   <mat-dialog-content>
     <p class="dialog-intro">
-      Verify your work email to edit this company's listing, add photos, and manage job postings.
+      Claiming as <strong>{{ claimerEmail }}</strong>. Tell us your role at this company.
     </p>
 
     @if (saveError) {
@@ -27,30 +27,10 @@
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" id="claim-form">
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Your name</mat-label>
-        <input matInput formControlName="claimerName" placeholder="Jane Smith" autocomplete="name">
-        @if (form.controls.claimerName.invalid && form.controls.claimerName.touched) {
-          <mat-error>Name is required</mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="full-width">
         <mat-label>Your role</mat-label>
-        <input matInput formControlName="claimerRole" placeholder="Co-founder, CEO, etc.">
+        <input matInput formControlName="claimerRole" placeholder="Co-founder, CEO, Marketing Lead…">
         @if (form.controls.claimerRole.invalid && form.controls.claimerRole.touched) {
           <mat-error>Role is required</mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Work email</mat-label>
-        <input matInput formControlName="claimerEmail" type="email" placeholder="you@yourcompany.com" autocomplete="email">
-        <mat-hint>Use an email matching your company's website domain for instant verification</mat-hint>
-        @if (form.controls.claimerEmail.hasError('required') && form.controls.claimerEmail.touched) {
-          <mat-error>Email is required</mat-error>
-        }
-        @if (form.controls.claimerEmail.hasError('email') && form.controls.claimerEmail.touched) {
-          <mat-error>Enter a valid email address</mat-error>
         }
       </mat-form-field>
     </form>
@@ -62,7 +42,7 @@
       @if (isSubmitting) {
         <mat-spinner diameter="20"></mat-spinner>
       } @else {
-        Send verification email
+        Submit claim
       }
     </button>
   </mat-dialog-actions>
