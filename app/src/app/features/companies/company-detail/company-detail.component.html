@@ -1,15 +1,29 @@
-<div class="company-detail-page">
+<div class="detail-page">
 
-  <ss-screen-toolbar title="{{ company?.name || 'Company' }}" backRoute="/directory">
+  <!-- Toolbar -->
+  <div class="detail-toolbar">
+    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="toolbar-info">
+      @if (company) {
+        <span class="toolbar-title">{{ company.name }}</span>
+        @if (company.city) {
+          <span class="toolbar-count">{{ company.city }} · UT</span>
+        }
+      } @else if (isLoading) {
+        <span class="toolbar-title">Loading…</span>
+      }
+    </div>
     @if (company?.website) {
-      <a mat-stroked-button [href]="company!.website" target="_blank" rel="noopener noreferrer">
+      <a mat-stroked-button class="website-btn" [href]="company!.website" target="_blank" rel="noopener noreferrer">
         <div class="btn-content">
           <mat-icon>open_in_new</mat-icon>
           <span>Website</span>
         </div>
       </a>
     }
-  </ss-screen-toolbar>
+  </div>
 
   <!-- Loading -->
   @if (isLoading) {
@@ -20,124 +34,147 @@
 
   <!-- Error -->
   @if (!isLoading && errorMessage) {
-    <ss-alert-banner [message]="errorMessage"></ss-alert-banner>
+    <div class="error-wrap">
+      <ss-alert-banner [message]="errorMessage"></ss-alert-banner>
+    </div>
   }
 
-  <!-- Company detail -->
+  <!-- Detail -->
   @if (!isLoading && company) {
-    <div class="company-detail">
+    <div class="detail-content">
 
-      <!-- Header -->
-      <div class="detail-header">
-        <div class="detail-chips">
-          @if (company.sector) {
-            <span class="detail-chip detail-chip--sector">{{ company.sector }}</span>
-          }
-          @if (company.stage) {
-            <span class="detail-chip detail-chip--stage">{{ company.stage }}</span>
-          }
+      <!-- Hero -->
+      @if (getStaticMapUrl(company); as mapUrl) {
+        <div class="detail-hero">
           @if (company.isHiring) {
-            <span class="detail-chip detail-chip--hiring">
-              <mat-icon>work</mat-icon>
-              Hiring
-            </span>
-          }
-        </div>
-
-        @if (company.linkedin) {
-          <a class="linkedin-link" [href]="company.linkedin" target="_blank" rel="noopener noreferrer" mat-icon-button aria-label="LinkedIn">
-            <mat-icon>link</mat-icon>
-          </a>
-        }
-      </div>
-
-      <!-- Description -->
-      @if (company.description) {
-        <div class="detail-section">
-          <p class="detail-description">{{ company.description }}</p>
-        </div>
-      }
-
-      <!-- Details grid -->
-      <div class="detail-grid">
-        @if (company.address) {
-          <div class="detail-item">
-            <span class="detail-label">Address</span>
-            <span class="detail-value">{{ company.address }}</span>
-          </div>
-        }
-
-        @if (company.city) {
-          <div class="detail-item">
-            <span class="detail-label">City</span>
-            <span class="detail-value">{{ company.city }}, {{ company.state ?? 'UT' }}</span>
-          </div>
-        }
-
-        @if (company.yearFounded) {
-          <div class="detail-item">
-            <span class="detail-label">Founded</span>
-            <span class="detail-value">{{ company.yearFounded }}</span>
-          </div>
-        }
-
-        @if (company.employeeCount) {
-          <div class="detail-item">
-            <span class="detail-label">Employees</span>
-            <span class="detail-value">{{ company.employeeCount }}</span>
-          </div>
-        }
-
-        @if (company.website) {
-          <div class="detail-item">
-            <span class="detail-label">Website</span>
-            <a class="detail-link" [href]="company.website" target="_blank" rel="noopener noreferrer">
-              {{ company.website }}
-            </a>
-          </div>
-        }
-
-        @if (company.linkedin) {
-          <div class="detail-item">
-            <span class="detail-label">LinkedIn</span>
-            <a class="detail-link" [href]="company.linkedin" target="_blank" rel="noopener noreferrer">
-              View profile
-            </a>
-          </div>
-        }
-      </div>
-
-      <!-- Job postings -->
-      @if (company.isHiring) {
-        <div class="job-postings-section">
-          <h3 class="section-title">Open Roles</h3>
-
-          @if (company.jobPostings.length > 0) {
-            <div class="job-list">
-              @for (posting of company.jobPostings; track posting.title) {
-                <div class="job-posting">
-                  <span class="job-title">{{ posting.title }}</span>
-                  @if (posting.link) {
-                    <a mat-stroked-button [href]="posting.link" target="_blank" rel="noopener noreferrer">Apply</a>
-                  }
-                </div>
-              }
+            <div class="detail-hiring">
+              <span class="detail-hiring-dot"></span>
+              <span>Actively hiring</span>
             </div>
-          } @else {
-            <p class="no-postings-text">This company is hiring — check their website for open roles.</p>
-            @if (company.website) {
-              <a mat-flat-button [href]="company.website" target="_blank" rel="noopener noreferrer">Visit website</a>
-            }
           }
+          <img [src]="mapUrl" [alt]="company.name + ' location'" class="detail-hero-img">
+          <div class="detail-hero-overlay">
+            <h1 class="detail-hero-name">{{ company.name }}</h1>
+            @if (company.city) {
+              <div class="detail-hero-meta">{{ company.city }} · UT</div>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="detail-hero detail-hero--no-img">
+          @if (company.isHiring) {
+            <div class="detail-hiring">
+              <span class="detail-hiring-dot"></span>
+              <span>Actively hiring</span>
+            </div>
+          }
+          <div class="detail-hero-overlay">
+            <h1 class="detail-hero-name">{{ company.name }}</h1>
+            @if (company.city) {
+              <div class="detail-hero-meta">{{ company.city }} · UT</div>
+            }
+          </div>
         </div>
       }
 
-      <!-- Photo gallery placeholder -->
-      <div class="gallery-section">
-        <h3 class="section-title">Photos</h3>
-        <p class="gallery-placeholder">No photos yet. Photos can be added once a company claims its profile.</p>
-      </div>
+      <!-- Body -->
+      <div class="detail-body">
 
+        <!-- Description -->
+        @if (company.description) {
+          <div class="detail-lede">
+            <p>{{ company.description }}</p>
+          </div>
+        }
+
+        <!-- Stats -->
+        @if (company.stage || company.sector || company.employeeCount || company.yearFounded) {
+          <div class="detail-stats">
+            @if (company.stage) {
+              <div class="detail-stat">
+                <div class="stat-label">Stage</div>
+                <div class="stat-value">{{ company.stage }}</div>
+              </div>
+            }
+            @if (company.sector) {
+              <div class="detail-stat">
+                <div class="stat-label">Sector</div>
+                <div class="stat-value">{{ company.sector }}</div>
+              </div>
+            }
+            @if (company.employeeCount) {
+              <div class="detail-stat">
+                <div class="stat-label">Employees</div>
+                <div class="stat-value stat-value--mono">{{ company.employeeCount }}</div>
+              </div>
+            }
+            @if (company.yearFounded) {
+              <div class="detail-stat">
+                <div class="stat-label">Founded</div>
+                <div class="stat-value stat-value--mono">{{ company.yearFounded }}</div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Address -->
+        @if (company.address || company.city) {
+          <div class="detail-address">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ company.address || (company.city + ', ' + (company.state ?? 'UT')) }}</span>
+          </div>
+        }
+
+        <!-- Links -->
+        @if (company.website || company.linkedin) {
+          <div class="detail-links">
+            @if (company.website) {
+              <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="detail-link">
+                <mat-icon>language</mat-icon>
+                <span>Website</span>
+              </a>
+            }
+            @if (company.linkedin) {
+              <a [href]="company.linkedin" target="_blank" rel="noopener noreferrer" class="detail-link">
+                <mat-icon>link</mat-icon>
+                <span>LinkedIn</span>
+              </a>
+            }
+          </div>
+        }
+
+        <!-- Open Roles -->
+        @if (company.isHiring) {
+          <div class="detail-roles">
+            <div class="roles-header">
+              <span class="roles-dot"></span>
+              <span class="roles-title">Open Roles</span>
+            </div>
+
+            @if (company.jobPostings && company.jobPostings.length > 0) {
+              <div class="job-list">
+                @for (posting of company.jobPostings; track posting.title) {
+                  <div class="job-posting">
+                    <span class="job-title">{{ posting.title }}</span>
+                    @if (posting.link) {
+                      <a [href]="posting.link" target="_blank" rel="noopener noreferrer" class="job-apply">Apply →</a>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="no-postings">This company is hiring — check their website for open roles.</p>
+              @if (company.website) {
+                <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="detail-link">
+                  <mat-icon>open_in_new</mat-icon>
+                  <span>Visit website</span>
+                </a>
+              }
+            }
+          </div>
+        }
+
+      </div>
     </div>
   }
 

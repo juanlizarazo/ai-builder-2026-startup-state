@@ -1,24 +1,20 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatDividerModule } from '@angular/material/divider';
 
-import { ScreenToolbarComponent } from '@app/shared/components/screen-toolbar/screen-toolbar.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { CompanyService, ICompanyRecord } from '../services/company.service';
+import { MAPBOX_ACCESS_TOKEN } from '../company.constants';
 
 @Component({
   selector: 'ss-company-detail',
   standalone: true,
   imports: [
-    RouterModule,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    MatDividerModule,
-    ScreenToolbarComponent,
     AlertBannerComponent
   ],
   templateUrl: './company-detail.component.html',
@@ -47,6 +43,18 @@ export class CompanyDetailComponent implements OnInit {
 
   public goBack(): void {
     this._router.navigate(['/directory']);
+  }
+
+  public getStaticMapUrl(company: ICompanyRecord): string | null {
+    if (!company.lat || !company.lng) {
+      return null;
+    }
+
+    const markerColor = company.isHiring ? '4ade80' : 'F5B041';
+    const lng = company.lng.toFixed(6);
+    const lat = company.lat.toFixed(6);
+
+    return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+${markerColor}(${lng},${lat})/${lng},${lat},14,0/800x400@2x?access_token=${MAPBOX_ACCESS_TOKEN}`;
   }
 
   private async _loadCompany(id: string): Promise<void> {
