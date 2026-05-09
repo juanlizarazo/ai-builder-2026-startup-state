@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.setAdminRole = exports.sendBriefingEmail = exports.chatSuggestions = exports.chat = exports.recommendCompanies = exports.recommend = void 0;
+exports.updateCompanyProfile = exports.rejectClaim = exports.approveClaim = exports.verifyCompanyClaim = exports.requestCompanyClaim = exports.setAdminRole = exports.sendBriefingEmail = exports.chatSuggestions = exports.chat = exports.recommendCompanies = exports.recommend = void 0;
 const admin = __importStar(require("firebase-admin"));
 admin.initializeApp();
 var recommend_function_1 = require("./recommend/recommend.function");
@@ -48,4 +48,14 @@ var send_briefing_function_1 = require("./email/send-briefing.function");
 Object.defineProperty(exports, "sendBriefingEmail", { enumerable: true, get: function () { return send_briefing_function_1.sendBriefingEmail; } });
 var set_role_function_1 = require("./admin/set-role.function");
 Object.defineProperty(exports, "setAdminRole", { enumerable: true, get: function () { return set_role_function_1.setAdminRole; } });
+var request_claim_function_1 = require("./claims/request-claim.function");
+Object.defineProperty(exports, "requestCompanyClaim", { enumerable: true, get: function () { return request_claim_function_1.requestCompanyClaim; } });
+var verify_claim_function_1 = require("./claims/verify-claim.function");
+Object.defineProperty(exports, "verifyCompanyClaim", { enumerable: true, get: function () { return verify_claim_function_1.verifyCompanyClaim; } });
+var approve_claim_function_1 = require("./claims/approve-claim.function");
+Object.defineProperty(exports, "approveClaim", { enumerable: true, get: function () { return approve_claim_function_1.approveClaim; } });
+var reject_claim_function_1 = require("./claims/reject-claim.function");
+Object.defineProperty(exports, "rejectClaim", { enumerable: true, get: function () { return reject_claim_function_1.rejectClaim; } });
+var update_company_profile_function_1 = require("./company/update-company-profile.function");
+Object.defineProperty(exports, "updateCompanyProfile", { enumerable: true, get: function () { return update_company_profile_function_1.updateCompanyProfile; } });
 //# sourceMappingURL=index.js.map

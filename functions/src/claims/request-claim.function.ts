@@ -2,6 +2,7 @@ import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import * as crypto from 'crypto';
 import * as logger from 'firebase-functions/logger';
+import { sendEmail } from '../shared/email';
 
 const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
 const TOKEN_TTL_HOURS = 24;
@@ -9,7 +10,7 @@ const TOKEN_TTL_HOURS = 24;
 export const requestCompanyClaim = onCall<
   StartupState.API.RequestCompanyClaim.IRequest,
   Promise<StartupState.API.RequestCompanyClaim.IResponse>
->(async (request) => {
+>({ secrets: ['RESEND_API_KEY'] }, async (request) => {
   if (!request.auth?.uid) {
     throw new HttpsError('unauthenticated', 'Sign in to claim a company');
   }
@@ -102,16 +103,12 @@ export const requestCompanyClaim = onCall<
   });
 
   const verifyUrl = `${BASE_URL}/claim/verify?token=${verificationToken}`;
-  const mailRef = db.collection('mail').doc();
 
-  await mailRef.set({
+  await sendEmail({
     to: claimerEmail,
-    message: {
-      subject: `Verify your claim for ${company['name']} on Startup State`,
-      html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
-      text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
-    },
-    createdAt: FieldValue.serverTimestamp()
+    subject: `Verify your claim for ${company['name']} on Startup State`,
+    html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
+    text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
   });
 
   logger.info('Company claim requested', { uid: request.auth.uid, companyId, claimId: claimRef.id });

@@ -12,6 +12,7 @@ import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { ChatDockComponent } from '../chat-dock/chat-dock.component';
 import { SaveBriefingComponent } from '../save-briefing/save-briefing.component';
+import { EmailBriefingComponent } from '../email-briefing/email-briefing.component';
 import { NavigatorService } from '../services/navigator.service';
 import { AuthService } from '@app/core/services/auth.service';
 import {
@@ -65,7 +66,8 @@ interface IDisplayCompanyRecommendation {
     SidePanelComponent,
     AlertBannerComponent,
     ChatDockComponent,
-    SaveBriefingComponent
+    SaveBriefingComponent,
+    EmailBriefingComponent
   ],
   templateUrl: './briefing.component.html',
   styleUrl: './briefing.component.scss'
@@ -96,6 +98,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public isAnonymous = true;
   public isSaved = false;
   public isSavePanelOpen = false;
+  public isEmailPanelOpen = false;
   public isInvestorSession = false;
 
   public summary = '';

@@ -79,7 +79,7 @@ export class ResourceEditComponent implements OnInit {
 
   public ngOnInit(): void {
     const id = this._route.snapshot.paramMap.get('id');
-    this.isNew = id === 'new';
+    this.isNew = id === null;
 
     if (this.isNew) {
       this.isLoading = false;
@@ -156,13 +156,12 @@ export class ResourceEditComponent implements OnInit {
 
     try {
       if (this.isNew) {
-        const newId = await this._adminService.createResource(formData);
-        await this._router.navigate(['/admin/resources', newId], { replaceUrl: true });
-        this.isNew = false;
-        this.resourceId = newId;
+        await this._adminService.createResource(formData);
       } else {
         await this._adminService.updateResource(this.resourceId, formData);
       }
+
+      await this._router.navigate(['/admin/resources']);
     } catch {
       this.saveError = 'Failed to save resource. Please try again.';
     } finally {

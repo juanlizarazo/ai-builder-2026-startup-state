@@ -37,6 +37,7 @@ exports.sendBriefingEmail = void 0;
 const firestore_1 = require("firebase-admin/firestore");
 const https_1 = require("firebase-functions/v2/https");
 const logger = __importStar(require("firebase-functions/logger"));
+const email_1 = require("../shared/email");
 function renderTierSection(label, recs) {
     if (recs.length === 0) {
         return '';
@@ -64,7 +65,7 @@ function renderTierSection(label, recs) {
         .join('');
     return `<h2 style="font-family:'Georgia',serif;font-size:15px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin:32px 0 14px;">${label}</h2>${cards}`;
 }
-exports.sendBriefingEmail = (0, https_1.onCall)(async (request) => {
+exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] }, async (request) => {
     var _a, _b, _c;
     if (!((_a = request.auth) === null || _a === void 0 ? void 0 : _a.uid)) {
         throw new https_1.HttpsError('unauthenticated', 'Sign in to email your briefing');
@@ -156,17 +157,13 @@ exports.sendBriefingEmail = (0, https_1.onCall)(async (request) => {
 </div>
 </body>
 </html>`;
-    const mailRef = db.collection('mail').doc();
-    await mailRef.set({
+    await (0, email_1.sendEmail)({
         to: toEmail,
-        message: {
-            subject: `Your Startup State Briefing — N°${shortId}`,
-            html: htmlBody,
-            text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
-        },
-        createdAt: firestore_1.FieldValue.serverTimestamp()
+        subject: `Your Startup State Briefing — N°${shortId}`,
+        html: htmlBody,
+        text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
     });
-    logger.info('Briefing email queued', { uid: request.auth.uid, sessionId, toEmail });
+    logger.info('Briefing email sent', { uid: request.auth.uid, sessionId, toEmail });
     return { success: true };
 });
 //# sourceMappingURL=send-briefing.function.js.map

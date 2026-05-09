@@ -1,13 +1,14 @@
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import * as logger from 'firebase-functions/logger';
+import { sendEmail } from '../shared/email';
 
 const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
 
 export const approveClaim = onCall<
   StartupState.API.ApproveClaim.IRequest,
   Promise<StartupState.API.ApproveClaim.IResponse>
->(async (request) => {
+>({ secrets: ['RESEND_API_KEY'] }, async (request) => {
   if (!request.auth?.uid) {
     throw new HttpsError('unauthenticated', 'Authentication required');
   }
@@ -58,16 +59,12 @@ export const approveClaim = onCall<
 
   const companyName = companySnap.exists ? (companySnap.data()!['name'] as string) : 'your company';
   const editUrl = `${BASE_URL}/companies/${claim['companyId']}/edit`;
-  const mailRef = db.collection('mail').doc();
 
-  await mailRef.set({
-    to: claim['claimerEmail'],
-    message: {
-      subject: `You're verified — start editing ${companyName} on Startup State`,
-      html: _renderApprovalEmail(claim['claimerName'] as string, companyName, editUrl),
-      text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
-    },
-    createdAt: FieldValue.serverTimestamp()
+  await sendEmail({
+    to: claim['claimerEmail'] as string,
+    subject: `You're verified — start editing ${companyName} on Startup State`,
+    html: _renderApprovalEmail(claim['claimerName'] as string, companyName, editUrl),
+    text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
   });
 
   logger.info('Claim approved', { claimId, companyId: claim['companyId'], adminUid: request.auth.uid });
