@@ -45,16 +45,17 @@ export class CompanyDetailComponent implements OnInit {
     this._router.navigate(['/directory']);
   }
 
-  public getStaticMapUrl(company: ICompanyRecord): string | null {
-    if (!company.lat || !company.lng) {
-      return null;
+  public getStaticMapUrl(company: ICompanyRecord): string {
+    const markerColor = company.isHiring ? '4ade80' : 'F5B041';
+
+    if (company.lat && company.lng) {
+      const lng = company.lng.toFixed(6);
+      const lat = company.lat.toFixed(6);
+
+      return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+${markerColor}(${lng},${lat})/${lng},${lat},14,0/800x400@2x?access_token=${MAPBOX_ACCESS_TOKEN}`;
     }
 
-    const markerColor = company.isHiring ? '4ade80' : 'F5B041';
-    const lng = company.lng.toFixed(6);
-    const lat = company.lat.toFixed(6);
-
-    return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+${markerColor}(${lng},${lat})/${lng},${lat},14,0/800x400@2x?access_token=${MAPBOX_ACCESS_TOKEN}`;
+    return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/-111.891,40.760,7,0/800x400@2x?access_token=${MAPBOX_ACCESS_TOKEN}`;
   }
 
   private async _loadCompany(id: string): Promise<void> {

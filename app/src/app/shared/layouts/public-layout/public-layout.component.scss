@@ -35,20 +35,27 @@
 
 .sign-in-link {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  color: #ffffff !important;
   letter-spacing: 0;
 
   &:hover {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.8) !important;
   }
 }
 
 .user-btn {
+  color: #ffffff !important;
+  padding: 0 8px;
+  height: 36px !important;
+  flex-shrink: 0;
+}
+
+.user-btn-inner {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.85);
-  padding: 0 8px;
+  white-space: nowrap;
 }
 
 .user-avatar {
@@ -67,7 +74,8 @@
 
 .user-email {
   font-size: 13px;
-  max-width: 160px;
+  font-weight: 500;
+  max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

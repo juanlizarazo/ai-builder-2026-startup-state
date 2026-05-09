@@ -3,8 +3,10 @@
   <div class="nav-actions">
     @if (isAuthenticated) {
       <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
-        <div class="user-avatar">{{ userInitials }}</div>
-        <span class="user-email">{{ userEmail }}</span>
+        <div class="user-btn-inner">
+          <div class="user-avatar">{{ userInitials }}</div>
+          <span class="user-email">{{ userEmail }}</span>
+        </div>
       </button>
       <mat-menu #userMenu="matMenu">
         <button mat-menu-item routerLink="/account/briefings">
@@ -22,4 +24,6 @@
   </div>
 </nav>
 
-<router-outlet></router-outlet>
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
