@@ -10,7 +10,7 @@ Utah's startup ecosystem has world-class resources — free capital, mentorship,
 
 ---
 
-## What We Built
+## What I Built
 
 ### 1. Founder's Navigator
 An AI-powered chat that helps founders find the right state resources in under two minutes. Tell it your situation — pre-seed in Salt Lake, veteran manufacturer in Ogden, rural agribusiness in St. George — and it surfaces exactly what's relevant. No hunting, no scrolling through a library of programs.
@@ -88,6 +88,6 @@ After the briefing loads, Claude Haiku generates 3 context-aware follow-up quest
 
 ## Hackathon Context
 
-Built over a weekend for the **Utah Governor's Office of Economic Development AI Builder Day**. The challenge: build a working prototype of the Startup State platform — a resource navigator and startup map — production-quality enough to go live on `startup.utah.gov` and be shown to international investors.
+Built solo over a weekend by **[Juan Lizarazo](https://juanlizarazo.com)** for the **Utah Governor's Office of Economic Development AI Builder Day**. The challenge: build a working prototype of the Startup State platform — a resource navigator and startup map — production-quality enough to go live on `startup.utah.gov` and be shown to international investors.
 
 Prize: $10,000 cash + potential to go live on the official state website.
