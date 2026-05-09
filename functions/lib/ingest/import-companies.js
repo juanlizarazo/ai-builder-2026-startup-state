@@ -40,16 +40,42 @@ admin.initializeApp();
 const db = admin.firestore();
 const COMPANIES_XLSX = path.resolve(__dirname, '../../../resources/Map Data for Builder Day .xlsx');
 const MAPBOX_TOKEN = process.env['MAPBOX_TOKEN'];
+const VALID_STAGES = [
+    'Pre-Seed', 'Seed', 'Series A', 'Series B', 'Series C', 'Series D+', 'Bootstrapped'
+];
+const BOGUS_EMPLOYEE_SERIAL = 45332;
 function normalizeStage(raw) {
     const trimmed = (raw !== null && raw !== void 0 ? raw : '').trim();
-    if (trimmed === 'Pre-Revenue') {
-        return 'Pre-Revenue';
+    for (const stage of VALID_STAGES) {
+        if (trimmed === stage) {
+            return stage;
+        }
     }
-    if (trimmed === 'Early Stage Growth') {
-        return 'Early Stage Growth';
+    return undefined;
+}
+function normalizeEmployeeCount(raw) {
+    if (raw === undefined || raw === null) {
+        return undefined;
     }
-    if (trimmed === 'Late Stage Growth') {
-        return 'Late Stage Growth';
+    if (typeof raw === 'number' && raw === BOGUS_EMPLOYEE_SERIAL) {
+        return undefined;
+    }
+    const str = String(raw).trim();
+    if (!str || str === String(BOGUS_EMPLOYEE_SERIAL)) {
+        return undefined;
+    }
+    return str || undefined;
+}
+function extractCity(address) {
+    if (!address) {
+        return undefined;
+    }
+    const parts = address.split(',').map((part) => part.trim());
+    if (parts.length >= 3) {
+        return parts[parts.length - 2];
+    }
+    if (parts.length >= 2) {
+        return parts[parts.length - 1].replace(/\s+UT$/i, '').trim();
     }
     return undefined;
 }
@@ -57,7 +83,7 @@ async function geocodeAddress(address) {
     if (!MAPBOX_TOKEN || !address) {
         return undefined;
     }
-    const encoded = encodeURIComponent(`${address}, Utah, USA`);
+    const encoded = encodeURIComponent(address);
     const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encoded}.json?access_token=${MAPBOX_TOKEN}&country=US&limit=1`;
     try {
         const response = await fetch(url);
@@ -73,7 +99,7 @@ async function geocodeAddress(address) {
     return undefined;
 }
 async function run() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
     const workbook = XLSX.readFile(COMPANIES_XLSX);
     const sheetName = workbook.SheetNames[0];
     const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
@@ -84,28 +110,26 @@ async function run() {
     const geoCache = new Map();
     let count = 0;
     for (const row of rows) {
-        const name = String((_b = (_a = row['Company Name']) !== null && _a !== void 0 ? _a : row['Name']) !== null && _b !== void 0 ? _b : '').trim();
+        if (row['Display Type'] !== 'profile') {
+            continue;
+        }
+        const name = String((_b = (_a = row['Startup Name ']) !== null && _a !== void 0 ? _a : row['Name']) !== null && _b !== void 0 ? _b : '').trim();
         if (!name) {
             continue;
         }
-        const website = String((_c = row['Website']) !== null && _c !== void 0 ? _c : '').trim() || undefined;
-        const linkedin = String((_d = row['LinkedIn']) !== null && _d !== void 0 ? _d : '').trim() || undefined;
-        const description = String((_e = row['Description']) !== null && _e !== void 0 ? _e : '').trim() || undefined;
-        const address = String((_f = row['Address']) !== null && _f !== void 0 ? _f : '').trim() || undefined;
-        const city = String((_g = row['City']) !== null && _g !== void 0 ? _g : '').trim() || undefined;
-        const county = String((_h = row['County']) !== null && _h !== void 0 ? _h : '').trim() || undefined;
-        const employeeRaw = (_k = (_j = row['# of Employees']) !== null && _j !== void 0 ? _j : row['Employees']) !== null && _k !== void 0 ? _k : row['Employee Count'];
-        const employeeCount = employeeRaw ? String(employeeRaw).trim() : undefined;
-        const stage = normalizeStage(String((_m = (_l = row['Stage']) !== null && _l !== void 0 ? _l : row['Section']) !== null && _m !== void 0 ? _m : ''));
-        const sector = String((_p = (_o = row['Sector']) !== null && _o !== void 0 ? _o : row['Industry']) !== null && _p !== void 0 ? _p : '').trim() || undefined;
-        const yearRaw = (_q = row['Year Founded']) !== null && _q !== void 0 ? _q : row['Founded'];
-        const yearFounded = yearRaw ? Number(yearRaw) : undefined;
-        const hiringRaw = String((_s = (_r = row['Hiring?']) !== null && _r !== void 0 ? _r : row['Hiring']) !== null && _s !== void 0 ? _s : '').trim().toLowerCase();
-        const isHiring = hiringRaw === 'yes' || hiringRaw === 'true' || hiringRaw === '1';
+        const website = String((_c = row['Website']) !== null && _c !== void 0 ? _c : '').trim() || null;
+        const linkedin = String((_d = row['LinkedIn Link (map it to Links to get the logo)']) !== null && _d !== void 0 ? _d : '').trim() || null;
+        const description = String((_e = row['Description of startup']) !== null && _e !== void 0 ? _e : '').trim() || null;
+        const rawAddress = String((_f = row['Full Address']) !== null && _f !== void 0 ? _f : '').trim();
+        const address = rawAddress || null;
+        const city = (_g = extractCity(rawAddress)) !== null && _g !== void 0 ? _g : null;
+        const employeeCount = (_h = normalizeEmployeeCount(row['# of Employees '])) !== null && _h !== void 0 ? _h : null;
+        const stage = (_k = normalizeStage(String((_j = row['Stage']) !== null && _j !== void 0 ? _j : ''))) !== null && _k !== void 0 ? _k : null;
+        const sector = String((_l = row['Section']) !== null && _l !== void 0 ? _l : '').trim() || null;
         const geocodeKey = address !== null && address !== void 0 ? address : name;
         let geoResult = geoCache.get(geocodeKey);
-        if (geoResult === undefined && address) {
-            geoResult = await geocodeAddress(address);
+        if (geoResult === undefined && rawAddress) {
+            geoResult = await geocodeAddress(rawAddress);
             geoCache.set(geocodeKey, geoResult);
         }
         const docRef = db.collection('companies').doc();
@@ -116,15 +140,15 @@ async function run() {
             description,
             address,
             city,
-            county,
+            county: null,
             state: 'UT',
-            lat: (_t = geoResult === null || geoResult === void 0 ? void 0 : geoResult.lat) !== null && _t !== void 0 ? _t : null,
-            lng: (_u = geoResult === null || geoResult === void 0 ? void 0 : geoResult.lng) !== null && _u !== void 0 ? _u : null,
-            stage: stage !== null && stage !== void 0 ? stage : null,
+            lat: (_m = geoResult === null || geoResult === void 0 ? void 0 : geoResult.lat) !== null && _m !== void 0 ? _m : null,
+            lng: (_o = geoResult === null || geoResult === void 0 ? void 0 : geoResult.lng) !== null && _o !== void 0 ? _o : null,
+            stage,
             sector,
             employeeCount,
-            yearFounded: yearFounded !== null && yearFounded !== void 0 ? yearFounded : null,
-            isHiring,
+            yearFounded: null,
+            isHiring: false,
             jobPostings: [],
             photoUrls: [],
             claimedBy: null,

@@ -1,1 +1,410 @@
+// ── Tokens ────────────────────────────────────────────────────────────────────
 
+$ink: #0B1220;
+$ink-2: #121A2B;
+$paper: #F5F1E8;
+$body: #C8D0DE;
+$muted: #6B7891;
+$rule: rgba(255, 255, 255, 0.06);
+$amber: #F5B041;
+$hiring: #4ADE80;
+
+// ── Page ──────────────────────────────────────────────────────────────────────
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: $ink;
+}
+
+.directory-page {
+  min-height: 100vh;
+  background: $ink;
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────────────────
+
+.dir-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(8, 14, 26, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid $rule;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.back-btn {
+  flex-shrink: 0;
+  color: #94a3b8 !important;
+}
+
+.toolbar-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toolbar-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $paper;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.toolbar-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #64748b;
+  letter-spacing: 0.05em;
+}
+
+.map-btn {
+  flex-shrink: 0;
+  color: #cbd5e1 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  font-size: 0.8rem !important;
+  border-radius: 6px !important;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ── Content area ──────────────────────────────────────────────────────────────
+
+.dir-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+// ── Filters ───────────────────────────────────────────────────────────────────
+
+.filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 18px;
+  background: $ink-2;
+  border: 1px solid $rule;
+  border-radius: 12px;
+}
+
+.search-field {
+  width: 100%;
+
+  ::ng-deep {
+    .mat-mdc-text-field-wrapper {
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .mdc-floating-label,
+    .mat-mdc-floating-label {
+      color: $muted !important;
+    }
+
+    .mat-mdc-input-element {
+      color: $paper !important;
+      caret-color: $amber;
+
+      &::placeholder {
+        color: $muted !important;
+      }
+    }
+
+    .mat-mdc-form-field-icon-prefix mat-icon {
+      color: $muted !important;
+    }
+  }
+}
+
+.filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $muted;
+  white-space: nowrap;
+  padding-top: 7px;
+  min-width: 44px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  font-size: 12px;
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  color: $body;
+
+  &:hover {
+    border-color: $amber;
+    color: $amber;
+  }
+
+  &.active {
+    background: rgba(245, 176, 65, 0.12);
+    border-color: $amber;
+    color: $amber;
+  }
+}
+
+.clear-btn {
+  align-self: flex-start;
+  color: $muted !important;
+  font-size: 13px;
+}
+
+// ── Loading ───────────────────────────────────────────────────────────────────
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80px;
+
+  ::ng-deep .mat-mdc-progress-spinner circle {
+    stroke: $amber;
+  }
+}
+
+// ── Empty state ───────────────────────────────────────────────────────────────
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 80px 24px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: $muted;
+  }
+}
+
+.empty-title {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: $paper;
+}
+
+.empty-sub {
+  margin: 0;
+  font-size: 14px;
+  color: $muted;
+}
+
+.empty-btn {
+  margin-top: 8px;
+  color: $amber !important;
+  border-color: $amber !important;
+}
+
+// ── Company grid ──────────────────────────────────────────────────────────────
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+// ── Company card ──────────────────────────────────────────────────────────────
+
+.company-card {
+  background: $ink-2;
+  border: 1px solid $rule;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &:hover {
+    border-color: rgba(245, 176, 65, 0.4);
+    box-shadow: 0 4px 24px rgba(245, 176, 65, 0.06);
+    transform: translateY(-2px);
+  }
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-name {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: $paper;
+  line-height: 1.25;
+}
+
+.card-hiring {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: $hiring;
+  letter-spacing: 0.03em;
+}
+
+.card-hiring-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $hiring;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.card-meta-item {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: $muted;
+}
+
+.card-meta-sep {
+  color: rgba(107, 120, 145, 0.5);
+  font-size: 12px;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 13px;
+  color: $body;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  letter-spacing: 0.02em;
+
+  mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.card-arrow {
+  color: rgba(107, 120, 145, 0.4);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+// ── Mobile ────────────────────────────────────────────────────────────────────
+
+@media (max-width: 599.98px) {
+  .dir-content {
+    padding: 16px 16px 48px;
+  }
+
+  .toolbar-title {
+    font-size: 1.1rem;
+  }
+
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .filter-label {
+    padding-top: 0;
+  }
+}

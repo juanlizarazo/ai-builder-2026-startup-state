@@ -77,7 +77,7 @@ declare namespace StartupState {
     }
 
     namespace Company {
-      type CompanyStage = 'Pre-Revenue' | 'Early Stage Growth' | 'Late Stage Growth';
+      type CompanyStage = 'Pre-Seed' | 'Seed' | 'Series A' | 'Series B' | 'Series C' | 'Series D+' | 'Bootstrapped';
 
       interface IJobPosting {
         title: string;

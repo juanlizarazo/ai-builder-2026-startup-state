@@ -1,1 +1,138 @@
-<h1 class="page-title">Company Directory</h1>
+<div class="directory-page">
+
+  <!-- Toolbar -->
+  <div class="dir-toolbar">
+    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="toolbar-info">
+      <span class="toolbar-title">Utah Startup Directory</span>
+      @if (!isLoading) {
+        <span class="toolbar-count">{{ filteredCompanies.length }} companies</span>
+      }
+    </div>
+    <button mat-stroked-button class="map-btn" (click)="openMap()">
+      <div class="btn-content">
+        <mat-icon>map</mat-icon>
+        <span>Map view</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Content area -->
+  <div class="dir-content">
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search companies</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" placeholder="Name, description, sector...">
+      </mat-form-field>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Sector</span>
+          <div class="chip-row">
+            @for (sector of sectorOptions; track sector) {
+              <button
+                class="filter-chip"
+                [class.active]="selectedSectors.has(sector)"
+                (click)="toggleSector(sector)">
+                {{ sector }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Stage</span>
+          <div class="chip-row">
+            @for (stage of stageOptions; track stage) {
+              <button
+                class="filter-chip"
+                [class.active]="selectedStages.has(stage)"
+                (click)="toggleStage(stage)">
+                {{ stage }}
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (hasActiveFilters) {
+          <button mat-button class="clear-btn" (click)="clearFilters()">
+            <mat-icon>close</mat-icon>
+            Clear filters
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoading) {
+      <div class="loading-state">
+        <mat-spinner diameter="36"></mat-spinner>
+      </div>
+    }
+
+    <!-- Empty state -->
+    @if (!isLoading && filteredCompanies.length === 0) {
+      <div class="empty-state">
+        <mat-icon>search_off</mat-icon>
+        <p class="empty-title">No companies match your filters</p>
+        <p class="empty-sub">Try clearing the filters or adjusting your search</p>
+        <button mat-stroked-button class="empty-btn" (click)="clearFilters()">Clear filters</button>
+      </div>
+    }
+
+    <!-- Company grid -->
+    @if (!isLoading && filteredCompanies.length > 0) {
+      <div class="company-grid">
+        @for (company of filteredCompanies; track company.id) {
+          <div class="company-card" (click)="openCompany(company)" role="button" tabindex="0" (keydown.enter)="openCompany(company)">
+
+            <div class="card-top">
+              <div class="card-name-row">
+                <h3 class="card-name">{{ company.name }}</h3>
+                @if (company.isHiring) {
+                  <div class="card-hiring">
+                    <span class="card-hiring-dot"></span>
+                    <span>Hiring</span>
+                  </div>
+                }
+              </div>
+              <div class="card-meta">
+                @if (company.sector) {
+                  <span class="card-meta-item">{{ company.sector }}</span>
+                }
+                @if (company.sector && company.stage) {
+                  <span class="card-meta-sep">·</span>
+                }
+                @if (company.stage) {
+                  <span class="card-meta-item">{{ company.stage }}</span>
+                }
+              </div>
+            </div>
+
+            @if (company.description) {
+              <p class="card-description">{{ company.description }}</p>
+            }
+
+            <div class="card-footer">
+              @if (company.city) {
+                <span class="card-location">
+                  <mat-icon>location_on</mat-icon>
+                  {{ company.city }}, UT
+                </span>
+              }
+              <mat-icon class="card-arrow">chevron_right</mat-icon>
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+
+</div>

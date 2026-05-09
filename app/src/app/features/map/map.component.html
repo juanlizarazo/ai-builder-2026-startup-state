@@ -1,1 +1,155 @@
-<h1 class="page-title">Utah Startup Map</h1>
+<div class="map-page">
+
+  <!-- Toolbar overlay -->
+  <div class="map-toolbar">
+    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="toolbar-info">
+      <span class="toolbar-title">Utah Startup Ecosystem</span>
+      @if (!isLoading) {
+        <span class="toolbar-count">{{ companies.length }} companies mapped</span>
+      }
+    </div>
+    <a mat-stroked-button class="directory-btn" routerLink="/directory">
+      <div class="btn-content">
+        <mat-icon>list</mat-icon>
+        <span>List view</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Loading overlay -->
+  @if (isLoading) {
+    <div class="map-loading">
+      <mat-spinner diameter="36"></mat-spinner>
+      <span>Loading companies...</span>
+    </div>
+  }
+
+  <!-- Map container -->
+  <div id="map-container" class="map-container"></div>
+
+  <!-- Company side panel -->
+  <ss-side-panel
+    title=""
+    theme="dark"
+    [isOpen]="isPanelOpen"
+    (closed)="closePanel()">
+
+    @if (selectedCompany) {
+      <div class="dossier">
+
+        <!-- Hero: satellite image with company name overlaid -->
+        @if (getStaticMapUrl(selectedCompany); as mapUrl) {
+          <div class="dossier-hero">
+            @if (selectedCompany.isHiring) {
+              <div class="dossier-hiring">
+                <span class="dossier-hiring-dot"></span>
+                <span>Actively hiring</span>
+              </div>
+            }
+            <img [src]="mapUrl" [alt]="selectedCompany.name + ' location'" class="dossier-hero-img" loading="lazy">
+            <div class="dossier-hero-overlay">
+              <div class="dossier-hero-title">{{ selectedCompany.name }}</div>
+              @if (selectedCompany.city) {
+                <div class="dossier-hero-meta">{{ selectedCompany.city }} · UT</div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="dossier-hero dossier-hero--no-img">
+            @if (selectedCompany.isHiring) {
+              <div class="dossier-hiring">
+                <span class="dossier-hiring-dot"></span>
+                <span>Actively hiring</span>
+              </div>
+            }
+            <div class="dossier-hero-overlay">
+              <div class="dossier-hero-title">{{ selectedCompany.name }}</div>
+              @if (selectedCompany.city) {
+                <div class="dossier-hero-meta">{{ selectedCompany.city }} · UT</div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Body sections -->
+        <div class="dossier-body">
+
+          <!-- Lede: description -->
+          @if (selectedCompany.description) {
+            <div class="dossier-lede">
+              <p>{{ selectedCompany.description }}</p>
+            </div>
+          }
+
+          <!-- Stats grid: Stage, Sector, Employees, Founded -->
+          @if (selectedCompany.stage || selectedCompany.sector || selectedCompany.employeeCount || selectedCompany.yearFounded) {
+            <div class="dossier-stats">
+              @if (selectedCompany.stage) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Stage</div>
+                  <div class="dossier-stat-value">{{ selectedCompany.stage }}</div>
+                </div>
+              }
+              @if (selectedCompany.sector) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Sector</div>
+                  <div class="dossier-stat-value">{{ selectedCompany.sector }}</div>
+                </div>
+              }
+              @if (selectedCompany.employeeCount) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Employees</div>
+                  <div class="dossier-stat-value dossier-stat-value--mono">{{ selectedCompany.employeeCount }}</div>
+                </div>
+              }
+              @if (selectedCompany.yearFounded) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Founded</div>
+                  <div class="dossier-stat-value dossier-stat-value--mono">{{ selectedCompany.yearFounded }}</div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Address -->
+          @if (selectedCompany.address) {
+            <div class="dossier-address">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ selectedCompany.address }}</span>
+            </div>
+          }
+
+          <!-- Links -->
+          @if (selectedCompany.website || selectedCompany.linkedin) {
+            <div class="dossier-links">
+              @if (selectedCompany.website) {
+                <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="dossier-link">
+                  <mat-icon>language</mat-icon>
+                  <span>Website</span>
+                </a>
+              }
+              @if (selectedCompany.linkedin) {
+                <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="dossier-link">
+                  <mat-icon>link</mat-icon>
+                  <span>LinkedIn</span>
+                </a>
+              }
+            </div>
+          }
+
+          <!-- CTA -->
+          <div class="dossier-cta">
+            <button class="dossier-cta-btn" (click)="viewProfile()">View full profile</button>
+          </div>
+
+        </div>
+
+      </div>
+    }
+
+  </ss-side-panel>
+
+</div>

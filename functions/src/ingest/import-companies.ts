@@ -9,7 +9,7 @@ const db = admin.firestore();
 const COMPANIES_XLSX = path.resolve(__dirname, '../../../resources/Map Data for Builder Day .xlsx');
 const MAPBOX_TOKEN = process.env['MAPBOX_TOKEN'];
 
-type CompanyStage = 'Pre-Revenue' | 'Early Stage Growth' | 'Late Stage Growth';
+type CompanyStage = 'Pre-Seed' | 'Seed' | 'Series A' | 'Series B' | 'Series C' | 'Series D+' | 'Bootstrapped';
 
 interface RawRow {
   [key: string]: string | number | undefined;
@@ -20,12 +20,56 @@ interface GeoResult {
   lng: number;
 }
 
+const VALID_STAGES: CompanyStage[] = [
+  'Pre-Seed', 'Seed', 'Series A', 'Series B', 'Series C', 'Series D+', 'Bootstrapped'
+];
+
+const BOGUS_EMPLOYEE_SERIAL = 45332;
+
 function normalizeStage(raw: string | undefined): CompanyStage | undefined {
   const trimmed = (raw ?? '').trim();
 
-  if (trimmed === 'Pre-Revenue') { return 'Pre-Revenue'; }
-  if (trimmed === 'Early Stage Growth') { return 'Early Stage Growth'; }
-  if (trimmed === 'Late Stage Growth') { return 'Late Stage Growth'; }
+  for (const stage of VALID_STAGES) {
+    if (trimmed === stage) {
+      return stage;
+    }
+  }
+
+  return undefined;
+}
+
+function normalizeEmployeeCount(raw: string | number | undefined): string | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+
+  if (typeof raw === 'number' && raw === BOGUS_EMPLOYEE_SERIAL) {
+    return undefined;
+  }
+
+  const str = String(raw).trim();
+
+  if (!str || str === String(BOGUS_EMPLOYEE_SERIAL)) {
+    return undefined;
+  }
+
+  return str || undefined;
+}
+
+function extractCity(address: string | undefined): string | undefined {
+  if (!address) {
+    return undefined;
+  }
+
+  const parts = address.split(',').map((part) => part.trim());
+
+  if (parts.length >= 3) {
+    return parts[parts.length - 2];
+  }
+
+  if (parts.length >= 2) {
+    return parts[parts.length - 1].replace(/\s+UT$/i, '').trim();
+  }
 
   return undefined;
 }
@@ -35,7 +79,7 @@ async function geocodeAddress(address: string): Promise<GeoResult | undefined> {
     return undefined;
   }
 
-  const encoded = encodeURIComponent(`${address}, Utah, USA`);
+  const encoded = encodeURIComponent(address);
   const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encoded}.json?access_token=${MAPBOX_TOKEN}&country=US&limit=1`;
 
   try {
@@ -69,36 +113,33 @@ async function run(): Promise<void> {
   let count = 0;
 
   for (const row of rows) {
-    const name = String(row['Company Name'] ?? row['Name'] ?? '').trim();
+    if (row['Display Type'] !== 'profile') {
+      continue;
+    }
+
+    const name = String(row['Startup Name '] ?? row['Name'] ?? '').trim();
 
     if (!name) {
       continue;
     }
 
-    const website = String(row['Website'] ?? '').trim() || undefined;
-    const linkedin = String(row['LinkedIn'] ?? '').trim() || undefined;
-    const description = String(row['Description'] ?? '').trim() || undefined;
-    const address = String(row['Address'] ?? '').trim() || undefined;
-    const city = String(row['City'] ?? '').trim() || undefined;
-    const county = String(row['County'] ?? '').trim() || undefined;
+    const website = String(row['Website'] ?? '').trim() || null;
+    const linkedin = String(row['LinkedIn Link (map it to Links to get the logo)'] ?? '').trim() || null;
+    const description = String(row['Description of startup'] ?? '').trim() || null;
+    const rawAddress = String(row['Full Address'] ?? '').trim();
+    const address = rawAddress || null;
+    const city = extractCity(rawAddress) ?? null;
 
-    const employeeRaw = row['# of Employees'] ?? row['Employees'] ?? row['Employee Count'];
-    const employeeCount = employeeRaw ? String(employeeRaw).trim() : undefined;
+    const employeeCount = normalizeEmployeeCount(row['# of Employees ']) ?? null;
 
-    const stage = normalizeStage(String(row['Stage'] ?? row['Section'] ?? ''));
-    const sector = String(row['Sector'] ?? row['Industry'] ?? '').trim() || undefined;
-
-    const yearRaw = row['Year Founded'] ?? row['Founded'];
-    const yearFounded = yearRaw ? Number(yearRaw) : undefined;
-
-    const hiringRaw = String(row['Hiring?'] ?? row['Hiring'] ?? '').trim().toLowerCase();
-    const isHiring = hiringRaw === 'yes' || hiringRaw === 'true' || hiringRaw === '1';
+    const stage = normalizeStage(String(row['Stage'] ?? '')) ?? null;
+    const sector = String(row['Section'] ?? '').trim() || null;
 
     const geocodeKey = address ?? name;
     let geoResult = geoCache.get(geocodeKey);
 
-    if (geoResult === undefined && address) {
-      geoResult = await geocodeAddress(address);
+    if (geoResult === undefined && rawAddress) {
+      geoResult = await geocodeAddress(rawAddress);
       geoCache.set(geocodeKey, geoResult);
     }
 
@@ -111,15 +152,15 @@ async function run(): Promise<void> {
       description,
       address,
       city,
-      county,
+      county: null,
       state: 'UT',
       lat: geoResult?.lat ?? null,
       lng: geoResult?.lng ?? null,
-      stage: stage ?? null,
+      stage,
       sector,
       employeeCount,
-      yearFounded: yearFounded ?? null,
-      isHiring,
+      yearFounded: null,
+      isHiring: false,
       jobPostings: [],
       photoUrls: [],
       claimedBy: null,

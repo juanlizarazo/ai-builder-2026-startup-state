@@ -72,7 +72,7 @@ declare namespace StartupState.Firestore {
   }
 
   namespace Company {
-    export type CompanyStage = 'Pre-Revenue' | 'Early Stage Growth' | 'Late Stage Growth';
+    export type CompanyStage = 'Pre-Seed' | 'Seed' | 'Series A' | 'Series B' | 'Series C' | 'Series D+' | 'Bootstrapped';
 
     export interface IJobPosting {
       title: string;
