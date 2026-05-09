@@ -3,7 +3,7 @@ import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import * as logger from 'firebase-functions/logger';
 import { sendEmail } from '../shared/email';
 
-const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
+const BASE_URL = 'http://startup.juanlizarazo.com';
 
 export const approveClaim = onCall<
   StartupState.API.ApproveClaim.IRequest,
@@ -60,12 +60,16 @@ export const approveClaim = onCall<
   const companyName = companySnap.exists ? (companySnap.data()!['name'] as string) : 'your company';
   const editUrl = `${BASE_URL}/companies/${claim['companyId']}/edit`;
 
-  await sendEmail({
-    to: claim['claimerEmail'] as string,
-    subject: `You're verified — start editing ${companyName} on Startup State`,
-    html: _renderApprovalEmail(claim['claimerName'] as string, companyName, editUrl),
-    text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
-  });
+  try {
+    await sendEmail({
+      to: claim['claimerEmail'] as string,
+      subject: `You're verified — start editing ${companyName} on Startup State`,
+      html: _renderApprovalEmail(claim['claimerName'] as string, companyName, editUrl),
+      text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
+    });
+  } catch (emailError) {
+    logger.error('Failed to send claim approval email', { claimId, error: emailError });
+  }
 
   logger.info('Claim approved', { claimId, companyId: claim['companyId'], adminUid: request.auth.uid });
 

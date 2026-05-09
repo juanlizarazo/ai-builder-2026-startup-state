@@ -4,7 +4,7 @@ import * as crypto from 'crypto';
 import * as logger from 'firebase-functions/logger';
 import { sendEmail } from '../shared/email';
 
-const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
+const BASE_URL = 'http://startup.juanlizarazo.com';
 const TOKEN_TTL_HOURS = 24;
 
 export const requestCompanyClaim = onCall<
@@ -104,12 +104,16 @@ export const requestCompanyClaim = onCall<
 
   const verifyUrl = `${BASE_URL}/claim/verify?token=${verificationToken}`;
 
-  await sendEmail({
-    to: claimerEmail,
-    subject: `Verify your claim for ${company['name']} on Startup State`,
-    html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
-    text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
-  });
+  try {
+    await sendEmail({
+      to: claimerEmail,
+      subject: `Verify your claim for ${company['name']} on Startup State`,
+      html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
+      text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
+    });
+  } catch (emailError) {
+    logger.error('Failed to send claim verification email', { uid: request.auth.uid, companyId, claimId: claimRef.id, error: emailError });
+  }
 
   logger.info('Company claim requested', { uid: request.auth.uid, companyId, claimId: claimRef.id });
 
