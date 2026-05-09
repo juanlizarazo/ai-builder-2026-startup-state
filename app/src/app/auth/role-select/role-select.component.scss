@@ -1,0 +1,120 @@
+.role-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fa;
+  padding: 24px;
+}
+
+.role-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.role-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--app-theme--primary, #15445b);
+  margin: 0 0 4px 0;
+}
+
+.role-welcome {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 4px 0;
+}
+
+.role-subtitle {
+  font-size: 16px;
+  color: #444;
+  margin: 0 0 32px 0;
+}
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.role-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 20px;
+  border: 2px solid var(--app-theme--border, #e0e0e0);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+
+  &:hover {
+    border-color: var(--app-theme--primary, #15445b);
+    box-shadow: 0 4px 16px rgba(21, 68, 91, 0.12);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.role-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--app-theme--primary, #15445b);
+}
+
+.role-label {
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+}
+
+.role-desc {
+  font-size: 13px;
+  color: #888;
+}
+
+.hackathon-disclosure {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f0f7ff;
+  border: 1px solid #cce0f5;
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.disclosure-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  color: #1976d2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.disclosure-text {
+  font-size: 17px;
+  color: #1a3a5c;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+@media (max-width: 599.98px) {
+  .role-card {
+    padding: 32px 24px;
+  }
+}

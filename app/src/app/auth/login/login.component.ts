@@ -16,7 +16,6 @@ import { AuthService } from '@app/core/services/auth.service';
 export class LoginComponent implements OnInit {
   public isLoading = false;
   public error = '';
-  public credentialCollision = false;
   public redirectTo = '/';
 
   private readonly _authService = inject(AuthService);
@@ -37,18 +36,14 @@ export class LoginComponent implements OnInit {
 
   public async signInWithGoogle(): Promise<void> {
     this.error = '';
-    this.credentialCollision = false;
     this.isLoading = true;
 
     try {
-      const result = await this._authService.linkOrSignInWithGoogle();
+      await this._authService.linkOrSignInWithGoogle();
 
-      if (result === 'signed-in') {
-        this.credentialCollision = true;
-        await this._router.navigate(['/account/briefings']);
-      } else {
-        await this._router.navigateByUrl(this.redirectTo);
-      }
+      await this._router.navigate(['/auth/role-select'], {
+        queryParams: { redirectTo: this.redirectTo }
+      });
     } catch {
       this.error = 'Sign in failed. Please try again.';
     } finally {

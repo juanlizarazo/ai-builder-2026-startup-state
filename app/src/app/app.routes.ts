@@ -17,6 +17,11 @@ export const routes: Routes = [
   ...companiesRoutes,
   ...adminRoutes,
   ...authRoutes,
+  {
+    path: 'auth/role-select',
+    data: { layout: Layout.Public },
+    loadComponent: () => import('./auth/role-select/role-select.component').then((m) => m.RoleSelectComponent)
+  },
   ...exploreRoutes,
   ...accountRoutes,
   {
