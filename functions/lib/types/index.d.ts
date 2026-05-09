@@ -49,6 +49,8 @@ declare namespace StartupState.API {
     }
     export interface IResponse {
       claimId: string;
+      autoApproved?: boolean;
+      companyId?: string;
     }
   }
 

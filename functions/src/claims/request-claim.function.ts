@@ -39,6 +39,40 @@ export const requestCompanyClaim = onCall<
     throw new HttpsError('already-exists', 'This company has already been claimed');
   }
 
+  const isAdmin = request.auth.token['admin'] === true;
+
+  if (isAdmin) {
+    const claimRef = db.collection('claims').doc();
+    const batch = db.batch();
+
+    batch.set(claimRef, {
+      uid: request.auth.uid,
+      companyId,
+      claimerName,
+      claimerRole,
+      claimerEmail,
+      verificationToken: '',
+      tokenExpiresAt: Timestamp.fromDate(new Date()),
+      status: 'approved',
+      createdAt: FieldValue.serverTimestamp(),
+      reviewedAt: FieldValue.serverTimestamp()
+    });
+
+    batch.update(db.collection('companies').doc(companyId), { claimedBy: request.auth.uid });
+
+    batch.set(
+      db.collection('users').doc(request.auth.uid),
+      { claimed: FieldValue.arrayUnion(companyId) },
+      { merge: true }
+    );
+
+    await batch.commit();
+
+    logger.info('Admin direct claim approved', { uid: request.auth.uid, companyId, claimId: claimRef.id });
+
+    return { claimId: claimRef.id, autoApproved: true, companyId };
+  }
+
   const existingSnap = await db.collection('claims')
     .where('companyId', '==', companyId)
     .where('uid', '==', request.auth.uid)

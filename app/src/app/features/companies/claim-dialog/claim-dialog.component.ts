@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -33,6 +34,7 @@ interface IDialogData {
 })
 export class ClaimDialogComponent {
   private readonly _fb = inject(FormBuilder);
+  private readonly _router = inject(Router);
   private readonly _dialogRef = inject(MatDialogRef<ClaimDialogComponent>);
   private readonly _claimService = inject(ClaimService);
 
@@ -57,12 +59,19 @@ export class ClaimDialogComponent {
     this.saveError = '';
 
     try {
-      await this._claimService.requestClaim({
+      const result = await this._claimService.requestClaim({
         companyId: this.data.companyId,
         claimerName: this.form.value.claimerName!,
         claimerRole: this.form.value.claimerRole!,
         claimerEmail: this.form.value.claimerEmail!
       });
+
+      if (result.autoApproved && result.companyId) {
+        this._dialogRef.close();
+        await this._router.navigate(['/companies', result.companyId, 'edit']);
+
+        return;
+      }
 
       this.isSuccess = true;
     } catch (error: unknown) {
