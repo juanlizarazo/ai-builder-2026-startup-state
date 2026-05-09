@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { ExploreService } from './services/explore.service';
 import {
@@ -18,7 +17,7 @@ import {
 @Component({
   selector: 'ss-explore-intake',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, AlertBannerComponent],
   templateUrl: './explore-intake.component.html',
   styleUrl: './explore-intake.component.scss'
 })
@@ -64,6 +63,10 @@ export class ExploreIntakeComponent {
 
   public checkSizeLabel(value: string): string {
     return this.checkSizeOptions.find((option) => option.value === value)?.label ?? value;
+  }
+
+  public togglePicker(token: 'sectors' | 'stages' | 'geo' | 'checkSize' | 'lookingFor'): void {
+    this.activePicker = this.activePicker === token ? null : token;
   }
 
   public openPicker(token: 'sectors' | 'stages' | 'geo' | 'checkSize' | 'lookingFor'): void {

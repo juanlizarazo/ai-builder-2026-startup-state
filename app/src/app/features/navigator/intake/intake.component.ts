@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { NavigatorService } from '../services/navigator.service';
 import {
@@ -18,7 +17,7 @@ import {
 @Component({
   selector: 'ss-intake',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, AlertBannerComponent],
   templateUrl: './intake.component.html',
   styleUrl: './intake.component.scss'
 })
@@ -65,6 +64,10 @@ export class IntakeComponent {
 
   public urgencyLabel(urgency: string): string {
     return this.urgencyOptions.find((o) => o.value === urgency)?.label ?? urgency;
+  }
+
+  public togglePicker(token: 'stage' | 'industries' | 'county' | 'needs' | 'urgency'): void {
+    this.activePicker = this.activePicker === token ? null : token;
   }
 
   public openPicker(token: 'stage' | 'industries' | 'county' | 'needs' | 'urgency'): void {

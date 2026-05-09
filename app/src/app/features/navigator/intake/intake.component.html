@@ -14,128 +14,186 @@
     <div class="sentence-builder">
 
       <!-- Stage -->
-      <div class="sentence-line" [class.filled]="selectedStage">
-        <span class="sentence-step">
-          @if (selectedStage) {
-            <mat-icon class="step-check">check_circle</mat-icon>
-          } @else {
-            <span class="step-empty">01</span>
-          }
-        </span>
-        <div class="sentence-content">
-          <span class="sentence-text">I'm a</span>
-          <button
-            class="token-btn"
-            [class.filled]="selectedStage"
-            (click)="openPicker('stage')">
-            {{ selectedStage || 'stage' }}
-          </button>
-          <span class="sentence-text">startup,</span>
+      <div class="sentence-line" [class.filled]="selectedStage" [class.is-open]="activePicker === 'stage'">
+        <div class="sentence-row">
+          <span class="sentence-step">
+            @if (selectedStage) {
+              <mat-icon class="step-check">check_circle</mat-icon>
+            } @else {
+              <span class="step-empty">01</span>
+            }
+          </span>
+          <div class="sentence-content">
+            <span class="sentence-text">I'm a</span>
+            <button class="token-btn" [class.filled]="selectedStage" (click)="togglePicker('stage')">
+              {{ selectedStage || 'stage' }}
+            </button>
+            <span class="sentence-text">startup,</span>
+          </div>
+        </div>
+        <div class="sentence-picker-outer">
+          <div class="sentence-picker">
+            <div class="picker-chips-inner">
+              @for (option of stageOptions; track option) {
+                <button class="picker-chip" [class.selected]="selectedStage === option" (click)="selectStage(option)">
+                  {{ option }}
+                </button>
+              }
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Industries -->
-      <div class="sentence-line" [class.filled]="selectedIndustries.length > 0">
-        <span class="sentence-step">
-          @if (selectedIndustries.length > 0) {
-            <mat-icon class="step-check">check_circle</mat-icon>
-          } @else {
-            <span class="step-empty">02</span>
-          }
-        </span>
-        <div class="sentence-content">
-          <span class="sentence-text">building in the</span>
-          <div class="token-group">
-            @for (industry of selectedIndustries; track industry) {
-              <span class="token-chip">
-                {{ industry }}
-                <button
-                  class="remove-chip-btn"
-                  (click)="removeIndustry(industry)"
-                  [attr.aria-label]="'Remove ' + industry">×</button>
-              </span>
+      <div class="sentence-line" [class.filled]="selectedIndustries.length > 0" [class.is-open]="activePicker === 'industries'">
+        <div class="sentence-row">
+          <span class="sentence-step">
+            @if (selectedIndustries.length > 0) {
+              <mat-icon class="step-check">check_circle</mat-icon>
+            } @else {
+              <span class="step-empty">02</span>
             }
-            <button class="add-token-btn" (click)="openPicker('industries')">
-              @if (selectedIndustries.length === 0) {
-                <span>sector</span>
-              } @else {
-                <span>+ add</span>
+          </span>
+          <div class="sentence-content">
+            <span class="sentence-text">building in the</span>
+            <div class="token-group">
+              @for (industry of selectedIndustries; track industry) {
+                <span class="token-chip">
+                  {{ industry }}
+                  <button class="remove-chip-btn" (click)="removeIndustry(industry)" [attr.aria-label]="'Remove ' + industry">×</button>
+                </span>
               }
-            </button>
+              <button class="add-token-btn" (click)="togglePicker('industries')">
+                @if (selectedIndustries.length === 0) { <span>sector</span> } @else { <span>+ add</span> }
+              </button>
+            </div>
+            <span class="sentence-text">space,</span>
           </div>
-          <span class="sentence-text">space,</span>
+        </div>
+        <div class="sentence-picker-outer">
+          <div class="sentence-picker">
+            <div class="picker-chips-inner">
+              @for (option of industryOptions; track option) {
+                <button class="picker-chip" [class.selected]="selectedIndustries.includes(option)" (click)="toggleIndustry(option)">
+                  @if (selectedIndustries.includes(option)) { <span class="chip-check">✓</span> }
+                  {{ option }}
+                </button>
+              }
+            </div>
+            @if (selectedIndustries.length > 0) {
+              <div class="picker-confirm">
+                <button class="picker-confirm-btn" (click)="closePicker()">
+                  Done · {{ selectedIndustries.length }} selected
+                </button>
+              </div>
+            }
+          </div>
         </div>
       </div>
 
       <!-- County -->
-      <div class="sentence-line" [class.filled]="selectedCounty">
-        <span class="sentence-step">
-          @if (selectedCounty) {
-            <mat-icon class="step-check">check_circle</mat-icon>
-          } @else {
-            <span class="step-empty">03</span>
-          }
-        </span>
-        <div class="sentence-content">
-          <span class="sentence-text">based in</span>
-          <button
-            class="token-btn"
-            [class.filled]="selectedCounty"
-            (click)="openPicker('county')">
-            {{ selectedCounty ? selectedCounty + ' County' : 'county' }}
-          </button>
+      <div class="sentence-line" [class.filled]="selectedCounty" [class.is-open]="activePicker === 'county'">
+        <div class="sentence-row">
+          <span class="sentence-step">
+            @if (selectedCounty) {
+              <mat-icon class="step-check">check_circle</mat-icon>
+            } @else {
+              <span class="step-empty">03</span>
+            }
+          </span>
+          <div class="sentence-content">
+            <span class="sentence-text">based in</span>
+            <button class="token-btn" [class.filled]="selectedCounty" (click)="togglePicker('county')">
+              {{ selectedCounty ? selectedCounty + ' County' : 'county' }}
+            </button>
+          </div>
+        </div>
+        <div class="sentence-picker-outer">
+          <div class="sentence-picker">
+            <div class="picker-chips-inner">
+              @for (option of countyOptions; track option) {
+                <button class="picker-chip" [class.selected]="selectedCounty === option" (click)="selectCounty(option)">
+                  {{ option }}
+                </button>
+              }
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Needs -->
-      <div class="sentence-line" [class.filled]="selectedNeeds.length > 0">
-        <span class="sentence-step">
-          @if (selectedNeeds.length > 0) {
-            <mat-icon class="step-check">check_circle</mat-icon>
-          } @else {
-            <span class="step-empty">04</span>
-          }
-        </span>
-        <div class="sentence-content">
-          <span class="sentence-text">focused on</span>
-          <div class="token-group">
-            @for (need of selectedNeeds; track need) {
-              <span class="token-chip">
-                {{ need }}
-                <button
-                  class="remove-chip-btn"
-                  (click)="removeNeed(need)"
-                  [attr.aria-label]="'Remove ' + need">×</button>
-              </span>
+      <div class="sentence-line" [class.filled]="selectedNeeds.length > 0" [class.is-open]="activePicker === 'needs'">
+        <div class="sentence-row">
+          <span class="sentence-step">
+            @if (selectedNeeds.length > 0) {
+              <mat-icon class="step-check">check_circle</mat-icon>
+            } @else {
+              <span class="step-empty">04</span>
             }
-            <button class="add-token-btn" (click)="openPicker('needs')">
-              @if (selectedNeeds.length === 0) {
-                <span>what I need</span>
-              } @else {
-                <span>+ add</span>
+          </span>
+          <div class="sentence-content">
+            <span class="sentence-text">focused on</span>
+            <div class="token-group">
+              @for (need of selectedNeeds; track need) {
+                <span class="token-chip">
+                  {{ need }}
+                  <button class="remove-chip-btn" (click)="removeNeed(need)" [attr.aria-label]="'Remove ' + need">×</button>
+                </span>
               }
-            </button>
+              <button class="add-token-btn" (click)="togglePicker('needs')">
+                @if (selectedNeeds.length === 0) { <span>what I need</span> } @else { <span>+ add</span> }
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="sentence-picker-outer">
+          <div class="sentence-picker">
+            <div class="picker-chips-inner">
+              @for (option of needsOptions; track option.value) {
+                <button class="picker-chip" [class.selected]="selectedNeeds.includes(option.value)" (click)="toggleNeed(option.value)">
+                  @if (selectedNeeds.includes(option.value)) { <span class="chip-check">✓</span> }
+                  {{ option.label }}
+                </button>
+              }
+            </div>
+            @if (selectedNeeds.length > 0) {
+              <div class="picker-confirm">
+                <button class="picker-confirm-btn" (click)="closePicker()">
+                  Done · {{ selectedNeeds.length }} selected
+                </button>
+              </div>
+            }
           </div>
         </div>
       </div>
 
       <!-- Urgency -->
-      <div class="sentence-line" [class.filled]="selectedUrgency">
-        <span class="sentence-step">
-          @if (selectedUrgency) {
-            <mat-icon class="step-check">check_circle</mat-icon>
-          } @else {
-            <span class="step-empty">05</span>
-          }
-        </span>
-        <div class="sentence-content">
-          <span class="sentence-text">and moving</span>
-          <button
-            class="token-btn"
-            [class.filled]="selectedUrgency"
-            (click)="openPicker('urgency')">
-            {{ selectedUrgency ? urgencyLabel(selectedUrgency) : 'at my own pace' }}
-          </button>
+      <div class="sentence-line" [class.filled]="selectedUrgency" [class.is-open]="activePicker === 'urgency'">
+        <div class="sentence-row">
+          <span class="sentence-step">
+            @if (selectedUrgency) {
+              <mat-icon class="step-check">check_circle</mat-icon>
+            } @else {
+              <span class="step-empty">05</span>
+            }
+          </span>
+          <div class="sentence-content">
+            <span class="sentence-text">and moving</span>
+            <button class="token-btn" [class.filled]="selectedUrgency" (click)="togglePicker('urgency')">
+              {{ selectedUrgency ? urgencyLabel(selectedUrgency) : 'at my own pace' }}
+            </button>
+          </div>
+        </div>
+        <div class="sentence-picker-outer">
+          <div class="sentence-picker">
+            <div class="picker-chips-inner">
+              @for (option of urgencyOptions; track option.value) {
+                <button class="picker-chip" [class.selected]="selectedUrgency === option.value" (click)="selectUrgency(option.value)">
+                  {{ option.label }}
+                </button>
+              }
+            </div>
+          </div>
         </div>
       </div>
 
@@ -164,115 +222,3 @@
 
   </div>
 </div>
-
-<!-- Stage Picker -->
-<ss-side-panel
-  title="Select your stage"
-  panelMode="center"
-  [isOpen]="activePicker === 'stage'"
-  (closed)="closePicker()">
-  <div class="picker-options">
-    @for (option of stageOptions; track option) {
-      <button
-        class="picker-option"
-        [class.selected]="selectedStage === option"
-        (click)="selectStage(option)">
-        {{ option }}
-      </button>
-    }
-  </div>
-</ss-side-panel>
-
-<!-- Industries Picker -->
-<ss-side-panel
-  title="Select your sectors"
-  panelMode="center"
-  [isOpen]="activePicker === 'industries'"
-  (closed)="closePicker()">
-  <div class="picker-options">
-    @for (option of industryOptions; track option) {
-      <button
-        class="picker-option"
-        [class.selected]="selectedIndustries.includes(option)"
-        (click)="toggleIndustry(option)">
-        @if (selectedIndustries.includes(option)) {
-          <span class="check-mark">✓</span>
-        }
-        {{ option }}
-      </button>
-    }
-  </div>
-  <div class="picker-actions">
-    <button mat-flat-button (click)="closePicker()">
-      Done
-      @if (selectedIndustries.length > 0) {
-        ({{ selectedIndustries.length }} selected)
-      }
-    </button>
-  </div>
-</ss-side-panel>
-
-<!-- County Picker -->
-<ss-side-panel
-  title="Select your county"
-  panelMode="center"
-  [isOpen]="activePicker === 'county'"
-  (closed)="closePicker()">
-  <div class="picker-options">
-    @for (option of countyOptions; track option) {
-      <button
-        class="picker-option"
-        [class.selected]="selectedCounty === option"
-        (click)="selectCounty(option)">
-        {{ option }} County
-      </button>
-    }
-  </div>
-</ss-side-panel>
-
-<!-- Needs Picker -->
-<ss-side-panel
-  title="What do you need help with?"
-  panelMode="center"
-  [isOpen]="activePicker === 'needs'"
-  (closed)="closePicker()">
-  <div class="picker-options">
-    @for (option of needsOptions; track option.value) {
-      <button
-        class="picker-option"
-        [class.selected]="selectedNeeds.includes(option.value)"
-        (click)="toggleNeed(option.value)">
-        @if (selectedNeeds.includes(option.value)) {
-          <span class="check-mark">✓</span>
-        }
-        {{ option.label }}
-      </button>
-    }
-  </div>
-  <div class="picker-actions">
-    <button mat-flat-button (click)="closePicker()">
-      Done
-      @if (selectedNeeds.length > 0) {
-        ({{ selectedNeeds.length }} selected)
-      }
-    </button>
-  </div>
-</ss-side-panel>
-
-<!-- Urgency Picker -->
-<ss-side-panel
-  title="What's your pace?"
-  panelMode="center"
-  [isOpen]="activePicker === 'urgency'"
-  (closed)="closePicker()">
-  <div class="picker-options">
-    @for (option of urgencyOptions; track option.value) {
-      <button
-        class="picker-option"
-        [class.selected]="selectedUrgency === option.value"
-        (click)="selectUrgency(option.value)">
-        {{ option.label }}
-      </button>
-    }
-  </div>
-</ss-side-panel>
