@@ -87,7 +87,7 @@ export class BriefingsComponent implements OnInit, OnDestroy {
         };
       });
     } catch {
-      this.errorMessage = 'Could not load your briefings. Please try again.';
+      this.errorMessage = 'Could not load your blueprints. Please try again.';
     } finally {
       this.isLoading = false;
       this._loadingService.hide();

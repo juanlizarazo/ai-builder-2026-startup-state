@@ -37,7 +37,7 @@ export class SaveBriefingComponent {
       if (result === 'linked') {
         this.closed.emit();
       } else {
-        this.saveError = 'This Google account already has an account. Your previous briefings are there — we\'ve signed you in.';
+        this.saveError = 'This Google account already has saved blueprints. We\'ve signed you in — your previous anonymous blueprint won\'t carry over.';
         setTimeout(() => {
           this._router.navigate(['/account/briefings']);
         }, 2500);

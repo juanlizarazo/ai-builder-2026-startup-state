@@ -28,7 +28,7 @@ export class LoginComponent implements OnInit {
       return 'Save this briefing — sign in to keep it';
     }
 
-    return 'Sign in to see your saved briefings';
+    return 'Sign in to see your saved blueprints';
   }
 
   public ngOnInit(): void {
