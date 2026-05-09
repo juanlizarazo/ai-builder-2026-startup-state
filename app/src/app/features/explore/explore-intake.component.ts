@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
@@ -17,7 +18,7 @@ import {
 @Component({
   selector: 'ss-explore-intake',
   standalone: true,
-  imports: [MatButtonModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
   templateUrl: './explore-intake.component.html',
   styleUrl: './explore-intake.component.scss'
 })
@@ -48,6 +49,17 @@ export class ExploreIntakeComponent {
       this.selectedGeo.length > 0 &&
       !!this.selectedCheckSize
     );
+  }
+
+  public get completionCount(): number {
+    let count = 0;
+    if (this.selectedSectors.length > 0) { count++; }
+    if (this.selectedStages.length > 0) { count++; }
+    if (this.selectedGeo.length > 0) { count++; }
+    if (this.selectedCheckSize) { count++; }
+    if (this.selectedLookingFor.length > 0) { count++; }
+
+    return count;
   }
 
   public checkSizeLabel(value: string): string {

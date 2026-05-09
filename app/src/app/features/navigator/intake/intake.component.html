@@ -7,11 +7,21 @@
       <p class="intake-subtitle">60 seconds. We'll surface the programs most relevant to where you are right now.</p>
     </div>
 
+    <div class="intake-progress-bar">
+      <div class="intake-progress-fill" [style.width.%]="completionCount / 5 * 100"></div>
+    </div>
+
     <div class="sentence-builder">
 
       <!-- Stage -->
-      <div class="sentence-line">
-        <span class="sentence-step">01</span>
+      <div class="sentence-line" [class.filled]="selectedStage">
+        <span class="sentence-step">
+          @if (selectedStage) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">01</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">I'm a</span>
           <button
@@ -25,8 +35,14 @@
       </div>
 
       <!-- Industries -->
-      <div class="sentence-line">
-        <span class="sentence-step">02</span>
+      <div class="sentence-line" [class.filled]="selectedIndustries.length > 0">
+        <span class="sentence-step">
+          @if (selectedIndustries.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">02</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">building in the</span>
           <div class="token-group">
@@ -52,8 +68,14 @@
       </div>
 
       <!-- County -->
-      <div class="sentence-line">
-        <span class="sentence-step">03</span>
+      <div class="sentence-line" [class.filled]="selectedCounty">
+        <span class="sentence-step">
+          @if (selectedCounty) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">03</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">based in</span>
           <button
@@ -66,8 +88,14 @@
       </div>
 
       <!-- Needs -->
-      <div class="sentence-line">
-        <span class="sentence-step">04</span>
+      <div class="sentence-line" [class.filled]="selectedNeeds.length > 0">
+        <span class="sentence-step">
+          @if (selectedNeeds.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">04</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">focused on</span>
           <div class="token-group">
@@ -92,8 +120,14 @@
       </div>
 
       <!-- Urgency -->
-      <div class="sentence-line">
-        <span class="sentence-step">05</span>
+      <div class="sentence-line" [class.filled]="selectedUrgency">
+        <span class="sentence-step">
+          @if (selectedUrgency) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">05</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">and moving</span>
           <button
@@ -114,13 +148,7 @@
     }
 
     <div class="intake-actions">
-      <div class="completion-dots">
-        <span class="dot" [class.active]="selectedStage"></span>
-        <span class="dot" [class.active]="selectedIndustries.length > 0"></span>
-        <span class="dot" [class.active]="selectedCounty"></span>
-        <span class="dot" [class.active]="selectedNeeds.length > 0"></span>
-        <span class="dot" [class.active]="selectedUrgency"></span>
-      </div>
+      <span class="completion-label">{{ completionCount }} of 5 complete</span>
       <button
         mat-flat-button
         class="submit-btn"
@@ -140,6 +168,7 @@
 <!-- Stage Picker -->
 <ss-side-panel
   title="Select your stage"
+  panelMode="center"
   [isOpen]="activePicker === 'stage'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -157,6 +186,7 @@
 <!-- Industries Picker -->
 <ss-side-panel
   title="Select your sectors"
+  panelMode="center"
   [isOpen]="activePicker === 'industries'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -185,6 +215,7 @@
 <!-- County Picker -->
 <ss-side-panel
   title="Select your county"
+  panelMode="center"
   [isOpen]="activePicker === 'county'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -202,6 +233,7 @@
 <!-- Needs Picker -->
 <ss-side-panel
   title="What do you need help with?"
+  panelMode="center"
   [isOpen]="activePicker === 'needs'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -230,6 +262,7 @@
 <!-- Urgency Picker -->
 <ss-side-panel
   title="What's your pace?"
+  panelMode="center"
   [isOpen]="activePicker === 'urgency'"
   (closed)="closePicker()">
   <div class="picker-options">

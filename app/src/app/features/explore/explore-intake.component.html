@@ -7,11 +7,21 @@
       <p class="intake-subtitle">60 seconds. We'll surface the Utah companies that match your thesis.</p>
     </div>
 
+    <div class="intake-progress-bar">
+      <div class="intake-progress-fill" [style.width.%]="completionCount / 5 * 100"></div>
+    </div>
+
     <div class="sentence-builder">
 
       <!-- Sectors -->
-      <div class="sentence-line">
-        <span class="sentence-step">01</span>
+      <div class="sentence-line" [class.filled]="selectedSectors.length > 0">
+        <span class="sentence-step">
+          @if (selectedSectors.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">01</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">I invest in</span>
           <div class="token-group">
@@ -37,8 +47,14 @@
       </div>
 
       <!-- Stages -->
-      <div class="sentence-line">
-        <span class="sentence-step">02</span>
+      <div class="sentence-line" [class.filled]="selectedStages.length > 0">
+        <span class="sentence-step">
+          @if (selectedStages.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">02</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">at the</span>
           <div class="token-group">
@@ -64,8 +80,14 @@
       </div>
 
       <!-- Geo -->
-      <div class="sentence-line">
-        <span class="sentence-step">03</span>
+      <div class="sentence-line" [class.filled]="selectedGeo.length > 0">
+        <span class="sentence-step">
+          @if (selectedGeo.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">03</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">focused on</span>
           <div class="token-group">
@@ -90,8 +112,14 @@
       </div>
 
       <!-- Check size -->
-      <div class="sentence-line">
-        <span class="sentence-step">04</span>
+      <div class="sentence-line" [class.filled]="selectedCheckSize">
+        <span class="sentence-step">
+          @if (selectedCheckSize) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">04</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">writing checks of</span>
           <button
@@ -104,8 +132,14 @@
       </div>
 
       <!-- Looking for (optional) -->
-      <div class="sentence-line">
-        <span class="sentence-step">05</span>
+      <div class="sentence-line" [class.filled]="selectedLookingFor.length > 0">
+        <span class="sentence-step">
+          @if (selectedLookingFor.length > 0) {
+            <mat-icon class="step-check">check_circle</mat-icon>
+          } @else {
+            <span class="step-empty">05</span>
+          }
+        </span>
         <div class="sentence-content">
           <span class="sentence-text">looking for companies that are</span>
           <div class="token-group">
@@ -138,13 +172,7 @@
     }
 
     <div class="intake-actions">
-      <div class="completion-dots">
-        <span class="dot" [class.active]="selectedSectors.length > 0"></span>
-        <span class="dot" [class.active]="selectedStages.length > 0"></span>
-        <span class="dot" [class.active]="selectedGeo.length > 0"></span>
-        <span class="dot" [class.active]="selectedCheckSize"></span>
-        <span class="dot optional" [class.active]="selectedLookingFor.length > 0"></span>
-      </div>
+      <span class="completion-label">{{ completionCount }} of 5 complete</span>
       <button
         mat-flat-button
         class="submit-btn"
@@ -164,6 +192,7 @@
 <!-- Sectors Picker -->
 <ss-side-panel
   title="Select your sectors"
+  panelMode="center"
   [isOpen]="activePicker === 'sectors'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -192,6 +221,7 @@
 <!-- Stages Picker -->
 <ss-side-panel
   title="Select your stage focus"
+  panelMode="center"
   [isOpen]="activePicker === 'stages'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -220,6 +250,7 @@
 <!-- Geo Picker -->
 <ss-side-panel
   title="Select your geographic focus"
+  panelMode="center"
   [isOpen]="activePicker === 'geo'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -252,6 +283,7 @@
 <!-- Check Size Picker -->
 <ss-side-panel
   title="Select your check size"
+  panelMode="center"
   [isOpen]="activePicker === 'checkSize'"
   (closed)="closePicker()">
   <div class="picker-options">
@@ -269,6 +301,7 @@
 <!-- Looking For Picker -->
 <ss-side-panel
   title="What are you looking for?"
+  panelMode="center"
   [isOpen]="activePicker === 'lookingFor'"
   (closed)="closePicker()">
   <div class="picker-options">

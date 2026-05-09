@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
@@ -17,7 +18,7 @@ import {
 @Component({
   selector: 'ss-intake',
   standalone: true,
-  imports: [MatButtonModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, SidePanelComponent, AlertBannerComponent],
   templateUrl: './intake.component.html',
   styleUrl: './intake.component.scss'
 })
@@ -49,6 +50,17 @@ export class IntakeComponent {
       this.selectedNeeds.length > 0 &&
       !!this.selectedUrgency
     );
+  }
+
+  public get completionCount(): number {
+    let count = 0;
+    if (this.selectedStage) { count++; }
+    if (this.selectedIndustries.length > 0) { count++; }
+    if (this.selectedCounty) { count++; }
+    if (this.selectedNeeds.length > 0) { count++; }
+    if (this.selectedUrgency) { count++; }
+
+    return count;
   }
 
   public urgencyLabel(urgency: string): string {

@@ -177,7 +177,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
 
   public onSavePanelClosed(): void {
     this.isSavePanelOpen = false;
-    this.isSaved = !this.isAnonymous;
+    this.isSaved = !this._auth.currentUser?.isAnonymous;
   }
 
   public async copyShareLink(): Promise<void> {

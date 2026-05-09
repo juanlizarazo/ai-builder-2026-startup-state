@@ -47,6 +47,21 @@
   margin: 0;
 }
 
+.intake-progress-bar {
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.intake-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--app-theme--accent, #d97706), #f59e0b);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
 .sentence-builder {
   display: flex;
   flex-direction: column;
@@ -58,16 +73,36 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 2px;
+  transition: border-left-color 0.2s ease;
+
+  &.filled {
+    border-left-color: var(--app-theme--accent, #d97706);
+  }
 }
 
 .sentence-step {
+  display: flex;
+  align-items: center;
+  padding-top: 6px;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.step-empty {
   font-size: 11px;
   font-weight: 800;
   color: #cbd5e1;
   letter-spacing: 0.08em;
-  padding-top: 8px;
-  flex-shrink: 0;
-  width: 24px;
+}
+
+.step-check {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--app-theme--accent, #d97706);
 }
 
 .sentence-content {
@@ -176,26 +211,12 @@
   gap: 20px;
 }
 
-.completion-dots {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e2e8f0;
-  transition: background 0.2s ease;
-
-  &.active {
-    background: var(--app-theme--accent, #d97706);
-  }
-
-  &.optional {
-    opacity: 0.5;
-  }
+.completion-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
 }
 
 .submit-btn {
@@ -258,7 +279,10 @@
 }
 
 .picker-actions {
-  margin-top: 16px;
-  padding-top: 16px;
+  padding: 16px 0 4px;
   border-top: 1px solid #e2e8f0;
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  margin-top: 8px;
 }

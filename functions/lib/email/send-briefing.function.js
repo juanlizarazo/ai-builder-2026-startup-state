@@ -125,14 +125,14 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
       <span style="font-family:'Georgia',serif;font-size:15px;font-weight:700;color:#111827;">Startup State</span>
       <span style="color:#9ca3af;">|</span>
-      <span style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.14em;font-weight:600;">Founder Briefing</span>
+      <span style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.14em;font-weight:600;">Founder Blueprint</span>
     </div>
-    <p style="margin:0;font-size:12px;color:#9ca3af;font-family:'Courier New',monospace;letter-spacing:0.08em;">BRIEFING N°${shortId}</p>
+    <p style="margin:0;font-size:12px;color:#9ca3af;font-family:'Courier New',monospace;letter-spacing:0.08em;">BLUEPRINT N°${shortId}</p>
   </div>
 
   <div style="padding:40px 40px 32px;">
     <h1 style="font-family:'Georgia',serif;font-size:28px;font-weight:700;color:#0f172a;margin:0 0 20px;line-height:1.2;letter-spacing:-0.02em;">
-      Your briefing for a ${profile.stage ? profile.stage.toLowerCase() : 'early-stage'} startup${profile.county ? ` in ${profile.county} County` : ''}.
+      Your blueprint for a ${profile.stage ? profile.stage.toLowerCase() : 'early-stage'} startup${profile.county ? ` in ${profile.county} County` : ''}.
     </h1>
 
     ${sessionSummary ? `<p style="font-size:14px;color:#6b7280;line-height:1.75;margin:0 0 32px;padding:14px 16px;background:#f8fafc;border-radius:8px;">${sessionSummary}</p>` : ''}
@@ -164,9 +164,9 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
 </html>`;
     await (0, email_1.sendEmail)({
         to: toEmail,
-        subject: `Your Startup State Briefing — N°${shortId}`,
+        subject: `Your Startup State Blueprint — N°${shortId}`,
         html: htmlBody,
-        text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: http://startup.juanlizarazo.com/b/${sessionId}`
+        text: `Your Startup State Blueprint N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full blueprint at: http://startup.juanlizarazo.com/b/${sessionId}`
     });
     logger.info('Briefing email sent', { uid: request.auth.uid, sessionId, toEmail });
     return { success: true };
