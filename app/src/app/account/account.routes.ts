@@ -13,6 +13,10 @@ export const accountRoutes: Routes = [
         loadComponent: () => import('./briefings/briefings.component').then((m) => m.BriefingsComponent)
       },
       {
+        path: 'companies',
+        loadComponent: () => import('./my-companies/my-companies.component').then((m) => m.MyCompaniesComponent)
+      },
+      {
         path: '',
         redirectTo: 'briefings',
         pathMatch: 'full'

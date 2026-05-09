@@ -178,20 +178,24 @@
         }
 
         <!-- Claim Banner -->
-        @if (!company.claimedBy) {
+        @if (!company.claimedBy && isAuthReady) {
           <div class="claim-banner">
             <div class="claim-banner-content">
               <mat-icon class="claim-banner-icon">business</mat-icon>
               <div class="claim-banner-text">
                 <span class="claim-banner-label">Is this your company?</span>
-                <span class="claim-banner-hint">Claim this listing to edit your profile and add photos.</span>
+                @if (existingClaimLabel) {
+                  <span class="claim-banner-hint claim-status">{{ existingClaimLabel }}</span>
+                } @else {
+                  <span class="claim-banner-hint">Claim this listing to edit your profile and add photos.</span>
+                }
               </div>
             </div>
             @if (canClaim) {
               <button mat-stroked-button class="claim-btn" (click)="openClaimDialog()">
                 Claim listing
               </button>
-            } @else {
+            } @else if (!existingClaimStatus && !currentUser) {
               <a mat-stroked-button class="claim-btn" href="/auth/login">
                 Sign in to claim
               </a>

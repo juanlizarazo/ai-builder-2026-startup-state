@@ -474,6 +474,11 @@ $hiring: #4ADE80;
   font-size: 12px;
   color: $muted;
   line-height: 1.4;
+
+  &.claim-status {
+    color: var(--app-theme--accent, #d97706);
+    font-weight: 500;
+  }
 }
 
 .claim-btn {
