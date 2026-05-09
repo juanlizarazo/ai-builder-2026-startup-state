@@ -16,8 +16,7 @@ export const adminRoutes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'resources',
-        pathMatch: 'full'
+        loadComponent: () => import('./dashboard/admin-dashboard.component').then((m) => m.AdminDashboardComponent)
       },
       {
         path: 'resources',

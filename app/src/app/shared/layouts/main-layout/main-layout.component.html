@@ -25,6 +25,16 @@
       </a>
       <a
         mat-list-item
+        routerLink="/admin"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeSidenav(sidenav)"
+        >
+        <mat-icon matListItemIcon>space_dashboard</mat-icon>
+        Dashboard
+      </a>
+      <a
+        mat-list-item
         routerLink="/admin/resources"
         routerLinkActive="active-link"
         (click)="closeSidenav(sidenav)"
