@@ -23,6 +23,14 @@
         </div>
       </a>
     }
+    @if (isOwner) {
+      <button mat-flat-button class="edit-btn" (click)="goToEdit()">
+        <div class="btn-content">
+          <mat-icon>edit</mat-icon>
+          <span>Edit</span>
+        </div>
+      </button>
+    }
   </div>
 
   <!-- Loading -->
@@ -153,6 +161,40 @@
                   <span>Visit website</span>
                 </a>
               }
+            }
+          </div>
+        }
+
+        <!-- Photo Gallery -->
+        @if (company.photoUrls && company.photoUrls.length > 0) {
+          <div class="detail-gallery">
+            <div class="gallery-title">Photos</div>
+            <div class="gallery-grid">
+              @for (photoUrl of company.photoUrls; track photoUrl) {
+                <img [src]="photoUrl" [alt]="company.name + ' photo'" class="gallery-photo">
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Claim Banner -->
+        @if (!company.claimedBy) {
+          <div class="claim-banner">
+            <div class="claim-banner-content">
+              <mat-icon class="claim-banner-icon">business</mat-icon>
+              <div class="claim-banner-text">
+                <span class="claim-banner-label">Is this your company?</span>
+                <span class="claim-banner-hint">Claim this listing to edit your profile and add photos.</span>
+              </div>
+            </div>
+            @if (canClaim) {
+              <button mat-stroked-button class="claim-btn" (click)="openClaimDialog()">
+                Claim listing
+              </button>
+            } @else {
+              <a mat-stroked-button class="claim-btn" href="/auth/login">
+                Sign in to claim
+              </a>
             }
           </div>
         }

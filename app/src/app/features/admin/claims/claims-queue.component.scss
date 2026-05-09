@@ -1,0 +1,103 @@
+.claims-page {
+  padding: 24px;
+  max-width: 1100px;
+}
+
+.claims-loading {
+  display: flex;
+  justify-content: center;
+  padding: 80px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--app-theme--tertiary, #32a32f);
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 8px;
+}
+
+.empty-body {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.claims-table {
+  width: 100%;
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.claimer-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+.email-link {
+  color: var(--app-theme--primary, #15445b);
+  text-decoration: none;
+  font-size: 13px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.company-link {
+  color: #6b7280;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--app-theme--primary, #15445b);
+    text-decoration: underline;
+  }
+}
+
+.reason-text {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.4;
+  max-width: 200px;
+}
+
+.action-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.approve-btn {
+  background-color: var(--app-theme--tertiary, #32a32f) !important;
+  color: #ffffff !important;
+  font-size: 0.8rem !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+
+.reject-btn {
+  font-size: 0.8rem !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  color: var(--app-theme--error, #d32f2f) !important;
+  border-color: var(--app-theme--error, #d32f2f) !important;
+}

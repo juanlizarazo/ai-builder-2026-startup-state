@@ -1,11 +1,14 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Auth } from '@angular/fire/auth';
 
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { CompanyService, ICompanyRecord } from '../services/company.service';
+import { ClaimDialogComponent } from '../claim-dialog/claim-dialog.component';
 import { MAPBOX_ACCESS_TOKEN } from '../company.constants';
 
 @Component({
@@ -13,6 +16,7 @@ import { MAPBOX_ACCESS_TOKEN } from '../company.constants';
   standalone: true,
   imports: [
     MatButtonModule,
+    MatDialogModule,
     MatIconModule,
     MatProgressSpinnerModule,
     AlertBannerComponent
@@ -24,10 +28,24 @@ export class CompanyDetailComponent implements OnInit {
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
   private readonly _companyService = inject(CompanyService);
+  private readonly _auth = inject(Auth);
+  private readonly _dialog = inject(MatDialog);
 
   public company: ICompanyRecord | null = null;
   public isLoading = true;
   public errorMessage = '';
+
+  public get currentUserId(): string | null {
+    return this._auth.currentUser?.uid ?? null;
+  }
+
+  public get isOwner(): boolean {
+    return !!this.company?.claimedBy && this.company.claimedBy === this.currentUserId;
+  }
+
+  public get canClaim(): boolean {
+    return !this.company?.claimedBy && !!this._auth.currentUser && !this._auth.currentUser.isAnonymous;
+  }
 
   public ngOnInit(): void {
     const id = this._route.snapshot.paramMap.get('id');
@@ -43,6 +61,17 @@ export class CompanyDetailComponent implements OnInit {
 
   public goBack(): void {
     this._router.navigate(['/directory']);
+  }
+
+  public openClaimDialog(): void {
+    this._dialog.open(ClaimDialogComponent, {
+      data: { companyId: this.company!.id, companyName: this.company!.name },
+      width: '460px'
+    });
+  }
+
+  public goToEdit(): void {
+    this._router.navigate(['/companies', this.company!.id, 'edit']);
   }
 
   public getStaticMapUrl(company: ICompanyRecord): string {

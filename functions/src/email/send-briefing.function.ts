@@ -1,6 +1,7 @@
-import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getFirestore } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import * as logger from 'firebase-functions/logger';
+import { sendEmail } from '../shared/email';
 
 interface IRecommendedResource {
   resourceId: string;
@@ -57,7 +58,7 @@ function renderTierSection(label: string, recs: Array<{ rec: IRecommendedResourc
 export const sendBriefingEmail = onCall<
   StartupState.API.SendBriefingEmail.IRequest,
   Promise<StartupState.API.SendBriefingEmail.IResponse>
->(async (request) => {
+>({ secrets: ['RESEND_API_KEY'] }, async (request) => {
   if (!request.auth?.uid) {
     throw new HttpsError('unauthenticated', 'Sign in to email your briefing');
   }
@@ -167,19 +168,14 @@ export const sendBriefingEmail = onCall<
 </body>
 </html>`;
 
-  const mailRef = db.collection('mail').doc();
-
-  await mailRef.set({
+  await sendEmail({
     to: toEmail,
-    message: {
-      subject: `Your Startup State Briefing — N°${shortId}`,
-      html: htmlBody,
-      text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
-    },
-    createdAt: FieldValue.serverTimestamp()
+    subject: `Your Startup State Briefing — N°${shortId}`,
+    html: htmlBody,
+    text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
   });
 
-  logger.info('Briefing email queued', { uid: request.auth.uid, sessionId, toEmail });
+  logger.info('Briefing email sent', { uid: request.auth.uid, sessionId, toEmail });
 
   return { success: true };
 });

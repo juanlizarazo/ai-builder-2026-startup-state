@@ -1,0 +1,76 @@
+<div class="verify-page">
+  <div class="verify-card">
+
+    @if (verifyState === 'loading') {
+      <div class="verify-loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p class="verify-loading-label">Verifying your claim…</p>
+      </div>
+    }
+
+    @if (verifyState === 'approved') {
+      <div class="verify-result verify-result--success">
+        <div class="verify-icon verify-icon--success">
+          <mat-icon>verified</mat-icon>
+        </div>
+        <h1 class="verify-title">You're verified</h1>
+        <p class="verify-body">
+          Your claim has been approved. You can now edit your company's listing, add photos, and manage job postings.
+        </p>
+        <div class="verify-actions">
+          <button mat-flat-button (click)="goToEdit()">
+            <div class="btn-content">
+              <mat-icon>edit</mat-icon>
+              <span>Edit company profile</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (verifyState === 'pending_review') {
+      <div class="verify-result verify-result--pending">
+        <div class="verify-icon verify-icon--pending">
+          <mat-icon>pending_actions</mat-icon>
+        </div>
+        <h1 class="verify-title">Submitted for review</h1>
+        <p class="verify-body">
+          Your email domain didn't automatically match the company's website, so your claim has been submitted for manual review.
+          We'll email you when it's approved — usually within 24 hours.
+        </p>
+        <div class="verify-actions">
+          <a mat-stroked-button routerLink="/">Back to home</a>
+        </div>
+      </div>
+    }
+
+    @if (verifyState === 'expired') {
+      <div class="verify-result verify-result--error">
+        <div class="verify-icon verify-icon--error">
+          <mat-icon>link_off</mat-icon>
+        </div>
+        <h1 class="verify-title">Link expired</h1>
+        <p class="verify-body">
+          This verification link has expired. Links are valid for 24 hours. Find the company again and submit a new claim.
+        </p>
+        <div class="verify-actions">
+          <a mat-flat-button routerLink="/directory">Browse directory</a>
+        </div>
+      </div>
+    }
+
+    @if (verifyState === 'error') {
+      <div class="verify-result verify-result--error">
+        <div class="verify-icon verify-icon--error">
+          <mat-icon>error_outline</mat-icon>
+        </div>
+        <h1 class="verify-title">Verification failed</h1>
+        <p class="verify-body">{{ errorMessage }}</p>
+        <div class="verify-actions">
+          <a mat-flat-button routerLink="/">Back to home</a>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

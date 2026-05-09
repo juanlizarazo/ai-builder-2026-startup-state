@@ -1,0 +1,93 @@
+<div class="claims-page">
+
+  <div class="ss-page-header">
+    <div class="ss-page-header-left">
+      <h1 class="ss-page-title">Claims Queue</h1>
+      <p class="ss-page-subtitle">Pending company claims requiring manual review</p>
+    </div>
+  </div>
+
+  @if (loadError) {
+    <ss-alert-banner [message]="loadError"></ss-alert-banner>
+  }
+
+  @if (actionError) {
+    <ss-alert-banner [message]="actionError" (dismissed)="actionError = ''"></ss-alert-banner>
+  }
+
+  @if (isLoading) {
+    <div class="claims-loading">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  }
+
+  @if (!isLoading && !loadError) {
+    @if (claims.length === 0) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">check_circle</mat-icon>
+        <p class="empty-title">All clear</p>
+        <p class="empty-body">No claims are pending review.</p>
+      </div>
+    } @else {
+      <mat-table [dataSource]="claims" class="claims-table">
+
+        <ng-container matColumnDef="claimerName">
+          <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+          <mat-cell *matCellDef="let claim">
+            <span class="claimer-name">{{ claim.claimerName }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="claimerRole">
+          <mat-header-cell *matHeaderCellDef>Role</mat-header-cell>
+          <mat-cell *matCellDef="let claim">{{ claim.claimerRole }}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="claimerEmail">
+          <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+          <mat-cell *matCellDef="let claim">
+            <a [href]="'mailto:' + claim.claimerEmail" class="email-link">{{ claim.claimerEmail }}</a>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="companyId">
+          <mat-header-cell *matHeaderCellDef>Company ID</mat-header-cell>
+          <mat-cell *matCellDef="let claim">
+            <a [href]="'/companies/' + claim.companyId" target="_blank" class="company-link">
+              {{ claim.companyId }}
+            </a>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="reason">
+          <mat-header-cell *matHeaderCellDef>Review reason</mat-header-cell>
+          <mat-cell *matCellDef="let claim">
+            <span class="reason-text">{{ claim.pendingReviewReason || 'Domain mismatch' }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+          <mat-cell *matCellDef="let claim">
+            <div class="action-btns">
+              @if (processingClaimId === claim.id) {
+                <mat-spinner diameter="24"></mat-spinner>
+              } @else {
+                <button mat-flat-button class="approve-btn" (click)="approveClaim(claim)" [disabled]="!!processingClaimId">
+                  Approve
+                </button>
+                <button mat-stroked-button class="reject-btn" (click)="rejectClaim(claim)" [disabled]="!!processingClaimId">
+                  Reject
+                </button>
+              }
+            </div>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+    }
+  }
+
+</div>

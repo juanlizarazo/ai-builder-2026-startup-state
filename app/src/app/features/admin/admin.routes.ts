@@ -16,8 +16,7 @@ export const adminRoutes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'resources',
-        pathMatch: 'full'
+        loadComponent: () => import('./dashboard/admin-dashboard.component').then((m) => m.AdminDashboardComponent)
       },
       {
         path: 'resources',
@@ -30,6 +29,10 @@ export const adminRoutes: Routes = [
       {
         path: 'resources/:id',
         loadComponent: () => import('./resources/resource-edit/resource-edit.component').then((m) => m.ResourceEditComponent)
+      },
+      {
+        path: 'claims',
+        loadComponent: () => import('./claims/claims-queue.component').then((m) => m.ClaimsQueueComponent)
       }
     ]
   }

@@ -1,70 +1,29 @@
-<mat-sidenav-container>
-  <mat-sidenav
-    #sidenav
-    [mode]="sidenavMode"
-    [opened]="isSidenavOpen"
-    class="sidenav"
-    (openedChange)="isSidenavOpen = $event"
-    [disableClose]="sidenavMode === 'side'"
-    fixedInViewport
-    >
-    <div class="sidenav-header">
-      <span class="app-name">Startup State</span>
-    </div>
+<nav class="admin-nav">
+  <a routerLink="/admin" class="nav-brand">
+    <span class="nav-brand-name">Startup State</span>
+    <span class="nav-brand-badge">Admin</span>
+  </a>
 
-    <mat-nav-list class="main-nav">
-      <a
-        mat-list-item
-        routerLink="/"
-        routerLinkActive="active-link"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeSidenav(sidenav)"
-        >
-        <mat-icon matListItemIcon>dashboard</mat-icon>
-        Home
-      </a>
-      <a
-        mat-list-item
-        routerLink="/admin/resources"
-        routerLinkActive="active-link"
-        (click)="closeSidenav(sidenav)"
-        >
-        <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
-        Resources
-      </a>
-    </mat-nav-list>
+  <div class="nav-links">
+    <a routerLink="/admin/resources" routerLinkActive="nav-link--active" class="nav-link">Resources</a>
+    <a routerLink="/admin/claims" routerLinkActive="nav-link--active" class="nav-link">Claims</a>
+  </div>
 
-    <div class="sidenav-footer">
-      <mat-divider></mat-divider>
-      <button mat-button [matMenuTriggerFor]="userMenu" class="user-button">
-        <div class="user-avatar">{{ userInitials }}</div>
-        <div class="user-info">
-          <span class="user-name">{{ userName || userEmail }}</span>
-        </div>
-        <mat-icon>expand_more</mat-icon>
-      </button>
-      <mat-menu #userMenu="matMenu">
-        <button mat-menu-item (click)="signOut()">
-          <mat-icon>logout</mat-icon>
-          Sign out
-        </button>
-      </mat-menu>
-    </div>
-  </mat-sidenav>
+  <div class="nav-right">
+    <a routerLink="/" class="view-site-link">
+      <mat-icon>open_in_new</mat-icon>
+      View site
+    </a>
+    <span class="nav-divider"></span>
+    <span class="nav-user">{{ userEmail }}</span>
+    <button mat-stroked-button class="signout-btn" (click)="signOut()">Sign out</button>
+  </div>
+</nav>
 
-  <mat-sidenav-content>
-    <mat-toolbar class="top-toolbar">
-      <button mat-icon-button (click)="toggleSidenav(sidenav)" aria-label="Toggle navigation">
-        <mat-icon>menu</mat-icon>
-      </button>
-    </mat-toolbar>
+@if (loadingService.isLoading()) {
+  <mat-progress-bar mode="indeterminate" class="global-progress-bar"></mat-progress-bar>
+}
 
-    @if (loadingService.isLoading()) {
-      <mat-progress-bar mode="indeterminate" class="global-progress-bar"></mat-progress-bar>
-    }
-
-    <div class="content-wrapper">
-      <router-outlet></router-outlet>
-    </div>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+<div class="content-wrapper">
+  <router-outlet></router-outlet>
+</div>

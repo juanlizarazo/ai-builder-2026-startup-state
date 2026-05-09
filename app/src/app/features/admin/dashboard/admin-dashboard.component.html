@@ -1,0 +1,122 @@
+<div class="dashboard">
+
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Admin</h1>
+    <p class="dashboard-subtitle">Startup State back office</p>
+  </div>
+
+  @if (resourcesError) {
+    <ss-alert-banner [message]="resourcesError"></ss-alert-banner>
+  }
+
+  @if (claimsError) {
+    <ss-alert-banner [message]="claimsError" type="warning"></ss-alert-banner>
+  }
+
+  @if (actionError) {
+    <ss-alert-banner [message]="actionError" (dismissed)="actionError = ''"></ss-alert-banner>
+  }
+
+  @if (isLoading) {
+    <div class="dashboard-loading">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="dashboard-grid">
+
+      <!-- Resources card -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon">
+            <mat-icon>library_books</mat-icon>
+          </div>
+          <div class="dash-card-meta">
+            <span class="dash-card-label">Resources</span>
+            <span class="dash-card-count">{{ resourceStats.total }}</span>
+          </div>
+          <a mat-flat-button routerLink="/admin/resources" class="dash-card-action">Manage</a>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-pill stat-pill--published">
+            <span class="stat-dot"></span>
+            <span>{{ resourceStats.published }} published</span>
+          </div>
+          <div class="stat-pill stat-pill--draft">
+            <span class="stat-dot"></span>
+            <span>{{ resourceStats.draft }} draft</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claims card -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon dash-card-icon--claims">
+            <mat-icon>verified_user</mat-icon>
+          </div>
+          <div class="dash-card-meta">
+            <span class="dash-card-label">Claims queue</span>
+            <span class="dash-card-count">{{ pendingClaims.length }}</span>
+          </div>
+          @if (pendingClaims.length > 0) {
+            <a mat-flat-button routerLink="/admin/claims" class="dash-card-action dash-card-action--warn">Review all</a>
+          }
+        </div>
+
+        @if (pendingClaims.length === 0) {
+          <div class="claims-empty">
+            <mat-icon>check_circle</mat-icon>
+            <span>No pending claims</span>
+          </div>
+        } @else {
+          <div class="claims-list">
+            @for (claim of pendingClaims; track claim.id) {
+              <div class="claim-row">
+                <div class="claim-info">
+                  <span class="claim-name">{{ claim.claimerName }}</span>
+                  <span class="claim-detail">{{ claim.claimerRole }} · {{ claim.claimerEmail }}</span>
+                  <button class="claim-company-link" (click)="goToCompany(claim.companyId)">
+                    View company →
+                  </button>
+                </div>
+                <div class="claim-actions">
+                  @if (processingClaimId === claim.id) {
+                    <mat-spinner diameter="20"></mat-spinner>
+                  } @else {
+                    <button mat-flat-button class="approve-btn" (click)="approveClaim(claim)" [disabled]="!!processingClaimId">
+                      Approve
+                    </button>
+                    <button mat-stroked-button class="reject-btn" (click)="rejectClaim(claim)" [disabled]="!!processingClaimId">
+                      Reject
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <!-- Quick links -->
+    <div class="quick-links">
+      <a class="quick-link" routerLink="/admin/resources/new">
+        <mat-icon>add</mat-icon>
+        <span>New resource</span>
+      </a>
+      <a class="quick-link" routerLink="/directory">
+        <mat-icon>apartment</mat-icon>
+        <span>Company directory</span>
+      </a>
+      <a class="quick-link" routerLink="/resources">
+        <mat-icon>search</mat-icon>
+        <span>Browse resources</span>
+      </a>
+    </div>
+  }
+
+</div>

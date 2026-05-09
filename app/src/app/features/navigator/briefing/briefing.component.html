@@ -76,6 +76,12 @@
             <span>Save this briefing</span>
           </button>
         }
+        @if (isOwner && !isAnonymous) {
+          <button class="share-btn" (click)="isEmailPanelOpen = true">
+            <mat-icon>mail</mat-icon>
+            <span>Email me</span>
+          </button>
+        }
         <button class="share-btn" (click)="copyShareLink()" [class.copied]="linkCopied">
           <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
           <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
@@ -460,6 +466,12 @@
             <span>Save this view</span>
           </button>
         }
+        @if (isOwner && !isAnonymous) {
+          <button class="share-btn" (click)="isEmailPanelOpen = true">
+            <mat-icon>mail</mat-icon>
+            <span>Email me</span>
+          </button>
+        }
         <button class="share-btn" (click)="copyShareLink()" [class.copied]="linkCopied">
           <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
           <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
@@ -714,3 +726,10 @@
     </ss-side-panel>
   }
 }
+
+<ss-email-briefing
+  [sessionId]="sessionId"
+  [isOpen]="isEmailPanelOpen"
+  (closed)="isEmailPanelOpen = false"
+></ss-email-briefing>
+

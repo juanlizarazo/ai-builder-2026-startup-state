@@ -1,0 +1,232 @@
+.edit-loading {
+  display: flex;
+  justify-content: center;
+  padding: 80px;
+}
+
+.edit-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.edit-section {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--app-theme--border, #e0e0e0);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.section-hint {
+  font-size: 13px;
+  color: #6b7280;
+  margin: -12px 0 20px;
+  line-height: 1.5;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 599.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toggle-row {
+  margin-bottom: 20px;
+}
+
+.job-postings {
+  margin-top: 8px;
+}
+
+.job-postings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.job-postings-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.add-role-btn {
+  font-size: 0.8rem !important;
+}
+
+.job-postings-empty {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 0 0 16px;
+  font-style: italic;
+}
+
+.job-posting-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.job-title-field {
+  flex: 1;
+}
+
+.job-link-field {
+  flex: 1;
+}
+
+.remove-btn {
+  margin-top: 8px;
+  color: #9ca3af !important;
+  flex-shrink: 0;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ── Photo gallery ─────────────────────────────────────────────────────────────
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.photo-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3f4f6;
+
+  &--uploading {
+    opacity: 0.8;
+  }
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  &--uploading {
+    filter: blur(2px);
+  }
+}
+
+.photo-delete-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: #ffffff !important;
+  width: 28px !important;
+  height: 28px !important;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.photo-progress {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.photo-progress-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.photo-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(211, 47, 47, 0.5);
+
+  mat-icon {
+    color: #ffffff;
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.photo-upload-btn {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 2px dashed var(--app-theme--border, #e0e0e0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover {
+    border-color: var(--app-theme--primary, #15445b);
+    color: var(--app-theme--primary, #15445b);
+  }
+}
+
+.photo-input-hidden {
+  display: none;
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--app-theme--border, #e0e0e0);
+}

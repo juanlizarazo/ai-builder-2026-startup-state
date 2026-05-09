@@ -28,7 +28,7 @@ export class RoleSelectComponent implements OnInit {
 
   public async selectAdmin(): Promise<void> {
     localStorage.setItem(HACKATHON_ROLE_KEY, 'admin');
-    await this._router.navigateByUrl(this._redirectTo);
+    await this._router.navigateByUrl('/admin');
   }
 
   public async selectUser(): Promise<void> {

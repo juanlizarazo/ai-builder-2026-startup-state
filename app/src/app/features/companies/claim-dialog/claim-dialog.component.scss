@@ -1,0 +1,42 @@
+.dialog-intro {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.success-state {
+  padding: 8px 0;
+  text-align: center;
+}
+
+.success-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: var(--app-theme--tertiary, #32a32f);
+  }
+}
+
+.success-body {
+  font-size: 15px;
+  color: #374151;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.success-note {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0 0 24px;
+}

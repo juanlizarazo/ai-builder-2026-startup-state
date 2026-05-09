@@ -18,8 +18,11 @@
 
       <!-- Status toggle -->
       <div class="status-row">
-        <mat-slide-toggle formControlName="status" [checked]="form.value.status === 'published'" (change)="form.patchValue({ status: $event.checked ? 'published' : 'draft' })">
-          {{ form.value.status === 'published' ? 'Published' : 'Draft' }}
+        <mat-slide-toggle
+          [checked]="form.value.status === 'published'"
+          (change)="form.patchValue({ status: $event.checked ? 'published' : 'draft' })"
+        >
+          {{ form.value.status === 'published' ? 'Live' : 'Draft' }}
         </mat-slide-toggle>
       </div>
 
