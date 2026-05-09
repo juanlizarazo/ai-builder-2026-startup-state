@@ -143,13 +143,68 @@
   }
 }
 
-.panel-chips {
+.panel-hiring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--app-theme--tertiary-bg, #e8f5e9);
+  color: var(--app-theme--tertiary, #32a32f);
+  font-size: 13px;
+  font-weight: 500;
+  align-self: flex-start;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.panel-field {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #999;
+}
+
+.panel-field-value {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.panel-field-text {
+  margin: 0;
+  font-size: 14px;
+  color: #444;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.panel-field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.panel-field--half {
+  flex: 1;
+  min-width: 0;
 }
 
 .panel-chip {
+  display: inline-block;
   font-size: 12px;
   padding: 3px 10px;
   border-radius: 12px;
@@ -164,58 +219,36 @@
     background: #f3e5f5;
     color: #7b1fa2;
   }
-
-  &--hiring {
-    background: var(--app-theme--tertiary-bg, #e8f5e9);
-    color: var(--app-theme--tertiary, #32a32f);
-  }
 }
 
-.panel-description {
-  margin: 0;
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.panel-meta {
+.panel-links {
   display: flex;
-  flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  background: var(--app-theme--surface, #fafafa);
-  border-radius: 10px;
+  flex-wrap: wrap;
 }
 
-.panel-meta-row {
-  display: flex;
+.panel-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--app-theme--surface, #fafafa);
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+  color: var(--app-theme--primary, #3B4CCA);
   font-size: 13px;
-  color: #555;
+  font-weight: 500;
+  text-decoration: none;
 
   mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    color: #999;
-    flex-shrink: 0;
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
   }
-}
-
-.panel-meta-link {
-  color: var(--app-theme--primary, #3B4CCA);
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   &:hover {
-    text-decoration: underline;
+    background: #e8eaf6;
+    border-color: #3B4CCA;
   }
 }
 

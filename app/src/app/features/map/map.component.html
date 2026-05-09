@@ -61,55 +61,86 @@
           </div>
         }
 
-        <!-- Chips -->
-        <div class="panel-chips">
-          @if (selectedCompany.sector) {
-            <span class="panel-chip panel-chip--sector">{{ selectedCompany.sector }}</span>
-          }
-          @if (selectedCompany.stage) {
-            <span class="panel-chip panel-chip--stage">{{ selectedCompany.stage }}</span>
-          }
-          @if (selectedCompany.isHiring) {
-            <span class="panel-chip panel-chip--hiring">Hiring</span>
-          }
-        </div>
+        <!-- Hiring badge -->
+        @if (selectedCompany.isHiring) {
+          <div class="panel-hiring-badge">
+            <mat-icon>work</mat-icon>
+            <span>Actively hiring</span>
+          </div>
+        }
 
         <!-- Description -->
         @if (selectedCompany.description) {
-          <p class="panel-description">{{ selectedCompany.description }}</p>
+          <div class="panel-field">
+            <div class="panel-field-label">About</div>
+            <p class="panel-field-text">{{ selectedCompany.description }}</p>
+          </div>
         }
 
-        <!-- Metadata -->
-        <div class="panel-meta">
-          @if (selectedCompany.employeeCount) {
-            <div class="panel-meta-row">
-              <mat-icon>people</mat-icon>
-              <span>{{ selectedCompany.employeeCount }} employees</span>
+        <!-- Stage + Sector side by side -->
+        @if (selectedCompany.stage || selectedCompany.sector) {
+          <div class="panel-field-row">
+            @if (selectedCompany.stage) {
+              <div class="panel-field panel-field--half">
+                <div class="panel-field-label">Stage</div>
+                <span class="panel-chip panel-chip--stage">{{ selectedCompany.stage }}</span>
+              </div>
+            }
+            @if (selectedCompany.sector) {
+              <div class="panel-field panel-field--half">
+                <div class="panel-field-label">Sector</div>
+                <span class="panel-chip panel-chip--sector">{{ selectedCompany.sector }}</span>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Employees + Founded side by side -->
+        @if (selectedCompany.employeeCount || selectedCompany.yearFounded) {
+          <div class="panel-field-row">
+            @if (selectedCompany.employeeCount) {
+              <div class="panel-field panel-field--half">
+                <div class="panel-field-label">Employees</div>
+                <div class="panel-field-value">{{ selectedCompany.employeeCount }}</div>
+              </div>
+            }
+            @if (selectedCompany.yearFounded) {
+              <div class="panel-field panel-field--half">
+                <div class="panel-field-label">Founded</div>
+                <div class="panel-field-value">{{ selectedCompany.yearFounded }}</div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Address -->
+        @if (selectedCompany.address) {
+          <div class="panel-field">
+            <div class="panel-field-label">Address</div>
+            <div class="panel-field-value">{{ selectedCompany.address }}</div>
+          </div>
+        }
+
+        <!-- Links -->
+        @if (selectedCompany.website || selectedCompany.linkedin) {
+          <div class="panel-field">
+            <div class="panel-field-label">Links</div>
+            <div class="panel-links">
+              @if (selectedCompany.website) {
+                <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="panel-link">
+                  <mat-icon>language</mat-icon>
+                  <span>Website</span>
+                </a>
+              }
+              @if (selectedCompany.linkedin) {
+                <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="panel-link">
+                  <mat-icon>link</mat-icon>
+                  <span>LinkedIn</span>
+                </a>
+              }
             </div>
-          }
-          @if (selectedCompany.yearFounded) {
-            <div class="panel-meta-row">
-              <mat-icon>calendar_today</mat-icon>
-              <span>Founded {{ selectedCompany.yearFounded }}</span>
-            </div>
-          }
-          @if (selectedCompany.website) {
-            <div class="panel-meta-row">
-              <mat-icon>language</mat-icon>
-              <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="panel-meta-link">
-                {{ selectedCompany.website }}
-              </a>
-            </div>
-          }
-          @if (selectedCompany.linkedin) {
-            <div class="panel-meta-row">
-              <mat-icon>link</mat-icon>
-              <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="panel-meta-link">
-                LinkedIn profile
-              </a>
-            </div>
-          }
-        </div>
+          </div>
+        }
 
         <!-- Actions -->
         <div class="panel-actions">
