@@ -1,5 +1,5 @@
 import { Component, AfterViewInit, OnDestroy, OnInit, inject } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import mapboxgl from 'mapbox-gl';
@@ -24,7 +24,6 @@ import { MAPBOX_ACCESS_TOKEN, UTAH_CENTER, UTAH_DEFAULT_ZOOM, COMPANY_SECTOR_OPT
   styleUrl: './map.component.scss'
 })
 export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
-  private readonly _router = inject(Router);
   private readonly _companyService = inject(CompanyService);
 
   public companies: ICompanyRecord[] = [];
@@ -33,6 +32,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   public selectedSectors = new Set<string>();
   public selectedStages = new Set<string>();
   public filterHiringOnly = false;
+  public selectedCompany: ICompanyRecord | null = null;
 
   public readonly sectorOptions = COMPANY_SECTOR_OPTIONS;
   public readonly stageOptions = COMPANY_STAGE_OPTIONS;
@@ -137,6 +137,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     this.selectedStages.clear();
     this.filterHiringOnly = false;
     this._updateMapData();
+  }
+
+  public closeCompanyPanel(): void {
+    this.selectedCompany = null;
   }
 
   public getStaticMapUrl(company: ICompanyRecord): string | null {
@@ -247,7 +251,16 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       const companyId = event.features![0].properties!['id'] as string;
 
       if (companyId) {
-        this._router.navigate(['/companies', companyId]);
+        const company = this.companies.find((c) => c.id === companyId) ?? null;
+        this.selectedCompany = company;
+      }
+    });
+
+    this._map.on('click', (event) => {
+      const features = this._map!.queryRenderedFeatures(event.point, { layers: ['unclustered-point', 'clusters'] });
+
+      if (features.length === 0) {
+        this.selectedCompany = null;
       }
     });
 

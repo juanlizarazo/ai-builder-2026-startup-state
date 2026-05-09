@@ -12,7 +12,7 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
     @if (isOpen) {
       <div class="side-panel-backdrop" [class.dark]="theme === 'dark'" (click)="closable && close()" [@fadeInOut]></div>
     }
-    <div class="side-panel" [class.open]="isOpen" [class.bottom-sheet]="isMobile" [class.theme-dark]="theme === 'dark'" [@slideInOut]="getAnimationState()">
+    <div class="side-panel" [class.open]="isOpen" [class.bottom-sheet]="isMobile" [class.panel-center]="panelMode === 'center' && !isMobile" [class.theme-dark]="theme === 'dark'" [@slideInOut]="getAnimationState()">
       <div class="side-panel-header">
         <span class="side-panel-title">{{ title }}</span>
         <button mat-icon-button (click)="close()" aria-label="Close panel" [disabled]="!closable">
@@ -58,6 +58,17 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
         max-height: 85vh;
         border-radius: 16px 16px 0 0;
         box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      &.panel-center:not(.bottom-sheet) {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: 480px;
+        max-height: 80vh;
+        border-radius: 16px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
       }
     }
 
@@ -124,8 +135,11 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
       state('open-right', style({ transform: 'translateX(0)', visibility: 'visible' })),
       state('closed-bottom', style({ transform: 'translateY(100%)', visibility: 'hidden' })),
       state('open-bottom', style({ transform: 'translateY(0)', visibility: 'visible' })),
-      transition('closed-right <=> open-right', animate('250ms ease-in-out')),
-      transition('closed-bottom <=> open-bottom', animate('250ms ease-in-out'))
+      state('closed-center', style({ transform: 'translate(-50%, -48%) scale(0.95)', opacity: 0, visibility: 'hidden' })),
+      state('open-center', style({ transform: 'translate(-50%, -50%) scale(1)', opacity: 1, visibility: 'visible' })),
+      transition('closed-right <=> open-right', animate('220ms ease-in-out')),
+      transition('closed-bottom <=> open-bottom', animate('220ms ease-in-out')),
+      transition('closed-center <=> open-center', animate('180ms ease-out'))
     ]),
     trigger('fadeInOut', [
       transition(':enter', [
@@ -145,6 +159,7 @@ export class SidePanelComponent implements OnChanges, OnDestroy {
   @Input() public isOpen = false;
   @Input() public closable = true;
   @Input() public theme: 'light' | 'dark' = 'light';
+  @Input() public panelMode: 'side' | 'center' = 'side';
   @Output() public closed = new EventEmitter<void>();
 
   public isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
@@ -176,9 +191,15 @@ export class SidePanelComponent implements OnChanges, OnDestroy {
   }
 
   public getAnimationState(): string {
-    const direction = this.isMobile ? 'bottom' : 'right';
+    if (this.isMobile) {
+      return this.isOpen ? 'open-bottom' : 'closed-bottom';
+    }
 
-    return this.isOpen ? `open-${direction}` : `closed-${direction}`;
+    if (this.panelMode === 'center') {
+      return this.isOpen ? 'open-center' : 'closed-center';
+    }
+
+    return this.isOpen ? 'open-right' : 'closed-right';
   }
 
   public close(): void {

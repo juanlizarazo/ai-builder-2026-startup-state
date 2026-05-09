@@ -29,6 +29,8 @@ export class DirectoryComponent implements OnInit, OnDestroy {
   private readonly _router = inject(Router);
   private readonly _companyService = inject(CompanyService);
 
+  private _cameFromMap = false;
+
   public readonly sectorOptions = COMPANY_SECTOR_OPTIONS;
   public readonly stageOptions = COMPANY_STAGE_OPTIONS;
 
@@ -42,6 +44,8 @@ export class DirectoryComponent implements OnInit, OnDestroy {
   private _companiesSub?: Subscription;
 
   public ngOnInit(): void {
+    this._cameFromMap = window.history.state?.fromMap === true;
+
     this._companiesSub = this._companyService.listCompanies().subscribe((companies) => {
       this.allCompanies = companies;
       this.isLoading = false;
@@ -93,7 +97,11 @@ export class DirectoryComponent implements OnInit, OnDestroy {
   }
 
   public goBack(): void {
-    this._router.navigate(['/']);
+    if (this._cameFromMap) {
+      this._router.navigate(['/map']);
+    } else {
+      this._router.navigate(['/']);
+    }
   }
 
   public openMap(): void {

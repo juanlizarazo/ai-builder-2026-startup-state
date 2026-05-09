@@ -4,7 +4,9 @@ import {
   GoogleAuthProvider,
   User,
   authState,
+  linkWithPopup,
   signInAnonymously,
+  signInWithCredential,
   signInWithPopup,
   signOut
 } from '@angular/fire/auth';
@@ -34,8 +36,33 @@ export class AuthService {
 
   public async linkOrSignInWithGoogle(userKind: 'founder' | 'investor' = 'founder'): Promise<'linked' | 'signed-in'> {
     const provider = new GoogleAuthProvider();
-    const credential = await signInWithPopup(this._auth, provider);
+    const currentUser = this._auth.currentUser;
 
+    if (currentUser?.isAnonymous) {
+      try {
+        const linked = await linkWithPopup(currentUser, provider);
+        await this._upsertUser(linked.user, userKind);
+
+        return 'linked';
+      } catch (error: unknown) {
+        const firebaseError = error as { code?: string };
+
+        if (firebaseError?.code !== 'auth/credential-already-in-use') {
+          throw error;
+        }
+
+        const existingCredential = GoogleAuthProvider.credentialFromError(error as Parameters<typeof GoogleAuthProvider.credentialFromError>[0]);
+
+        if (existingCredential) {
+          const signedIn = await signInWithCredential(this._auth, existingCredential);
+          await this._upsertUser(signedIn.user, userKind);
+
+          return 'signed-in';
+        }
+      }
+    }
+
+    const credential = await signInWithPopup(this._auth, provider);
     await this._upsertUser(credential.user, userKind);
 
     return 'signed-in';

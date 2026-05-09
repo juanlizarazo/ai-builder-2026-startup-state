@@ -16,7 +16,7 @@
         <mat-icon>tune</mat-icon>
         <span>Filter{{ hasActiveFilters ? ' (' + (selectedSectors.size + selectedStages.size + (filterHiringOnly ? 1 : 0)) + ')' : '' }}</span>
       </button>
-      <a class="control-btn" routerLink="/directory">
+      <a class="control-btn" routerLink="/directory" [state]="{ fromMap: true }">
         <mat-icon>list</mat-icon>
         <span>List</span>
       </a>
@@ -71,5 +71,93 @@
 
   <!-- Map container -->
   <div id="map-container" class="map-container"></div>
+
+  <!-- Company aside panel -->
+  @if (selectedCompany) {
+    <div class="company-panel">
+      <div class="company-panel-header">
+        <div class="company-panel-name">{{ selectedCompany.name }}</div>
+        <button class="company-panel-close" (click)="closeCompanyPanel()" aria-label="Close">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- Hero: photo or static map -->
+      @if (selectedCompany.photoUrls.length) {
+        <div class="company-panel-hero">
+          <img [src]="selectedCompany.photoUrls[0]" [alt]="selectedCompany.name" class="company-panel-hero-img">
+          @if (selectedCompany.isHiring) {
+            <span class="company-panel-hiring">
+              <span class="hiring-dot"></span>Hiring
+            </span>
+          }
+        </div>
+      } @else if (getStaticMapUrl(selectedCompany)) {
+        <div class="company-panel-hero">
+          <img [src]="getStaticMapUrl(selectedCompany)!" [alt]="selectedCompany.name + ' location'" class="company-panel-hero-img">
+          @if (selectedCompany.isHiring) {
+            <span class="company-panel-hiring">
+              <span class="hiring-dot"></span>Hiring
+            </span>
+          }
+        </div>
+      }
+
+      <div class="company-panel-body">
+        <div class="company-tags">
+          @if (selectedCompany.sector) {
+            <span class="company-tag">{{ selectedCompany.sector }}</span>
+          }
+          @if (selectedCompany.stage) {
+            <span class="company-tag">{{ selectedCompany.stage }}</span>
+          }
+          @if (!selectedCompany.photoUrls.length && !getStaticMapUrl(selectedCompany) && selectedCompany.isHiring) {
+            <span class="company-tag company-tag--hiring">
+              <span class="hiring-dot"></span>
+              Hiring
+            </span>
+          }
+        </div>
+
+        @if (selectedCompany.description) {
+          <p class="company-description">{{ selectedCompany.description }}</p>
+        }
+
+        <div class="company-meta">
+          @if (selectedCompany.address || selectedCompany.city) {
+            <div class="company-meta-item">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ selectedCompany.address || (selectedCompany.city + ', ' + (selectedCompany.state ?? 'UT')) }}</span>
+            </div>
+          }
+          @if (selectedCompany.employeeCount) {
+            <div class="company-meta-item">
+              <mat-icon>people</mat-icon>
+              <span>{{ selectedCompany.employeeCount }} employees</span>
+            </div>
+          }
+          @if (selectedCompany.yearFounded) {
+            <div class="company-meta-item">
+              <mat-icon>calendar_today</mat-icon>
+              <span>Founded {{ selectedCompany.yearFounded }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="company-panel-actions">
+          <a class="company-action-primary" [routerLink]="['/companies', selectedCompany.id]">
+            View full profile
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+          @if (selectedCompany.website) {
+            <a class="company-action-secondary" [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer">
+              <mat-icon>language</mat-icon>
+              Website
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  }
 
 </div>

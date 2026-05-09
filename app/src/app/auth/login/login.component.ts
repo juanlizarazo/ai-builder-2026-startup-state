@@ -41,9 +41,15 @@ export class LoginComponent implements OnInit {
     try {
       await this._authService.linkOrSignInWithGoogle();
 
-      await this._router.navigate(['/auth/role-select'], {
-        queryParams: { redirectTo: this.redirectTo }
-      });
+      const roleAlreadySet = !!localStorage.getItem('hackathon_role');
+
+      if (roleAlreadySet) {
+        await this._router.navigateByUrl(this.redirectTo);
+      } else {
+        await this._router.navigate(['/auth/role-select'], {
+          queryParams: { redirectTo: this.redirectTo }
+        });
+      }
     } catch {
       this.error = 'Sign in failed. Please try again.';
     } finally {

@@ -1,0 +1,86 @@
+<div class="my-companies-page">
+  <div class="my-companies-inner">
+
+    <div class="ss-page-header">
+      <div class="ss-page-header-left">
+        <h1 class="ss-page-title">My Companies</h1>
+        <p class="ss-page-subtitle">Companies you've claimed and can manage</p>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+    } @else if (errorMessage) {
+      <p class="error-text">{{ errorMessage }}</p>
+    } @else if (claimedCompanies.length === 0) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">business</mat-icon>
+        <p class="empty-title">No companies yet</p>
+        <p class="empty-sub">Find your company on the map or directory and claim it to manage its profile.</p>
+        <div class="empty-actions">
+          <a mat-flat-button routerLink="/map">
+            <div class="btn-content">
+              <mat-icon>map</mat-icon>
+              <span>Browse the map</span>
+            </div>
+          </a>
+          <a mat-stroked-button routerLink="/companies/directory">
+            <div class="btn-content">
+              <mat-icon>search</mat-icon>
+              <span>Search directory</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    } @else {
+      <div class="company-list">
+        @for (item of claimedCompanies; track item.company.id) {
+          <div class="company-card">
+            <div class="card-body">
+              <div class="card-info">
+                <div class="company-name-row">
+                  <p class="company-name">{{ item.company.name }}</p>
+                  <span class="status-badge" [class]="'status-' + item.claimStatus">
+                    {{ getStatusLabel(item.claimStatus) }}
+                  </span>
+                </div>
+                @if (item.company.sector || item.company.stage) {
+                  <p class="company-meta">
+                    @if (item.company.sector) { {{ item.company.sector }} }
+                    @if (item.company.sector && item.company.stage) { · }
+                    @if (item.company.stage) { {{ item.company.stage }} }
+                  </p>
+                }
+                @if (item.company.city) {
+                  <p class="company-location">
+                    <mat-icon class="location-icon">location_on</mat-icon>
+                    {{ item.company.city }}@if (item.company.state) {, {{ item.company.state }}}
+                  </p>
+                }
+              </div>
+              <div class="card-actions">
+                <a mat-stroked-button [routerLink]="['/companies', item.company.id]">
+                  <div class="btn-content">
+                    <mat-icon>visibility</mat-icon>
+                    <span>View</span>
+                  </div>
+                </a>
+                @if (item.claimStatus === 'approved') {
+                  <a mat-flat-button [routerLink]="['/companies', item.company.id, 'edit']">
+                    <div class="btn-content">
+                      <mat-icon>edit</mat-icon>
+                      <span>Edit profile</span>
+                    </div>
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</div>

@@ -715,6 +715,16 @@
   </div>
   </div>
 
+  <!-- Navigator chat dock (owner only) -->
+  @if (isOwner) {
+    <div class="chat-dock-wrapper">
+      <ss-chat-dock
+        [sessionId]="sessionId"
+        (citationClicked)="scrollToCard($event)"
+      ></ss-chat-dock>
+    </div>
+  }
+
   <!-- Save briefing panel (anonymous owner only) -->
   @if (isOwner && isAnonymous) {
     <ss-side-panel

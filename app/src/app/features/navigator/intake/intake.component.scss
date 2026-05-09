@@ -6,12 +6,12 @@
 // ─── Page shell ───────────────────────────────────────────────────────────────
 
 .intake-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 52px);
   background: radial-gradient(ellipse 80% 60% at 50% 30%, #eef2ff 0%, #f8fafc 100%);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 48px 24px 72px;
+  padding: 40px 24px 40px;
 }
 
 .intake-container {
@@ -54,6 +54,23 @@
   line-height: 1.7;
 }
 
+// ─── Progress bar ─────────────────────────────────────────────────────────────
+
+.intake-progress-bar {
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.intake-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
 // ─── Sentence builder ─────────────────────────────────────────────────────────
 
 .sentence-builder {
@@ -70,29 +87,150 @@
 
 .sentence-line {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 24px;
+  flex-direction: column;
   border-bottom: 1px solid #f1f5f9;
-  transition: background 0.15s ease;
+  border-left: 3px solid transparent;
+  transition: border-left-color 0.2s ease;
 
   &:last-child {
     border-bottom: none;
   }
 
-  &:hover {
-    background: #fafbff;
+  &.filled {
+    border-left-color: #6366f1;
+  }
+
+  &.is-open {
+    background: rgba(99, 102, 241, 0.015);
+
+    .sentence-picker-outer {
+      grid-template-rows: 1fr;
+    }
   }
 }
 
+.sentence-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  transition: background 0.15s ease;
+  cursor: default;
+
+  &:hover {
+    background: rgba(99, 102, 241, 0.02);
+  }
+}
+
+// ─── Inline picker expansion (CSS grid trick for smooth height) ───────────────
+
+.sentence-picker-outer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sentence-picker {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.picker-chips-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 4px 24px 16px 62px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.picker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+
+  &:hover {
+    border-color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.05);
+    color: #4f46e5;
+    transform: translateY(-1px);
+  }
+
+  &.selected {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+    color: #4338ca;
+    font-weight: 650;
+  }
+}
+
+.chip-check {
+  font-size: 0.75rem;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.picker-confirm {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 24px 16px 62px;
+}
+
+.picker-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 99px;
+  border: none;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, transform 0.1s ease;
+
+  &:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+  }
+}
+
+// ─── Step indicator ───────────────────────────────────────────────────────────
+
 .sentence-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+.step-empty {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   font-weight: 700;
   color: #c7d2fe;
   letter-spacing: 0.05em;
-  min-width: 22px;
-  flex-shrink: 0;
+}
+
+.step-check {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #6366f1;
 }
 
 .sentence-content {
@@ -231,23 +369,13 @@
   gap: 16px;
 }
 
-.completion-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #e2e8f0;
-  transition: background 0.2s ease, transform 0.2s ease;
-
-  &.active {
-    background: #6366f1;
-    transform: scale(1.3);
-  }
+.completion-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
 }
 
 .submit-btn {
@@ -281,73 +409,27 @@
   }
 }
 
-// ─── Picker styles ────────────────────────────────────────────────────────────
-
-.picker-options {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 8px;
-}
-
-.picker-option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #ffffff;
-  text-align: left;
-  font-size: 0.95rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  color: #374151;
-
-  &:hover {
-    border-color: #6366f1;
-    color: #4f46e5;
-    background: rgba(99, 102, 241, 0.03);
-  }
-
-  &.selected {
-    border-color: #6366f1;
-    background: rgba(99, 102, 241, 0.06);
-    color: #4338ca;
-    font-weight: 600;
-  }
-}
-
-.check-mark {
-  color: #6366f1;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.picker-actions {
-  margin-top: 16px;
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 16px;
-  border-top: 1px solid #f1f5f9;
-}
-
 // ─── Responsive ───────────────────────────────────────────────────────────────
 
 @media (max-width: 599.98px) {
   .intake-page {
-    align-items: flex-start;
-    padding: 40px 16px 64px;
+    padding: 24px 16px 32px;
   }
 
   .intake-title {
     font-size: 2rem;
   }
 
-  .sentence-line {
+  .sentence-row {
     padding: 14px 16px;
+  }
+
+  .picker-chips-inner {
+    padding: 4px 16px 14px 46px;
+  }
+
+  .picker-confirm {
+    padding: 8px 16px 14px 46px;
   }
 
   .sentence-content {
@@ -367,8 +449,12 @@
   }
 
   .intake-actions {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .completion-label {
+    text-align: center;
   }
 
   .submit-btn {
