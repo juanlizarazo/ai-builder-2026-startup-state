@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -27,6 +28,7 @@ import { MAPBOX_ACCESS_TOKEN } from '../company.constants';
 export class CompanyDetailComponent implements OnInit {
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
+  private readonly _location = inject(Location);
   private readonly _companyService = inject(CompanyService);
   private readonly _auth = inject(Auth);
   private readonly _dialog = inject(MatDialog);
@@ -60,7 +62,7 @@ export class CompanyDetailComponent implements OnInit {
   }
 
   public goBack(): void {
-    this._router.navigate(['/directory']);
+    this._location.back();
   }
 
   public openClaimDialog(): void {

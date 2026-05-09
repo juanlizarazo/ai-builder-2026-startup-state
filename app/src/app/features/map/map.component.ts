@@ -47,11 +47,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     let results = this.companies;
 
     if (this.selectedSectors.size > 0) {
-      results = results.filter((c) => c.sector && this.selectedSectors.has(c.sector));
+      results = results.filter((c) => c.sector && this.selectedSectors.has(c.sector.trim()));
     }
 
     if (this.selectedStages.size > 0) {
-      results = results.filter((c) => c.stage && this.selectedStages.has(c.stage));
+      results = results.filter((c) => c.stage && this.selectedStages.has(c.stage.trim()));
     }
 
     if (this.filterHiringOnly) {

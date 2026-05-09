@@ -54,7 +54,7 @@
 
 .map-count {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #64748b;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -63,15 +63,15 @@
 .control-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
+  gap: 7px;
+  padding: 8px 16px;
   border-radius: 20px;
   background: rgba(8, 14, 26, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   font-family: inherit;
@@ -79,9 +79,9 @@
   transition: all 0.15s ease;
 
   mat-icon {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
   }
 
   &:hover {
@@ -123,14 +123,14 @@
 }
 
 .filter-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: #475569;
   white-space: nowrap;
-  padding-top: 5px;
-  min-width: 44px;
+  padding-top: 6px;
+  min-width: 48px;
 }
 
 .chip-row {
@@ -142,12 +142,12 @@
 .filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 6px;
+  padding: 6px 14px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   font-family: inherit;
   color: #94a3b8;
@@ -178,10 +178,10 @@
   background: none;
   border: none;
   color: #475569;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   font-family: inherit;
-  padding: 3px 8px;
+  padding: 6px 10px;
   transition: color 0.15s ease;
 
   &:hover {

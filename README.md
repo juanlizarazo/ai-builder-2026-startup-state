@@ -91,3 +91,19 @@ After the briefing loads, Claude Haiku generates 3 context-aware follow-up quest
 Built solo over a weekend by **[Juan Lizarazo](https://juanlizarazo.com)** for the **Utah Governor's Office of Economic Development AI Builder Day**. The challenge: build a working prototype of the Startup State platform — a resource navigator and startup map — production-quality enough to go live on `startup.utah.gov` and be shown to international investors.
 
 Prize: $10,000 cash + potential to go live on the official state website.
+
+---
+
+## Requirements Checklist
+
+| Requirement | Status |
+|-------------|--------|
+| Working prototype / live demo | ✅ |
+| Personalized resource experience (AI) | ✅ |
+| Easily updatable without redeployment (admin CRUD) | ✅ |
+| Map: self-service company profiles | ✅ |
+| Map: rich profile pages (all required fields) | ✅ |
+| Map: filterable by sector, stage, hiring status | ✅ |
+| Map: verification flow for claims | ✅ (token-based email) |
+| Dual audience — founders + investors | ✅ |
+| Production quality | ✅ |

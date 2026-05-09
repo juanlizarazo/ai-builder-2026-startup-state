@@ -38,7 +38,7 @@ const firestore_1 = require("firebase-admin/firestore");
 const https_1 = require("firebase-functions/v2/https");
 const logger = __importStar(require("firebase-functions/logger"));
 const email_1 = require("../shared/email");
-const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
+const BASE_URL = 'http://startup.juanlizarazo.com';
 exports.approveClaim = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] }, async (request) => {
     var _a;
     if (!((_a = request.auth) === null || _a === void 0 ? void 0 : _a.uid)) {
@@ -73,12 +73,17 @@ exports.approveClaim = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] }, asyn
     await batch.commit();
     const companyName = companySnap.exists ? companySnap.data()['name'] : 'your company';
     const editUrl = `${BASE_URL}/companies/${claim['companyId']}/edit`;
-    await (0, email_1.sendEmail)({
-        to: claim['claimerEmail'],
-        subject: `You're verified — start editing ${companyName} on Startup State`,
-        html: _renderApprovalEmail(claim['claimerName'], companyName, editUrl),
-        text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
-    });
+    try {
+        await (0, email_1.sendEmail)({
+            to: claim['claimerEmail'],
+            subject: `You're verified — start editing ${companyName} on Startup State`,
+            html: _renderApprovalEmail(claim['claimerName'], companyName, editUrl),
+            text: `Hi ${claim['claimerName']},\n\nYour claim for ${companyName} has been approved.\nEdit your profile: ${editUrl}`
+        });
+    }
+    catch (emailError) {
+        logger.error('Failed to send claim approval email', { claimId, error: emailError });
+    }
     logger.info('Claim approved', { claimId, companyId: claim['companyId'], adminUid: request.auth.uid });
     return { success: true };
 });
