@@ -142,6 +142,7 @@ Return ONLY the JSON object.`;
     const sessionRef = db.collection('sessions').doc();
     await sessionRef.set({
         uid,
+        kind: 'founder',
         profileSnapshot: profile,
         recommendations,
         summary,
