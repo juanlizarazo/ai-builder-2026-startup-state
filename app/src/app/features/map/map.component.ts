@@ -55,7 +55,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this._map = new mapboxgl.Map({
       container: 'map-container',
-      style: 'mapbox://styles/mapbox/streets-v12',
+      style: 'mapbox://styles/mapbox/dark-v11',
       center: UTAH_CENTER,
       zoom: UTAH_DEFAULT_ZOOM
     });
