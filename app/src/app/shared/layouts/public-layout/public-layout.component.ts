@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { AuthService } from '@app/core/services/auth.service';
+import { HACKATHON_ROLE_KEY } from '@app/auth/role-select/role-select.component';
 
 @Component({
   selector: 'ss-public-layout',
@@ -16,6 +17,7 @@ import { AuthService } from '@app/core/services/auth.service';
 })
 export class PublicLayoutComponent implements OnInit, OnDestroy {
   public isAuthenticated = false;
+  public isAdmin = false;
   public userInitials = '';
   public userEmail = '';
 
@@ -26,6 +28,7 @@ export class PublicLayoutComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this._authSub = this._authService.user$.subscribe((user) => {
       this.isAuthenticated = !!user && !user.isAnonymous;
+      this.isAdmin = this.isAuthenticated && localStorage.getItem(HACKATHON_ROLE_KEY) === 'admin';
       this.userEmail = user?.email ?? '';
 
       const name = user?.displayName;
