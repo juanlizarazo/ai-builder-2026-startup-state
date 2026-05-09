@@ -36,6 +36,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   private _companiesSub?: Subscription;
   private _mapLoaded = false;
   private _companiesReady = false;
+  private _markersAdded = false;
 
   public ngOnInit(): void {
     this._companiesSub = this._companyService.listCompanies().subscribe((companies) => {
@@ -43,7 +44,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       this.isLoading = false;
       this._companiesReady = true;
 
-      if (this._mapLoaded) {
+      if (this._mapLoaded && !this._markersAdded) {
         this._addCompanyMarkers();
       }
     });
@@ -54,7 +55,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this._map = new mapboxgl.Map({
       container: 'map-container',
-      style: 'mapbox://styles/mapbox/light-v11',
+      style: 'mapbox://styles/mapbox/streets-v12',
       center: UTAH_CENTER,
       zoom: UTAH_DEFAULT_ZOOM
     });
@@ -64,7 +65,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     this._map.on('load', () => {
       this._mapLoaded = true;
 
-      if (this._companiesReady) {
+      if (this._companiesReady && !this._markersAdded) {
         this._addCompanyMarkers();
       }
     });
@@ -90,10 +91,24 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     this._router.navigate(['/']);
   }
 
+  public getStaticMapUrl(company: ICompanyRecord): string | null {
+    if (!company.lat || !company.lng) {
+      return null;
+    }
+
+    const lng = company.lng.toFixed(6);
+    const lat = company.lat.toFixed(6);
+    const markerColor = '3b4cca';
+
+    return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+${markerColor}(${lng},${lat})/${lng},${lat},15,0/400x240@2x?access_token=${MAPBOX_ACCESS_TOKEN}`;
+  }
+
   private _addCompanyMarkers(): void {
-    if (!this._map) {
+    if (!this._map || this._markersAdded) {
       return;
     }
+
+    this._markersAdded = true;
 
     const geocodedCompanies = this.companies.filter(
       (company) => company.lat != null && company.lng != null
@@ -135,9 +150,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         'circle-color': '#3B4CCA',
         'circle-radius': [
           'step', ['get', 'point_count'],
-          20, 5, 28, 20, 36
+          22, 5, 30, 20, 38
         ],
-        'circle-opacity': 0.9
+        'circle-opacity': 0.92,
+        'circle-stroke-width': 3,
+        'circle-stroke-color': 'rgba(59,76,202,0.25)'
       }
     });
 
@@ -163,10 +180,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       filter: ['!', ['has', 'point_count']],
       paint: {
         'circle-color': '#3B4CCA',
-        'circle-radius': 7,
-        'circle-stroke-width': 2,
+        'circle-radius': 8,
+        'circle-stroke-width': 2.5,
         'circle-stroke-color': '#ffffff',
-        'circle-opacity': 0.85
+        'circle-opacity': 0.9
       }
     });
 

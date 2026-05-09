@@ -8,7 +8,7 @@
     <div class="toolbar-info">
       <span class="toolbar-title">Utah Startup Ecosystem</span>
       @if (!isLoading) {
-        <span class="toolbar-count">{{ companies.length }} companies</span>
+        <span class="toolbar-count">{{ companies.length }} companies mapped</span>
       }
     </div>
     <a mat-stroked-button class="directory-btn" routerLink="/directory">
@@ -39,6 +39,29 @@
     @if (selectedCompany) {
       <div class="panel-company">
 
+        <!-- Satellite location thumbnail -->
+        @if (getStaticMapUrl(selectedCompany); as mapUrl) {
+          <div class="panel-map-preview">
+            <img
+              [src]="mapUrl"
+              [alt]="selectedCompany.name + ' location'"
+              class="panel-map-img"
+              loading="lazy">
+            @if (selectedCompany.city) {
+              <div class="panel-map-label">
+                <mat-icon>location_on</mat-icon>
+                {{ selectedCompany.city }}, UT
+              </div>
+            }
+          </div>
+        } @else if (selectedCompany.city) {
+          <div class="panel-location-row">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ selectedCompany.city }}, UT</span>
+          </div>
+        }
+
+        <!-- Chips -->
         <div class="panel-chips">
           @if (selectedCompany.sector) {
             <span class="panel-chip panel-chip--sector">{{ selectedCompany.sector }}</span>
@@ -51,27 +74,51 @@
           }
         </div>
 
+        <!-- Description -->
         @if (selectedCompany.description) {
           <p class="panel-description">{{ selectedCompany.description }}</p>
         }
 
-        @if (selectedCompany.city) {
-          <p class="panel-location">
-            <mat-icon>location_on</mat-icon>
-            {{ selectedCompany.city }}, UT
-          </p>
-        }
+        <!-- Metadata -->
+        <div class="panel-meta">
+          @if (selectedCompany.employeeCount) {
+            <div class="panel-meta-row">
+              <mat-icon>people</mat-icon>
+              <span>{{ selectedCompany.employeeCount }} employees</span>
+            </div>
+          }
+          @if (selectedCompany.yearFounded) {
+            <div class="panel-meta-row">
+              <mat-icon>calendar_today</mat-icon>
+              <span>Founded {{ selectedCompany.yearFounded }}</span>
+            </div>
+          }
+          @if (selectedCompany.website) {
+            <div class="panel-meta-row">
+              <mat-icon>language</mat-icon>
+              <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="panel-meta-link">
+                {{ selectedCompany.website }}
+              </a>
+            </div>
+          }
+          @if (selectedCompany.linkedin) {
+            <div class="panel-meta-row">
+              <mat-icon>link</mat-icon>
+              <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="panel-meta-link">
+                LinkedIn profile
+              </a>
+            </div>
+          }
+        </div>
 
+        <!-- Actions -->
         <div class="panel-actions">
           <button mat-flat-button (click)="viewProfile()">
             <div class="btn-content">
-              <mat-icon>open_in_new</mat-icon>
-              <span>View profile</span>
+              <mat-icon>person</mat-icon>
+              <span>View full profile</span>
             </div>
           </button>
-          @if (selectedCompany.website) {
-            <a mat-stroked-button [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer">Website</a>
-          }
         </div>
 
       </div>
