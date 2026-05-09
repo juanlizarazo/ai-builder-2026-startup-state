@@ -337,5 +337,10 @@ export class BriefingComponent implements OnInit, OnDestroy {
       clearTimeout(this._linkCopiedTimeout);
       this._linkCopiedTimeout = undefined;
     }
+
+    if (this._linkCopiedTimeout) {
+      clearTimeout(this._linkCopiedTimeout);
+      this._linkCopiedTimeout = undefined;
+    }
   }
 }
