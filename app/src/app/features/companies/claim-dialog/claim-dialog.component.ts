@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Auth } from '@angular/fire/auth';
 
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { ClaimService } from '../services/claim.service';
@@ -37,6 +38,7 @@ export class ClaimDialogComponent {
   private readonly _router = inject(Router);
   private readonly _dialogRef = inject(MatDialogRef<ClaimDialogComponent>);
   private readonly _claimService = inject(ClaimService);
+  private readonly _auth = inject(Auth);
 
   public readonly data = inject<IDialogData>(MAT_DIALOG_DATA);
 
@@ -45,10 +47,16 @@ export class ClaimDialogComponent {
   public saveError = '';
 
   public readonly form = this._fb.group({
-    claimerName: ['', Validators.required],
-    claimerRole: ['', Validators.required],
-    claimerEmail: ['', [Validators.required, Validators.email]]
+    claimerRole: ['', Validators.required]
   });
+
+  public get claimerEmail(): string {
+    return this._auth.currentUser?.email ?? '';
+  }
+
+  public get claimerName(): string {
+    return this._auth.currentUser?.displayName || this._auth.currentUser?.email || '';
+  }
 
   public async onSubmit(): Promise<void> {
     if (this.form.invalid || this.isSubmitting) {
@@ -61,9 +69,9 @@ export class ClaimDialogComponent {
     try {
       const result = await this._claimService.requestClaim({
         companyId: this.data.companyId,
-        claimerName: this.form.value.claimerName!,
+        claimerName: this.claimerName,
         claimerRole: this.form.value.claimerRole!,
-        claimerEmail: this.form.value.claimerEmail!
+        claimerEmail: this.claimerEmail
       });
 
       if (result.autoApproved && result.companyId) {

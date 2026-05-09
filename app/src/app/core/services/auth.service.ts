@@ -4,7 +4,6 @@ import {
   GoogleAuthProvider,
   User,
   authState,
-  linkWithPopup,
   signInAnonymously,
   signInWithPopup,
   signOut
@@ -35,25 +34,9 @@ export class AuthService {
 
   public async linkOrSignInWithGoogle(userKind: 'founder' | 'investor' = 'founder'): Promise<'linked' | 'signed-in'> {
     const provider = new GoogleAuthProvider();
+    const credential = await signInWithPopup(this._auth, provider);
 
-    if (this._auth.currentUser?.isAnonymous) {
-      try {
-        const credential = await linkWithPopup(this._auth.currentUser, provider);
-        await this._upsertUser(credential.user, userKind);
-
-        return 'linked';
-      } catch (error: unknown) {
-        if (this._isCredentialAlreadyInUse(error)) {
-          await signInWithPopup(this._auth, provider);
-
-          return 'signed-in';
-        }
-
-        throw error;
-      }
-    }
-
-    await signInWithPopup(this._auth, provider);
+    await this._upsertUser(credential.user, userKind);
 
     return 'signed-in';
   }
@@ -93,12 +76,5 @@ export class AuthService {
     );
   }
 
-  private _isCredentialAlreadyInUse(error: unknown): boolean {
-    return (
-      typeof error === 'object' &&
-      error !== null &&
-      'code' in error &&
-      (error as { code: string }).code === 'auth/credential-already-in-use'
-    );
-  }
+
 }
