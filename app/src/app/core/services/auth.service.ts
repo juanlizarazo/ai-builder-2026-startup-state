@@ -1,11 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import {
   Auth,
+  AuthCredential,
   GoogleAuthProvider,
   User,
   authState,
   linkWithPopup,
   signInAnonymously,
+  signInWithCredential,
   signInWithPopup,
   signOut
 } from '@angular/fire/auth';
@@ -39,15 +41,22 @@ export class AuthService {
 
     if (currentUser?.isAnonymous) {
       try {
-        const credential = await linkWithPopup(currentUser, provider);
-        await this._upsertUser(credential.user, userKind);
+        const linked = await linkWithPopup(currentUser, provider);
+        await this._upsertUser(linked.user, userKind);
 
         return 'linked';
       } catch (error: unknown) {
-        const firebaseError = error as { code?: string };
+        const firebaseError = error as { code?: string; credential?: AuthCredential };
 
         if (firebaseError?.code !== 'auth/credential-already-in-use') {
           throw error;
+        }
+
+        if (firebaseError.credential) {
+          const signedIn = await signInWithCredential(this._auth, firebaseError.credential);
+          await this._upsertUser(signedIn.user, userKind);
+
+          return 'signed-in';
         }
       }
     }
