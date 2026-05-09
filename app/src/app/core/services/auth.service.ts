@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import {
   Auth,
-  AuthCredential,
   GoogleAuthProvider,
   User,
   authState,
@@ -46,14 +45,16 @@ export class AuthService {
 
         return 'linked';
       } catch (error: unknown) {
-        const firebaseError = error as { code?: string; credential?: AuthCredential };
+        const firebaseError = error as { code?: string };
 
         if (firebaseError?.code !== 'auth/credential-already-in-use') {
           throw error;
         }
 
-        if (firebaseError.credential) {
-          const signedIn = await signInWithCredential(this._auth, firebaseError.credential);
+        const existingCredential = GoogleAuthProvider.credentialFromError(error as Parameters<typeof GoogleAuthProvider.credentialFromError>[0]);
+
+        if (existingCredential) {
+          const signedIn = await signInWithCredential(this._auth, existingCredential);
           await this._upsertUser(signedIn.user, userKind);
 
           return 'signed-in';
