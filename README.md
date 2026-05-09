@@ -37,6 +37,45 @@ An interactive visual map of every business in Utah's startup ecosystem — buil
 
 ---
 
+## How the AI Works
+
+### Step 1 — Founder fills out a short intake form
+Stage, industry, county, needs. Takes under a minute.
+
+### Step 2 — Scoring filters the resource library
+Every published resource is scored against the founder's profile:
+
+| Match | Points |
+|-------|--------|
+| Stage match | +3 |
+| Industry overlap | +2 |
+| Location (county) match | +2 |
+| Each matching need (up to 3) | +1 each |
+
+The top 15 resources by score become candidates.
+
+### Step 3 — Claude Sonnet ranks and explains
+The 15 candidates go to **Claude Sonnet** with the founder's full profile. Claude returns exactly 6 picks, tiered by relevance, each with a one-sentence rationale written for that specific founder:
+
+- **Most Relevant** — act on these now
+- **Worth Knowing** — good to be aware of
+- **Save for Later** — relevant at a future stage
+
+Claude also writes a 2–3 sentence personalized summary at the top of the briefing.
+
+### Step 4 — Live chat with Claude Haiku
+After receiving their briefing, founders can ask follow-up questions. Each message goes to **Claude Haiku** (fast, low-latency) with:
+- The founder's profile as context
+- Their top-ranked resources in the system prompt
+- The full conversation history
+
+Claude can cite specific resources inline using `[RESOURCE:id]` notation — those citations render as clickable links that scroll to the resource card in the briefing.
+
+### Step 5 — Suggested follow-ups
+After the briefing loads, Claude Haiku generates 3 context-aware follow-up questions tailored to the founder's stage, county, and needs — so they know exactly what to ask next.
+
+---
+
 ## Stack
 
 - **Frontend**: Angular 21 (standalone), Angular Material, SCSS
