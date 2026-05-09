@@ -7,12 +7,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
-import { RouterModule, RouterOutlet } from '@angular/router';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Auth } from '@angular/fire/auth';
 
 import { LoadingService } from '@app/core/services/loading.service';
+import { AuthService } from '@app/core/services/auth.service';
 
 @Component({
   selector: 'ss-main-layout',
@@ -38,6 +39,8 @@ export class MainLayoutComponent implements OnInit {
   public readonly loadingService = inject(LoadingService);
   private readonly _breakpointObserver = inject(BreakpointObserver);
   private readonly _auth = inject(Auth);
+  private readonly _authService = inject(AuthService);
+  private readonly _router = inject(Router);
 
   public get userName(): string {
     return this._auth.currentUser?.displayName ?? '';
@@ -84,5 +87,10 @@ export class MainLayoutComponent implements OnInit {
     if (this.sidenavMode === 'push') {
       await sidenav.close();
     }
+  }
+
+  public async signOut(): Promise<void> {
+    await this._authService.signOut();
+    await this._router.navigate(['/']);
   }
 }

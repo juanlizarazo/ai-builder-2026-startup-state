@@ -40,7 +40,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 80px 40px;
+  padding: 120px 40px 80px;
 }
 
 .hex-grid {
@@ -192,6 +192,82 @@
   flex-shrink: 0;
 }
 
+// Dual path cards
+.hero-dual-paths {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.path-card {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.path-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.01em;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.path-investor .path-label {
+  color: #fbbf24;
+}
+
+.path-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.path-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.path-or {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-secondary {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.cta-map {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+}
+
 // CTA buttons
 .hero-actions {
   display: flex;
@@ -200,13 +276,30 @@
 }
 
 .cta-primary {
-  height: 48px !important;
+  height: 44px !important;
   border-radius: 8px !important;
-  font-size: 0.95rem !important;
+  font-size: 0.9rem !important;
   font-weight: 600 !important;
-  padding: 0 24px !important;
+  padding: 0 20px !important;
   background: #ffffff !important;
   color: #080e1a !important;
+  width: 100%;
+}
+
+.cta-investor {
+  height: 44px !important;
+  border-radius: 8px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  padding: 0 20px !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  width: 100%;
+
+  &:hover {
+    border-color: rgba(251, 191, 36, 0.65) !important;
+    background: rgba(251, 191, 36, 0.05) !important;
+  }
 }
 
 .cta-secondary {

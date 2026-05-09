@@ -44,6 +44,10 @@
     ],
     "rewrites": [
       {
+        "source": "/recommendCompanies",
+        "function": "recommendCompanies"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

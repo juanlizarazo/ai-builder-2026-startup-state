@@ -84,6 +84,10 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
     this._router.navigate(['/map']);
   }
 
+  public exploreAsInvestor(): void {
+    this._router.navigate(['/explore']);
+  }
+
   private _tick(): void {
     const phrase = TYPEWRITER_PHRASES[this._phraseIndex];
 

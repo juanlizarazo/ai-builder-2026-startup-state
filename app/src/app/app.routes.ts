@@ -3,6 +3,8 @@ import { authRoutes } from './auth/auth.routes';
 import { navigatorRoutes } from './features/navigator/navigator.routes';
 import { companiesRoutes } from './features/companies/companies.routes';
 import { adminRoutes } from './features/admin/admin.routes';
+import { exploreRoutes } from './features/explore/explore.routes';
+import { accountRoutes } from './account/account.routes';
 import { Layout } from '@app/core';
 
 export const routes: Routes = [
@@ -15,6 +17,8 @@ export const routes: Routes = [
   ...companiesRoutes,
   ...adminRoutes,
   ...authRoutes,
+  ...exploreRoutes,
+  ...accountRoutes,
   {
     path: 'map',
     data: { layout: Layout.Public },

@@ -1,7 +1,14 @@
 <div class="login-container">
   <div class="login-card">
     <h1 class="login-title">Startup State</h1>
-    <p class="login-subtitle">Utah's startup ecosystem</p>
+    <p class="login-subtitle">{{ contextCopy }}</p>
+
+    @if (credentialCollision) {
+      <ss-alert-banner
+        message="This Google account already has saved briefings. We've signed you in — your previous anonymous briefing won't carry over."
+        (dismissed)="credentialCollision = false">
+      </ss-alert-banner>
+    }
 
     @if (error) {
       <ss-alert-banner [message]="error" (dismissed)="error = ''"></ss-alert-banner>
@@ -9,8 +16,12 @@
 
     <button mat-flat-button class="google-btn" (click)="signInWithGoogle()" [disabled]="isLoading">
       <div class="btn-content">
-        <mat-icon>login</mat-icon>
-        <span>Continue with Google</span>
+        @if (isLoading) {
+          <span>Signing in…</span>
+        } @else {
+          <mat-icon>login</mat-icon>
+          <span>Continue with Google</span>
+        }
       </div>
     </button>
   </div>

@@ -173,6 +173,7 @@ Return ONLY the JSON object.`;
 
   await sessionRef.set({
     uid,
+    kind: 'founder',
     profileSnapshot: profile,
     recommendations,
     summary,
