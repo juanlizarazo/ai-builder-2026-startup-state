@@ -36,7 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.sendEmail = sendEmail;
 const logger = __importStar(require("firebase-functions/logger"));
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const FROM_ADDRESS = 'Startup State <onboarding@resend.dev>';
+const FROM_ADDRESS = 'Startup State <noreply@dev.juanlizarazo.com>';
 async function sendEmail(payload) {
     const apiKey = process.env['RESEND_API_KEY'];
     if (!apiKey) {

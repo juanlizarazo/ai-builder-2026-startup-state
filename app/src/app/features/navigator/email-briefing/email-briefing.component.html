@@ -1,5 +1,5 @@
 <ss-side-panel
-  title="Email my briefing"
+  title="Email my blueprint"
   [isOpen]="isOpen"
   [closable]="!isSubmitting"
   (closed)="onClose()"
@@ -9,21 +9,18 @@
       <div class="sent-icon">
         <mat-icon>mark_email_read</mat-icon>
       </div>
-      <h3 class="sent-title">Briefing sent!</h3>
-      <p class="sent-desc">We've sent your briefing to <strong>{{ form.value.email }}</strong>. Check your inbox in the next few minutes.</p>
+      <h3 class="sent-title">Blueprint sent!</h3>
+      <p class="sent-desc">We've sent your blueprint to <strong>{{ userEmail }}</strong>. Check your inbox in the next few minutes.</p>
       <button mat-flat-button (click)="onClose()">Done</button>
     </div>
   } @else {
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="email-form">
-      <p class="email-hint">We'll send a clean copy of your briefing with all your resources and rationale.</p>
+    <div class="email-confirm">
+      <p class="email-hint">We'll send a clean copy of your blueprint with all your resources and rationale.</p>
 
-      <mat-form-field appearance="outline" class="email-field">
-        <mat-label>Email address</mat-label>
-        <input matInput type="email" formControlName="email" placeholder="you@example.com" />
-        @if (form.controls.email.invalid && form.controls.email.touched) {
-          <mat-error>Enter a valid email address</mat-error>
-        }
-      </mat-form-field>
+      <div class="email-display">
+        <mat-icon>mail_outline</mat-icon>
+        <span>{{ userEmail }}</span>
+      </div>
 
       @if (saveError) {
         <ss-alert-banner [message]="saveError" (dismissed)="saveError = ''"></ss-alert-banner>
@@ -32,17 +29,18 @@
       <div class="form-actions">
         <button
           mat-flat-button
-          type="submit"
-          [disabled]="form.invalid || isSubmitting"
+          type="button"
+          [disabled]="isSubmitting"
+          (click)="onSend()"
         >
           @if (isSubmitting) {
             <mat-spinner diameter="20"></mat-spinner>
           } @else {
-            Send briefing
+            Send blueprint
           }
         </button>
         <button mat-button type="button" [disabled]="isSubmitting" (click)="onClose()">Cancel</button>
       </div>
-    </form>
+    </div>
   }
 </ss-side-panel>

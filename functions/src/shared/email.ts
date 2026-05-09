@@ -1,7 +1,7 @@
 import * as logger from 'firebase-functions/logger';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const FROM_ADDRESS = 'Startup State <onboarding@resend.dev>';
+const FROM_ADDRESS = 'Startup State <noreply@dev.juanlizarazo.com>';
 
 export interface IEmailPayload {
   to: string;

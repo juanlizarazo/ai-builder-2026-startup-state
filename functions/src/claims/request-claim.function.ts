@@ -4,7 +4,7 @@ import * as crypto from 'crypto';
 import * as logger from 'firebase-functions/logger';
 import { sendEmail } from '../shared/email';
 
-const BASE_URL = 'https://ai-builder-2026-startup-state.web.app';
+const BASE_URL = 'http://startup.juanlizarazo.com';
 const TOKEN_TTL_HOURS = 24;
 
 export const requestCompanyClaim = onCall<
@@ -74,17 +74,6 @@ export const requestCompanyClaim = onCall<
     return { claimId: claimRef.id, autoApproved: true, companyId };
   }
 
-  const existingSnap = await db.collection('claims')
-    .where('companyId', '==', companyId)
-    .where('uid', '==', request.auth.uid)
-    .where('status', 'in', ['pending', 'pending_review'])
-    .limit(1)
-    .get();
-
-  if (!existingSnap.empty) {
-    throw new HttpsError('already-exists', 'You already have a pending claim for this company. Check your email for the verification link.');
-  }
-
   const verificationToken = crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + TOKEN_TTL_HOURS * 60 * 60 * 1000);
 
@@ -104,12 +93,16 @@ export const requestCompanyClaim = onCall<
 
   const verifyUrl = `${BASE_URL}/claim/verify?token=${verificationToken}`;
 
-  await sendEmail({
-    to: claimerEmail,
-    subject: `Verify your claim for ${company['name']} on Startup State`,
-    html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
-    text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
-  });
+  try {
+    await sendEmail({
+      to: claimerEmail,
+      subject: `Verify your claim for ${company['name']} on Startup State`,
+      html: _renderVerificationEmail(claimerName, company['name'] as string, verifyUrl),
+      text: `Hi ${claimerName},\n\nVerify your claim for ${company['name']}:\n${verifyUrl}\n\nThis link expires in 24 hours.`
+    });
+  } catch (emailError) {
+    logger.error('Failed to send claim verification email', { uid: request.auth.uid, companyId, claimId: claimRef.id, error: emailError });
+  }
 
   logger.info('Company claim requested', { uid: request.auth.uid, companyId, claimId: claimRef.id });
 

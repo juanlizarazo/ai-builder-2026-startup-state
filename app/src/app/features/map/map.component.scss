@@ -1,8 +1,10 @@
 :host {
   display: block;
-  height: 100vh;
-  overflow: hidden;
-  position: relative;
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .map-page {
@@ -11,60 +13,180 @@
   height: 100%;
 }
 
-// ── Toolbar ───────────────────────────────────────────────────────────────────
+// ── Map container ─────────────────────────────────────────────────────────────
 
-.map-toolbar {
+.map-container {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
+  bottom: 0;
+}
+
+// ── Floating controls ─────────────────────────────────────────────────────────
+
+.map-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
   z-index: 10;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: rgba(8, 14, 26, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-}
-
-.back-btn {
-  flex-shrink: 0;
-  color: #94a3b8 !important;
-}
-
-.toolbar-info {
-  flex: 1;
-  display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 8px;
+  max-width: calc(100vw - 120px);
 }
 
-.toolbar-title {
-  font-family: 'Fraunces', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-.toolbar-count {
+.map-info {
+  background: rgba(8, 14, 26, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+
+.map-count {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #64748b;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
-.directory-btn {
-  flex-shrink: 0;
-  color: #cbd5e1 !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  font-size: 0.8rem !important;
-  border-radius: 6px !important;
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(8, 14, 26, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition: all 0.15s ease;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #f1f5f9;
+  }
+
+  &.active {
+    background: rgba(129, 140, 248, 0.2);
+    border-color: #818cf8;
+    color: #a5b4fc;
+  }
+}
+
+// ── Filter panel ──────────────────────────────────────────────────────────────
+
+.filter-panel {
+  background: rgba(8, 14, 26, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.filter-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  &--inline {
+    align-items: center;
+  }
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #475569;
+  white-space: nowrap;
+  padding-top: 6px;
+  min-width: 48px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #94a3b8;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #818cf8;
+    color: #a5b4fc;
+  }
+
+  &.active {
+    background: rgba(129, 140, 248, 0.15);
+    border-color: #818cf8;
+    color: #c7d2fe;
+    font-weight: 600;
+  }
+}
+
+.hiring-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 6px 10px;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #94a3b8;
+  }
 }
 
 // ── Loading overlay ───────────────────────────────────────────────────────────
@@ -85,7 +207,6 @@
   padding: 28px 36px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
 
   ::ng-deep .mat-mdc-progress-spinner circle {
     stroke: #818cf8;
@@ -94,18 +215,7 @@
   span {
     font-size: 13px;
     color: #94a3b8;
-    letter-spacing: 0.02em;
   }
-}
-
-// ── Map container ─────────────────────────────────────────────────────────────
-
-.map-container {
-  position: absolute;
-  top: 65px;
-  left: 0;
-  right: 0;
-  bottom: 0;
 }
 
 // ── Dossier tokens ────────────────────────────────────────────────────────────
@@ -118,257 +228,16 @@ $rule: rgba(255, 255, 255, 0.06);
 $amber: #F5B041;
 $hiring: #4ADE80;
 
-// ── Dossier layout ────────────────────────────────────────────────────────────
-
-.dossier {
-  display: flex;
-  flex-direction: column;
-}
-
-// ── Hero ──────────────────────────────────────────────────────────────────────
-
-.dossier-hero {
-  position: relative;
-  margin: -20px -20px 0;
-  height: 220px;
-  overflow: hidden;
-  background: #121A2B;
-
-  &--no-img {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    background: linear-gradient(135deg, #121A2B 0%, #1a2540 100%);
-  }
-}
-
-.dossier-hero-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.05) saturate(0.9);
-}
-
-.dossier-hero-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 16px 20px;
-  background: linear-gradient(180deg, transparent 0%, rgba(11, 18, 32, 0.88) 65%, $ink 100%);
-}
-
-.dossier-hero-title {
-  font-family: 'Fraunces', serif;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: $paper;
-  line-height: 1.2;
-}
-
-.dossier-hero-meta {
-  font-family: 'Inter Tight', 'Inter', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(245, 241, 232, 0.65);
-  margin-top: 4px;
-}
-
-// ── Hiring pill ───────────────────────────────────────────────────────────────
-
-.dossier-hiring {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 20px;
-  background: rgba(11, 18, 32, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  color: $hiring;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.dossier-hiring-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: $hiring;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-// ── Body container ────────────────────────────────────────────────────────────
-
-.dossier-body {
-  padding-top: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-// ── Lede ──────────────────────────────────────────────────────────────────────
-
-.dossier-lede {
-  padding-bottom: 18px;
-  border-bottom: 1px solid $rule;
-
-  p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: $body;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-}
-
-// ── Stats grid ────────────────────────────────────────────────────────────────
-
-.dossier-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 24px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid $rule;
-}
-
-.dossier-stat-label {
-  font-family: 'Inter Tight', 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: $muted;
-  margin-bottom: 4px;
-}
-
-.dossier-stat-value {
-  font-family: 'Inter Tight', 'Inter', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  color: $paper;
-
-  &--mono {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-  }
-}
-
-// ── Address ───────────────────────────────────────────────────────────────────
-
-.dossier-address {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid $rule;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: $body;
-  line-height: 1.5;
-
-  mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    color: $muted;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-}
-
-// ── Links ─────────────────────────────────────────────────────────────────────
-
-.dossier-links {
-  display: flex;
-  gap: 24px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid $rule;
-}
-
-.dossier-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  color: $body;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-bottom-color 0.15s ease;
-
-  mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-  }
-
-  &:hover {
-    color: $amber;
-    border-bottom-color: $amber;
-  }
-}
-
-// ── CTA ───────────────────────────────────────────────────────────────────────
-
-.dossier-cta {
-  padding-top: 20px;
-  padding-bottom: 4px;
-}
-
-.dossier-cta-btn {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  background: transparent;
-  border: 1px solid $amber;
-  color: $amber;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background: $amber;
-    color: $ink;
-  }
-}
-
-.btn-content {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 @media (max-width: 599.98px) {
-  .toolbar-title {
-    font-size: 0.9rem;
+  .control-btn span {
+    display: none;
   }
 
-  .dossier-hero {
-    height: 160px;
+  .control-btn {
+    padding: 6px 8px;
+  }
+
+  .filter-panel {
+    max-width: calc(100vw - 24px);
   }
 }

@@ -66,7 +66,7 @@ function renderTierSection(label, recs) {
     return `<h2 style="font-family:'Georgia',serif;font-size:15px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin:32px 0 14px;">${label}</h2>${cards}`;
 }
 exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] }, async (request) => {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
     if (!((_a = request.auth) === null || _a === void 0 ? void 0 : _a.uid)) {
         throw new https_1.HttpsError('unauthenticated', 'Sign in to email your briefing');
     }
@@ -87,11 +87,16 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
     if (session['uid'] !== request.auth.uid) {
         throw new https_1.HttpsError('permission-denied', 'Can only email your own briefing');
     }
-    const profile = session['profileSnapshot'];
-    const recommendations = (_b = session['recommendations']) !== null && _b !== void 0 ? _b : [];
-    const sessionSummary = (_c = session['summary']) !== null && _c !== void 0 ? _c : '';
+    const profile = {
+        stage: (_c = (_b = session['profileSnapshot']) === null || _b === void 0 ? void 0 : _b.stage) !== null && _c !== void 0 ? _c : '',
+        industries: (_e = (_d = session['profileSnapshot']) === null || _d === void 0 ? void 0 : _d.industries) !== null && _e !== void 0 ? _e : [],
+        county: (_g = (_f = session['profileSnapshot']) === null || _f === void 0 ? void 0 : _f.county) !== null && _g !== void 0 ? _g : '',
+        needs: (_j = (_h = session['profileSnapshot']) === null || _h === void 0 ? void 0 : _h.needs) !== null && _j !== void 0 ? _j : []
+    };
+    const recommendations = (_k = session['recommendations']) !== null && _k !== void 0 ? _k : [];
+    const sessionSummary = (_l = session['summary']) !== null && _l !== void 0 ? _l : '';
     const shortId = sessionId.substring(0, 6).toUpperCase();
-    const resourceIds = recommendations.map((r) => r.resourceId);
+    const resourceIds = recommendations.map((r) => r.resourceId).filter(Boolean);
     const resourceMap = new Map();
     await Promise.all(resourceIds.map(async (resourceId) => {
         const resourceSnap = await db.collection('resources').doc(resourceId).get();
@@ -127,7 +132,7 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
 
   <div style="padding:40px 40px 32px;">
     <h1 style="font-family:'Georgia',serif;font-size:28px;font-weight:700;color:#0f172a;margin:0 0 20px;line-height:1.2;letter-spacing:-0.02em;">
-      Your briefing for a ${profile.stage.toLowerCase()} startup in ${profile.county} County.
+      Your briefing for a ${profile.stage ? profile.stage.toLowerCase() : 'early-stage'} startup${profile.county ? ` in ${profile.county} County` : ''}.
     </h1>
 
     ${sessionSummary ? `<p style="font-size:14px;color:#6b7280;line-height:1.75;margin:0 0 32px;padding:14px 16px;background:#f8fafc;border-radius:8px;">${sessionSummary}</p>` : ''}
@@ -135,10 +140,10 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
     <div style="padding:16px 18px;background:#f8fafc;border-radius:8px;margin-bottom:32px;">
       <p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#9ca3af;">Based on what you told us</p>
       <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;">
-        <strong>Stage:</strong> ${profile.stage} &nbsp;·&nbsp;
-        <strong>Sectors:</strong> ${profile.industries.join(', ')} &nbsp;·&nbsp;
-        <strong>County:</strong> ${profile.county} &nbsp;·&nbsp;
-        <strong>Needs:</strong> ${profile.needs.join(', ')}
+        <strong>Stage:</strong> ${profile.stage || '—'} &nbsp;·&nbsp;
+        <strong>Sectors:</strong> ${profile.industries.length ? profile.industries.join(', ') : '—'} &nbsp;·&nbsp;
+        <strong>County:</strong> ${profile.county || '—'} &nbsp;·&nbsp;
+        <strong>Needs:</strong> ${profile.needs.length ? profile.needs.join(', ') : '—'}
       </p>
     </div>
 
@@ -151,7 +156,7 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
 
   <div style="padding:24px 40px;border-top:1px solid #f3f4f6;text-align:center;">
     <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.6;">
-      Sent from <a href="https://ai-builder-2026-startup-state.web.app" style="color:#6b7280;">Startup State</a> · Utah's founder briefing platform
+      Sent from <a href="http://startup.juanlizarazo.com" style="color:#6b7280;">startup.juanlizarazo.com</a> · Utah's founder briefing platform
     </p>
   </div>
 </div>
@@ -161,7 +166,7 @@ exports.sendBriefingEmail = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] },
         to: toEmail,
         subject: `Your Startup State Briefing — N°${shortId}`,
         html: htmlBody,
-        text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
+        text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: http://startup.juanlizarazo.com/b/${sessionId}`
     });
     logger.info('Briefing email sent', { uid: request.auth.uid, sessionId, toEmail });
     return { success: true };
