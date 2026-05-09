@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Subscription, combineLatest } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Subscription, combineLatest, of } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -34,7 +34,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   private _sub?: Subscription;
 
   public isLoading = true;
-  public loadError = '';
+  public resourcesError = '';
+  public claimsError = '';
   public resourceStats: IResourceStats = { total: 0, published: 0, draft: 0 };
   public pendingClaims: IAdminClaim[] = [];
   public processingClaimId = '';
@@ -42,8 +43,20 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this._sub = combineLatest([
-      this._adminService.listResources(),
-      this._adminService.listPendingClaims()
+      this._adminService.listResources().pipe(
+        catchError(() => {
+          this.resourcesError = 'Could not load resources.';
+
+          return of([]);
+        })
+      ),
+      this._adminService.listPendingClaims().pipe(
+        catchError(() => {
+          this.claimsError = 'Could not load claims. The index may still be building — refresh in a moment.';
+
+          return of([]);
+        })
+      )
     ]).pipe(
       map(([resources, claims]) => ({ resources, claims }))
     ).subscribe({
@@ -54,10 +67,6 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
           draft: resources.filter((r) => r.status === 'draft').length
         };
         this.pendingClaims = claims;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.loadError = 'Failed to load dashboard data. Please refresh.';
         this.isLoading = false;
       }
     });

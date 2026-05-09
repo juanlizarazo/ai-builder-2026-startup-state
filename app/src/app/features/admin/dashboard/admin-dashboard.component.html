@@ -5,8 +5,12 @@
     <p class="dashboard-subtitle">Startup State back office</p>
   </div>
 
-  @if (loadError) {
-    <ss-alert-banner [message]="loadError"></ss-alert-banner>
+  @if (resourcesError) {
+    <ss-alert-banner [message]="resourcesError"></ss-alert-banner>
+  }
+
+  @if (claimsError) {
+    <ss-alert-banner [message]="claimsError" type="warning"></ss-alert-banner>
   }
 
   @if (actionError) {
