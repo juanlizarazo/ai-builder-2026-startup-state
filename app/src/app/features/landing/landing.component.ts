@@ -6,6 +6,14 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { MetricsService } from '@app/core/services/metrics.service';
 
+const TYPEWRITER_PHRASES = [
+  'your blueprint.',
+  'mapped for founders.',
+  'ranked by AI.',
+  'built for builders.',
+  'filtered just for you.',
+];
+
 @Component({
   selector: 'ss-landing',
   standalone: true,
@@ -22,17 +30,23 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
   public briefingsCount = 0;
   public resourcesCount = 0;
   public companiesCount = 0;
+  public typewriterText = '';
 
   private readonly _resourcesTarget = 213;
   private readonly _companiesTarget = 223;
 
   private _metricsSub?: Subscription;
   private _observer?: IntersectionObserver;
+  private _typeTimer?: ReturnType<typeof setTimeout>;
+  private _phraseIndex = 0;
+  private _charIndex = 0;
+  private _isDeleting = false;
 
   public ngOnInit(): void {
     this._metricsSub = this._metricsService.briefingsCount().subscribe((count) => {
       this.briefingsCount = count;
     });
+    this._typeTimer = setTimeout(() => this._tick(), 700);
   }
 
   public ngAfterViewInit(): void {
@@ -56,6 +70,10 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
   public ngOnDestroy(): void {
     this._metricsSub?.unsubscribe();
     this._observer?.disconnect();
+
+    if (this._typeTimer) {
+      clearTimeout(this._typeTimer);
+    }
   }
 
   public startBriefing(): void {
@@ -64,6 +82,35 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
 
   public exploreMap(): void {
     this._router.navigate(['/map']);
+  }
+
+  private _tick(): void {
+    const phrase = TYPEWRITER_PHRASES[this._phraseIndex];
+
+    if (!this._isDeleting) {
+      this._charIndex++;
+      this.typewriterText = phrase.substring(0, this._charIndex);
+
+      if (this._charIndex === phrase.length) {
+        this._typeTimer = setTimeout(() => {
+          this._isDeleting = true;
+          this._tick();
+        }, 2400);
+
+        return;
+      }
+    } else {
+      this._charIndex--;
+      this.typewriterText = phrase.substring(0, this._charIndex);
+
+      if (this._charIndex === 0) {
+        this._isDeleting = false;
+        this._phraseIndex = (this._phraseIndex + 1) % TYPEWRITER_PHRASES.length;
+      }
+    }
+
+    const speed = this._isDeleting ? 38 : 58;
+    this._typeTimer = setTimeout(() => this._tick(), speed);
   }
 
   private _runCountUp(): void {

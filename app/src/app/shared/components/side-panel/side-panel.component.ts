@@ -10,9 +10,9 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
   imports: [MatIconModule, MatButtonModule],
   template: `
     @if (isOpen) {
-      <div class="side-panel-backdrop" (click)="closable && close()" [@fadeInOut]></div>
+      <div class="side-panel-backdrop" [class.dark]="theme === 'dark'" (click)="closable && close()" [@fadeInOut]></div>
     }
-    <div class="side-panel" [class.open]="isOpen" [class.bottom-sheet]="isMobile" [@slideInOut]="getAnimationState()">
+    <div class="side-panel" [class.open]="isOpen" [class.bottom-sheet]="isMobile" [class.theme-dark]="theme === 'dark'" [@slideInOut]="getAnimationState()">
       <div class="side-panel-header">
         <span class="side-panel-title">{{ title }}</span>
         <button mat-icon-button (click)="close()" aria-label="Close panel" [disabled]="!closable">
@@ -82,6 +82,41 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
       overflow-y: auto;
       padding: 20px;
     }
+
+    .side-panel-backdrop.dark {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .side-panel.theme-dark {
+      background: #0B1220;
+
+      .side-panel-header {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        left: auto;
+        width: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        z-index: 2;
+
+        .side-panel-title {
+          display: none;
+        }
+
+        button {
+          width: 32px;
+          height: 32px;
+          min-width: 32px;
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border-radius: 50%;
+          color: rgba(255, 255, 255, 0.8) !important;
+        }
+      }
+    }
   `],
   animations: [
     trigger('slideInOut', [
@@ -109,6 +144,7 @@ export class SidePanelComponent implements OnChanges, OnDestroy {
   @Input() public title = '';
   @Input() public isOpen = false;
   @Input() public closable = true;
+  @Input() public theme: 'light' | 'dark' = 'light';
   @Output() public closed = new EventEmitter<void>();
 
   public isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;

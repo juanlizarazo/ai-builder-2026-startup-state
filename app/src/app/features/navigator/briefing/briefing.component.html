@@ -55,7 +55,7 @@
       <div class="masthead-brand">
         <span class="brand-name">Startup State</span>
         <span class="brand-pipe">|</span>
-        <span class="brand-sub">Founder Briefing</span>
+        <span class="brand-sub">Founder Blueprint</span>
       </div>
       <div class="masthead-actions">
         @if (!isOwner) {
@@ -69,7 +69,7 @@
           <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
         </button>
         <div class="masthead-meta">
-          <span class="briefing-number">BRIEFING N°{{ shortId }}</span>
+          <span class="briefing-number">BLUEPRINT N°{{ shortId }}</span>
           <span class="briefing-date">{{ sessionDate }}</span>
         </div>
       </div>
@@ -82,7 +82,7 @@
       <div class="briefing-main">
 
         <section class="briefing-intro">
-          <h1 class="briefing-headline">Your briefing for a {{ profile.stage | lowercase }} startup in {{ profile.county }} County.</h1>
+          <h1 class="briefing-headline">Your blueprint for a {{ profile.stage | lowercase }} startup in {{ profile.county }} County.</h1>
         </section>
 
         <!-- Recommendations section header -->
@@ -291,9 +291,9 @@
 
     <footer class="briefing-footer">
       @if (isOwner) {
-        <button mat-stroked-button routerLink="/intake">Start a new briefing</button>
+        <button mat-stroked-button routerLink="/intake">Build a new blueprint</button>
       } @else {
-        <button mat-flat-button routerLink="/intake">Create your own briefing</button>
+        <button mat-flat-button routerLink="/intake">Build your own blueprint</button>
       }
     </footer>
 
@@ -347,7 +347,7 @@
         }
       </div>
       <div class="picker-actions">
-        <button mat-flat-button (click)="applyIndustries()">Update briefing</button>
+        <button mat-flat-button (click)="applyIndustries()">Update blueprint</button>
       </div>
     </ss-side-panel>
 
@@ -385,7 +385,7 @@
         }
       </div>
       <div class="picker-actions">
-        <button mat-flat-button (click)="applyNeeds()">Update briefing</button>
+        <button mat-flat-button (click)="applyNeeds()">Update blueprint</button>
       </div>
     </ss-side-panel>
 

@@ -12,9 +12,12 @@
           <span class="wordmark-pill">Utah</span>
         </div>
 
-        <h1 class="hero-headline anim-2">Utah's startup ecosystem, distilled for you.</h1>
+        <h1 class="hero-headline anim-2">
+          Utah's startup ecosystem,<br>
+          <span class="hero-cycle">{{ typewriterText }}</span><span class="hero-cursor">|</span>
+        </h1>
 
-        <p class="hero-subhead anim-3">Answer five questions about your company. We filter 213 programs, funds, and organizations — and give you the six that actually fit.</p>
+        <p class="hero-subhead anim-3">Answer five questions. We score 213 Utah programs, funds, and organizations — then build you a custom blueprint of the ones that actually fit your startup.</p>
 
         <div class="hero-stats anim-4">
           <span class="stat-item">213 resources</span>
@@ -24,7 +27,7 @@
             <span class="stat-sep">·</span>
             <span class="stat-item stat-live">
               <span class="counter-dot"></span>
-              {{ briefingsCount }} briefings
+              {{ briefingsCount }} blueprints built
             </span>
           }
         </div>
@@ -33,7 +36,7 @@
           <button mat-flat-button class="cta-primary" (click)="startBriefing()">
             <div class="btn-content">
               <mat-icon>auto_awesome</mat-icon>
-              <span>Prepare my briefing</span>
+              <span>Build my blueprint</span>
             </div>
           </button>
           <button mat-stroked-button class="cta-secondary" (click)="exploreMap()">
@@ -50,7 +53,7 @@
         <div class="briefing-card">
           <div class="briefing-card-header">
             <mat-icon class="briefing-icon">description</mat-icon>
-            <span class="briefing-label">Your briefing</span>
+            <span class="briefing-label">Your blueprint</span>
             <span class="briefing-badge">6 matches</span>
           </div>
           <div class="briefing-rows">
@@ -125,8 +128,8 @@
           <div class="step-icon">
             <mat-icon>bolt</mat-icon>
           </div>
-          <h3 class="step-title">Get your briefing</h3>
-          <p class="step-desc">Six curated resources, ranked and explained — your briefing is ready in under four seconds.</p>
+          <h3 class="step-title">Get your blueprint</h3>
+          <p class="step-desc">Six curated resources, ranked and explained — your custom blueprint is ready in under four seconds.</p>
         </div>
 
       </div>

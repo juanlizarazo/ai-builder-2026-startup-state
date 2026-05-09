@@ -81,7 +81,7 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public errorMessage = '';
   public activePicker: PickerToken | null = null;
 
-  private _preparingInterval?: ReturnType<typeof setInterval>;
+  private _preparingTimeouts: ReturnType<typeof setTimeout>[] = [];
   private _routeSub?: Subscription;
   private _linkCopiedTimeout?: ReturnType<typeof setTimeout>;
 
@@ -236,9 +236,16 @@ export class BriefingComponent implements OnInit, OnDestroy {
     this.preparingMessageIndex = 0;
     this._clearTimers();
 
-    this._preparingInterval = setInterval(() => {
-      this.preparingMessageIndex = (this.preparingMessageIndex + 1) % PREPARING_MESSAGES.length;
-    }, 750);
+    // Show each message exactly once — no looping
+    const messagePacing = [1800, 1800, 2200];
+    let elapsed = 0;
+
+    for (let i = 1; i < PREPARING_MESSAGES.length; i++) {
+      elapsed += messagePacing[i - 1];
+      this._preparingTimeouts.push(setTimeout(() => {
+        this.preparingMessageIndex = i;
+      }, elapsed));
+    }
 
     const uid = this._auth.currentUser?.uid;
 
@@ -323,10 +330,8 @@ export class BriefingComponent implements OnInit, OnDestroy {
   }
 
   private _clearTimers(): void {
-    if (this._preparingInterval) {
-      clearInterval(this._preparingInterval);
-      this._preparingInterval = undefined;
-    }
+    this._preparingTimeouts.forEach((timeout) => clearTimeout(timeout));
+    this._preparingTimeouts = [];
 
     if (this._linkCopiedTimeout) {
       clearTimeout(this._linkCopiedTimeout);

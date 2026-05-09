@@ -1,11 +1,16 @@
 .resources-page {
   min-height: 100vh;
+  background: #080e1a;
 }
 
+// ── Banner ────────────────────────────────────────────────────────────────────
+
 .resources-banner {
-  background: var(--app-theme--primary, #3B4CCA);
-  color: #fff;
-  padding: 16px 24px;
+  background: rgba(13, 21, 38, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 14px 24px;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -26,6 +31,7 @@
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
+  color: #94a3b8;
 }
 
 .banner-icon {
@@ -33,34 +39,84 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  color: #818cf8;
 }
 
 .banner-cta {
-  background: #fff;
-  color: var(--app-theme--primary, #3B4CCA);
+  background: #ffffff !important;
+  color: #0d1526 !important;
   flex-shrink: 0;
-  font-weight: 600;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  font-size: 0.82rem !important;
 }
+
+// ── Header ────────────────────────────────────────────────────────────────────
 
 .resources-header {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 24px 0;
+  padding: 24px 24px 0;
+
+  // Tint the ScreenToolbarComponent text for dark background
+  ::ng-deep {
+    .screen-toolbar-title,
+    .screen-toolbar h1,
+    .screen-toolbar h2 { color: #f1f5f9 !important; }
+
+    .screen-toolbar-subtitle,
+    .screen-toolbar p,
+    .screen-toolbar span { color: #64748b !important; }
+
+    .mat-icon-button,
+    .mat-mdc-icon-button { color: #94a3b8 !important; }
+  }
 }
+
+// ── Filters ───────────────────────────────────────────────────────────────────
 
 .filters-bar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 24px;
-  padding: 16px;
-  background: #fff;
-  border: 1px solid var(--app-theme--border, #e0e0e0);
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
 }
 
 .search-field {
   width: 100%;
+
+  ::ng-deep {
+    .mat-mdc-text-field-wrapper {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-radius: 8px;
+    }
+
+    .mat-mdc-form-field-infix input {
+      color: #e2e8f0 !important;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .mat-mdc-floating-label { color: #64748b !important; }
+
+    .mat-icon { color: #64748b !important; }
+
+    &:focus-within {
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: #818cf8 !important;
+      }
+    }
+  }
 }
 
 .filter-group {
@@ -70,115 +126,131 @@
 }
 
 .filter-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #475569;
   white-space: nowrap;
-  padding-top: 6px;
+  padding-top: 7px;
   min-width: 60px;
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .filter-chip {
   padding: 4px 12px;
-  border-radius: 16px;
-  border: 1px solid var(--app-theme--border, #e0e0e0);
-  background: #fff;
-  font-size: 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
-  color: #444;
+  color: #94a3b8;
 
   &:hover {
-    border-color: var(--app-theme--primary, #3B4CCA);
-    color: var(--app-theme--primary, #3B4CCA);
+    border-color: #818cf8;
+    color: #a5b4fc;
+    background: rgba(129, 140, 248, 0.08);
   }
 
   &.active {
-    background: var(--app-theme--primary, #3B4CCA);
-    border-color: var(--app-theme--primary, #3B4CCA);
-    color: #fff;
+    background: rgba(129, 140, 248, 0.15);
+    border-color: #818cf8;
+    color: #c7d2fe;
+    font-weight: 600;
   }
 }
 
 .clear-btn {
   align-self: flex-start;
-  color: #666;
-  font-size: 13px;
+  color: #475569 !important;
+  font-size: 12px !important;
 }
+
+// ── Loading ───────────────────────────────────────────────────────────────────
 
 .loading-state {
   display: flex;
   justify-content: center;
   padding: 64px;
+
+  ::ng-deep .mat-mdc-progress-spinner circle {
+    stroke: #818cf8;
+  }
 }
+
+// ── Resource list ─────────────────────────────────────────────────────────────
 
 .resource-list {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px 48px;
+  padding: 0 24px 64px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .resource-card {
-  background: #fff;
-  border: 1px solid var(--app-theme--border, #e0e0e0);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
-  border-left: 4px solid var(--app-theme--primary, #3B4CCA);
-  transition: box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(129, 140, 248, 0.25);
+    box-shadow: 0 4px 20px rgba(59, 76, 202, 0.12);
+    transform: translateY(-1px);
   }
 }
 
 .resource-card-body {
-  padding: 16px 20px;
+  padding: 18px 22px;
 }
 
 .resource-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .resource-chip {
   font-size: 11px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 10px;
-  background: var(--app-theme--surface, #fafafa);
-  border: 1px solid var(--app-theme--border, #e0e0e0);
-  color: #666;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
   font-weight: 500;
 
   &--stage {
-    background: #e8eaf6;
-    border-color: #e8eaf6;
-    color: #3B4CCA;
+    background: rgba(129, 140, 248, 0.1);
+    border-color: rgba(129, 140, 248, 0.2);
+    color: #a5b4fc;
   }
 }
 
 .resource-title {
-  margin: 0 0 6px 0;
-  font-size: 15px;
+  margin: 0 0 6px;
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #e2e8f0;
+  letter-spacing: -0.01em;
 }
 
 .resource-description {
-  margin: 0 0 12px 0;
+  margin: 0 0 14px;
   font-size: 13px;
-  color: #555;
-  line-height: 1.5;
+  color: #94a3b8;
+  line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -188,6 +260,22 @@
 .resource-actions {
   display: flex;
   gap: 8px;
+
+  a[mat-stroked-button] {
+    color: #94a3b8 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 6px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    height: 32px !important;
+    transition: all 0.15s ease !important;
+
+    &:hover {
+      color: #c7d2fe !important;
+      border-color: #818cf8 !important;
+      background: rgba(129, 140, 248, 0.08) !important;
+    }
+  }
 }
 
 .btn-content {
@@ -196,13 +284,46 @@
   gap: 6px;
 }
 
+// ── Empty state ───────────────────────────────────────────────────────────────
+
+.ss-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.ss-empty-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: #334155;
+}
+
+.ss-empty-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.ss-empty-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0;
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+
 @media (max-width: 599.98px) {
   .resources-header {
-    padding: 12px 16px 0;
+    padding: 16px 16px 0;
   }
 
   .resource-list {
-    padding: 0 16px 32px;
+    padding: 0 16px 40px;
   }
 
   .banner-inner {

@@ -32,124 +32,119 @@
 
   <!-- Company side panel -->
   <ss-side-panel
-    [title]="selectedCompany?.name ?? ''"
+    title=""
+    theme="dark"
     [isOpen]="isPanelOpen"
     (closed)="closePanel()">
 
     @if (selectedCompany) {
-      <div class="panel-company">
+      <div class="dossier">
 
-        <!-- Satellite location thumbnail -->
+        <!-- Hero: satellite image with company name overlaid -->
         @if (getStaticMapUrl(selectedCompany); as mapUrl) {
-          <div class="panel-map-preview">
-            <img
-              [src]="mapUrl"
-              [alt]="selectedCompany.name + ' location'"
-              class="panel-map-img"
-              loading="lazy">
-            @if (selectedCompany.city) {
-              <div class="panel-map-label">
-                <mat-icon>location_on</mat-icon>
-                {{ selectedCompany.city }}, UT
+          <div class="dossier-hero">
+            @if (selectedCompany.isHiring) {
+              <div class="dossier-hiring">
+                <span class="dossier-hiring-dot"></span>
+                <span>Actively hiring</span>
               </div>
             }
+            <img [src]="mapUrl" [alt]="selectedCompany.name + ' location'" class="dossier-hero-img" loading="lazy">
+            <div class="dossier-hero-overlay">
+              <div class="dossier-hero-title">{{ selectedCompany.name }}</div>
+              @if (selectedCompany.city) {
+                <div class="dossier-hero-meta">{{ selectedCompany.city }} · UT</div>
+              }
+            </div>
           </div>
-        } @else if (selectedCompany.city) {
-          <div class="panel-location-row">
-            <mat-icon>location_on</mat-icon>
-            <span>{{ selectedCompany.city }}, UT</span>
-          </div>
-        }
-
-        <!-- Hiring badge -->
-        @if (selectedCompany.isHiring) {
-          <div class="panel-hiring-badge">
-            <mat-icon>work</mat-icon>
-            <span>Actively hiring</span>
-          </div>
-        }
-
-        <!-- Description -->
-        @if (selectedCompany.description) {
-          <div class="panel-field">
-            <div class="panel-field-label">About</div>
-            <p class="panel-field-text">{{ selectedCompany.description }}</p>
-          </div>
-        }
-
-        <!-- Stage + Sector side by side -->
-        @if (selectedCompany.stage || selectedCompany.sector) {
-          <div class="panel-field-row">
-            @if (selectedCompany.stage) {
-              <div class="panel-field panel-field--half">
-                <div class="panel-field-label">Stage</div>
-                <span class="panel-chip panel-chip--stage">{{ selectedCompany.stage }}</span>
+        } @else {
+          <div class="dossier-hero dossier-hero--no-img">
+            @if (selectedCompany.isHiring) {
+              <div class="dossier-hiring">
+                <span class="dossier-hiring-dot"></span>
+                <span>Actively hiring</span>
               </div>
             }
-            @if (selectedCompany.sector) {
-              <div class="panel-field panel-field--half">
-                <div class="panel-field-label">Sector</div>
-                <span class="panel-chip panel-chip--sector">{{ selectedCompany.sector }}</span>
-              </div>
-            }
+            <div class="dossier-hero-overlay">
+              <div class="dossier-hero-title">{{ selectedCompany.name }}</div>
+              @if (selectedCompany.city) {
+                <div class="dossier-hero-meta">{{ selectedCompany.city }} · UT</div>
+              }
+            </div>
           </div>
         }
 
-        <!-- Employees + Founded side by side -->
-        @if (selectedCompany.employeeCount || selectedCompany.yearFounded) {
-          <div class="panel-field-row">
-            @if (selectedCompany.employeeCount) {
-              <div class="panel-field panel-field--half">
-                <div class="panel-field-label">Employees</div>
-                <div class="panel-field-value">{{ selectedCompany.employeeCount }}</div>
-              </div>
-            }
-            @if (selectedCompany.yearFounded) {
-              <div class="panel-field panel-field--half">
-                <div class="panel-field-label">Founded</div>
-                <div class="panel-field-value">{{ selectedCompany.yearFounded }}</div>
-              </div>
-            }
-          </div>
-        }
+        <!-- Body sections -->
+        <div class="dossier-body">
 
-        <!-- Address -->
-        @if (selectedCompany.address) {
-          <div class="panel-field">
-            <div class="panel-field-label">Address</div>
-            <div class="panel-field-value">{{ selectedCompany.address }}</div>
-          </div>
-        }
+          <!-- Lede: description -->
+          @if (selectedCompany.description) {
+            <div class="dossier-lede">
+              <p>{{ selectedCompany.description }}</p>
+            </div>
+          }
 
-        <!-- Links -->
-        @if (selectedCompany.website || selectedCompany.linkedin) {
-          <div class="panel-field">
-            <div class="panel-field-label">Links</div>
-            <div class="panel-links">
+          <!-- Stats grid: Stage, Sector, Employees, Founded -->
+          @if (selectedCompany.stage || selectedCompany.sector || selectedCompany.employeeCount || selectedCompany.yearFounded) {
+            <div class="dossier-stats">
+              @if (selectedCompany.stage) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Stage</div>
+                  <div class="dossier-stat-value">{{ selectedCompany.stage }}</div>
+                </div>
+              }
+              @if (selectedCompany.sector) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Sector</div>
+                  <div class="dossier-stat-value">{{ selectedCompany.sector }}</div>
+                </div>
+              }
+              @if (selectedCompany.employeeCount) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Employees</div>
+                  <div class="dossier-stat-value dossier-stat-value--mono">{{ selectedCompany.employeeCount }}</div>
+                </div>
+              }
+              @if (selectedCompany.yearFounded) {
+                <div class="dossier-stat">
+                  <div class="dossier-stat-label">Founded</div>
+                  <div class="dossier-stat-value dossier-stat-value--mono">{{ selectedCompany.yearFounded }}</div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Address -->
+          @if (selectedCompany.address) {
+            <div class="dossier-address">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ selectedCompany.address }}</span>
+            </div>
+          }
+
+          <!-- Links -->
+          @if (selectedCompany.website || selectedCompany.linkedin) {
+            <div class="dossier-links">
               @if (selectedCompany.website) {
-                <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="panel-link">
+                <a [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer" class="dossier-link">
                   <mat-icon>language</mat-icon>
                   <span>Website</span>
                 </a>
               }
               @if (selectedCompany.linkedin) {
-                <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="panel-link">
+                <a [href]="selectedCompany.linkedin" target="_blank" rel="noopener noreferrer" class="dossier-link">
                   <mat-icon>link</mat-icon>
                   <span>LinkedIn</span>
                 </a>
               }
             </div>
-          </div>
-        }
+          }
 
-        <!-- Actions -->
-        <div class="panel-actions">
-          <button mat-flat-button (click)="viewProfile()">
-            <div class="btn-content">
-              <mat-icon>person</mat-icon>
-              <span>View full profile</span>
-            </div>
-          </button>
+          <!-- CTA -->
+          <div class="dossier-cta">
+            <button class="dossier-cta-btn" (click)="viewProfile()">View full profile</button>
+          </div>
+
         </div>
 
       </div>

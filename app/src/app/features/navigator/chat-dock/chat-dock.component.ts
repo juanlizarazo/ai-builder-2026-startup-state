@@ -44,7 +44,6 @@ export class ChatDockComponent implements OnChanges, OnDestroy {
 
   @ViewChild('messagesList') private _messagesList?: ElementRef<HTMLDivElement>;
 
-  public isOpen = false;
   public inputText = '';
   public isLoading = false;
   public suggestions: string[] = [];
@@ -62,14 +61,6 @@ export class ChatDockComponent implements OnChanges, OnDestroy {
 
   public ngOnDestroy(): void {
     this._clearTyping();
-  }
-
-  public toggleOpen(): void {
-    this.isOpen = !this.isOpen;
-
-    if (this.isOpen) {
-      setTimeout(() => this._scrollToBottom(), 100);
-    }
   }
 
   public async sendSuggestion(suggestion: string): Promise<void> {
