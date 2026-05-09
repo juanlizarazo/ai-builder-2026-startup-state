@@ -139,10 +139,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     this._updateMapData();
   }
 
-  public goBack(): void {
-    this._router.navigate(['/']);
-  }
-
   public getStaticMapUrl(company: ICompanyRecord): string | null {
     if (!company.lat || !company.lng) {
       return null;

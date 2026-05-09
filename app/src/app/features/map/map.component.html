@@ -1,77 +1,65 @@
 <div class="map-page">
 
-  <!-- Toolbar overlay -->
-  <div class="map-toolbar">
-    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Go back">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <div class="toolbar-info">
-      <span class="toolbar-title">Utah Startup Ecosystem</span>
-      @if (!isLoading) {
-        <span class="toolbar-count">{{ mappedCount }} companies mapped</span>
-      }
-    </div>
-    <div class="toolbar-actions">
+  <!-- Floating controls (below fixed nav) -->
+  <div class="map-controls">
+    <div class="controls-row">
+      <div class="map-info">
+        @if (!isLoading) {
+          <span class="map-count">{{ mappedCount }} companies</span>
+        }
+      </div>
       <button
-        mat-stroked-button
-        class="filter-toggle-btn"
+        class="control-btn"
         [class.active]="isFilterPanelOpen || hasActiveFilters"
         (click)="isFilterPanelOpen = !isFilterPanelOpen"
       >
-        <div class="btn-content">
-          <mat-icon>tune</mat-icon>
-          <span>Filter{{ hasActiveFilters ? ' (' + (selectedSectors.size + selectedStages.size + (filterHiringOnly ? 1 : 0)) + ')' : '' }}</span>
-        </div>
+        <mat-icon>tune</mat-icon>
+        <span>Filter{{ hasActiveFilters ? ' (' + (selectedSectors.size + selectedStages.size + (filterHiringOnly ? 1 : 0)) + ')' : '' }}</span>
       </button>
-      <a mat-stroked-button class="resources-btn" routerLink="/resources">
-        <div class="btn-content">
-          <mat-icon>article</mat-icon>
-          <span>Explore resources</span>
-        </div>
+      <a class="control-btn" routerLink="/directory">
+        <mat-icon>list</mat-icon>
+        <span>List</span>
       </a>
-      <a mat-stroked-button class="directory-btn" routerLink="/directory">
-        <div class="btn-content">
-          <mat-icon>list</mat-icon>
-          <span>List view</span>
-        </div>
+      <a class="control-btn" routerLink="/resources">
+        <mat-icon>article</mat-icon>
+        <span>Resources</span>
       </a>
     </div>
-  </div>
 
-  <!-- Filter panel -->
-  @if (isFilterPanelOpen) {
-    <div class="filter-panel">
-      <div class="filter-section">
-        <span class="filter-label">Sector</span>
-        <div class="chip-row">
-          @for (sector of sectorOptions; track sector) {
-            <button class="filter-chip" [class.active]="selectedSectors.has(sector)" (click)="toggleSector(sector)">
-              {{ sector }}
-            </button>
+    @if (isFilterPanelOpen) {
+      <div class="filter-panel">
+        <div class="filter-section">
+          <span class="filter-label">Sector</span>
+          <div class="chip-row">
+            @for (sector of sectorOptions; track sector) {
+              <button class="filter-chip" [class.active]="selectedSectors.has(sector)" (click)="toggleSector(sector)">
+                {{ sector }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="filter-section">
+          <span class="filter-label">Stage</span>
+          <div class="chip-row">
+            @for (stage of stageOptions; track stage) {
+              <button class="filter-chip" [class.active]="selectedStages.has(stage)" (click)="toggleStage(stage)">
+                {{ stage }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="filter-section filter-section--inline">
+          <button class="filter-chip" [class.active]="filterHiringOnly" (click)="toggleHiring()">
+            <span class="hiring-dot"></span>
+            Actively hiring only
+          </button>
+          @if (hasActiveFilters) {
+            <button class="clear-btn" (click)="clearFilters()">Clear all</button>
           }
         </div>
       </div>
-      <div class="filter-section">
-        <span class="filter-label">Stage</span>
-        <div class="chip-row">
-          @for (stage of stageOptions; track stage) {
-            <button class="filter-chip" [class.active]="selectedStages.has(stage)" (click)="toggleStage(stage)">
-              {{ stage }}
-            </button>
-          }
-        </div>
-      </div>
-      <div class="filter-section filter-section--inline">
-        <button class="filter-chip" [class.active]="filterHiringOnly" (click)="toggleHiring()">
-          <span class="hiring-dot"></span>
-          Actively hiring only
-        </button>
-        @if (hasActiveFilters) {
-          <button class="clear-btn" (click)="clearFilters()">Clear all</button>
-        }
-      </div>
-    </div>
-  }
+    }
+  </div>
 
   <!-- Loading overlay -->
   @if (isLoading) {
