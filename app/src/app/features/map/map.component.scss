@@ -1,8 +1,10 @@
 :host {
   display: block;
-  height: calc(100vh - 52px);
-  overflow: hidden;
-  position: relative;
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .map-page {
