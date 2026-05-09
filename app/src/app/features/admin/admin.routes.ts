@@ -30,6 +30,10 @@ export const adminRoutes: Routes = [
       {
         path: 'resources/:id',
         loadComponent: () => import('./resources/resource-edit/resource-edit.component').then((m) => m.ResourceEditComponent)
+      },
+      {
+        path: 'claims',
+        loadComponent: () => import('./claims/claims-queue.component').then((m) => m.ClaimsQueueComponent)
       }
     ]
   }

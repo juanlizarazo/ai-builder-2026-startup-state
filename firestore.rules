@@ -33,9 +33,10 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // claims: only backend reads/writes
+    // claims: admin can read for moderation queue; only backend writes
     match /claims/{claimId} {
-      allow read, write: if false;
+      allow read: if request.auth != null && isAdmin();
+      allow write: if false;
     }
 
     // metrics: public read, only backend writes

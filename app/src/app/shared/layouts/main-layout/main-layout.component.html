@@ -32,6 +32,15 @@
         <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
         Resources
       </a>
+      <a
+        mat-list-item
+        routerLink="/admin/claims"
+        routerLinkActive="active-link"
+        (click)="closeSidenav(sidenav)"
+        >
+        <mat-icon matListItemIcon>verified_user</mat-icon>
+        Claims
+      </a>
     </mat-nav-list>
 
     <div class="sidenav-footer">

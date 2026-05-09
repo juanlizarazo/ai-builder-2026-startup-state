@@ -388,6 +388,102 @@ $hiring: #4ADE80;
   line-height: 1.6;
 }
 
+// ── Edit button ───────────────────────────────────────────────────────────────
+
+.edit-btn {
+  flex-shrink: 0;
+  background: $amber !important;
+  color: $ink !important;
+  font-size: 0.8rem !important;
+  border-radius: 6px !important;
+}
+
+// ── Photo Gallery ─────────────────────────────────────────────────────────────
+
+.detail-gallery {
+  padding-top: 28px;
+  border-top: 1px solid $rule;
+  margin-top: 24px;
+}
+
+.gallery-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: $paper;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.gallery-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+// ── Claim Banner ──────────────────────────────────────────────────────────────
+
+.claim-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid rgba(245, 176, 65, 0.25);
+  border-radius: 12px;
+  background: rgba(245, 176, 65, 0.06);
+}
+
+.claim-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.claim-banner-icon {
+  color: $amber;
+  flex-shrink: 0;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.claim-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.claim-banner-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: $paper;
+}
+
+.claim-banner-hint {
+  font-size: 12px;
+  color: $muted;
+  line-height: 1.4;
+}
+
+.claim-btn {
+  flex-shrink: 0;
+  color: $amber !important;
+  border-color: rgba(245, 176, 65, 0.45) !important;
+  font-size: 0.8rem !important;
+  border-radius: 6px !important;
+}
+
 // ── Mobile ────────────────────────────────────────────────────────────────────
 
 @media (max-width: 599.98px) {

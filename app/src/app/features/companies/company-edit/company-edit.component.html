@@ -1,0 +1,149 @@
+<ss-screen-toolbar [title]="company?.name ?? 'Edit Company'" backLabel="Profile" (backClicked)="goBack()"></ss-screen-toolbar>
+
+@if (isLoading) {
+  <div class="edit-loading">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+}
+
+@if (!isLoading && company) {
+  <div class="edit-page">
+
+    @if (saveSuccess) {
+      <ss-alert-banner message="Changes saved successfully." type="info" (dismissed)="saveSuccess = false"></ss-alert-banner>
+    }
+
+    @if (saveError) {
+      <ss-alert-banner [message]="saveError" (dismissed)="saveError = ''"></ss-alert-banner>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Basic Info -->
+      <section class="edit-section">
+        <h2 class="section-title">About</h2>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Company description</mat-label>
+          <textarea matInput formControlName="description" rows="4" placeholder="What does your company do?"></textarea>
+        </mat-form-field>
+
+        <div class="two-col">
+          <mat-form-field appearance="outline">
+            <mat-label>Employee count</mat-label>
+            <input matInput formControlName="employeeCount" placeholder="e.g. 12">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Sector</mat-label>
+            <input matInput formControlName="sector" placeholder="e.g. SaaS, Life Sciences">
+          </mat-form-field>
+        </div>
+      </section>
+
+      <!-- Hiring -->
+      <section class="edit-section">
+        <h2 class="section-title">Hiring</h2>
+
+        <div class="toggle-row">
+          <mat-slide-toggle formControlName="isHiring" color="primary">
+            Actively hiring
+          </mat-slide-toggle>
+        </div>
+
+        @if (form.value.isHiring) {
+          <div class="job-postings">
+            <div class="job-postings-header">
+              <span class="job-postings-label">Open roles</span>
+              <button mat-stroked-button type="button" (click)="addJobPosting()" class="add-role-btn">
+                <div class="btn-content">
+                  <mat-icon>add</mat-icon>
+                  <span>Add role</span>
+                </div>
+              </button>
+            </div>
+
+            @if (jobPostingsArray.length === 0) {
+              <p class="job-postings-empty">No roles added yet. Click "Add role" to add open positions.</p>
+            }
+
+            <div formArrayName="jobPostings">
+              @for (posting of jobPostingsArray.controls; track $index) {
+                <div [formGroupName]="$index" class="job-posting-row">
+                  <mat-form-field appearance="outline" class="job-title-field">
+                    <mat-label>Role title</mat-label>
+                    <input matInput formControlName="title" placeholder="e.g. Software Engineer">
+                    @if (posting.get('title')?.invalid && posting.get('title')?.touched) {
+                      <mat-error>Title is required</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="job-link-field">
+                    <mat-label>Application link (optional)</mat-label>
+                    <input matInput formControlName="link" placeholder="https://...">
+                  </mat-form-field>
+
+                  <button mat-icon-button type="button" (click)="removeJobPosting($index)" class="remove-btn" aria-label="Remove role">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+
+      <!-- Photos -->
+      <section class="edit-section">
+        <h2 class="section-title">Photos</h2>
+        <p class="section-hint">Add photos of your team, office, or product. Shown on your public profile.</p>
+
+        <div class="photo-grid">
+          @for (url of existingPhotoUrls; track url) {
+            <div class="photo-item">
+              <img [src]="url" [alt]="company.name + ' photo'" class="photo-preview">
+              <button mat-icon-button type="button" class="photo-delete-btn" (click)="deletePhoto(url)" aria-label="Delete photo">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+
+          @for (uploading of uploadingPhotos; track uploading.previewUrl) {
+            <div class="photo-item photo-item--uploading">
+              <img [src]="uploading.previewUrl" [alt]="'Uploading'" class="photo-preview photo-preview--uploading">
+              @if (!uploading.error) {
+                <div class="photo-progress">
+                  <mat-spinner diameter="24"></mat-spinner>
+                  <span class="photo-progress-pct">{{ uploading.progress | number: '1.0-0' }}%</span>
+                </div>
+              } @else {
+                <div class="photo-error">
+                  <mat-icon>error</mat-icon>
+                </div>
+              }
+            </div>
+          }
+
+          <label class="photo-upload-btn" for="photo-input" aria-label="Add photo">
+            <mat-icon>add_photo_alternate</mat-icon>
+            <span>Add photo</span>
+          </label>
+          <input id="photo-input" type="file" accept="image/*" multiple (change)="onPhotoSelected($event)" class="photo-input-hidden">
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button mat-stroked-button type="button" [disabled]="isSubmitting" (click)="goBack()">Cancel</button>
+        <button mat-flat-button type="submit" [disabled]="form.invalid || isSubmitting">
+          @if (isSubmitting) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            Save changes
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+}

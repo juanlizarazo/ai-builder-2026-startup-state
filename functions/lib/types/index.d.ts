@@ -71,4 +71,40 @@ declare namespace StartupState.API {
     }
   }
 
+  namespace ApproveClaim {
+    export interface IRequest {
+      claimId: string;
+    }
+    export interface IResponse {
+      success: boolean;
+    }
+  }
+
+  namespace RejectClaim {
+    export interface IRequest {
+      claimId: string;
+    }
+    export interface IResponse {
+      success: boolean;
+    }
+  }
+
+  namespace UpdateCompanyProfile {
+    export interface IJobPosting {
+      title: string;
+      link?: string;
+    }
+    export interface IRequest {
+      companyId: string;
+      description?: string;
+      isHiring?: boolean;
+      jobPostings?: IJobPosting[];
+      employeeCount?: string;
+      sector?: string;
+    }
+    export interface IResponse {
+      success: boolean;
+    }
+  }
+
 }
