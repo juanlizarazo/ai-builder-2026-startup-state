@@ -88,12 +88,17 @@ export const sendBriefingEmail = onCall<
     throw new HttpsError('permission-denied', 'Can only email your own briefing');
   }
 
-  const profile = session['profileSnapshot'] as ILocalProfile;
+  const profile: ILocalProfile = {
+    stage: (session['profileSnapshot']?.stage as string) ?? '',
+    industries: (session['profileSnapshot']?.industries as string[]) ?? [],
+    county: (session['profileSnapshot']?.county as string) ?? '',
+    needs: (session['profileSnapshot']?.needs as string[]) ?? []
+  };
   const recommendations = (session['recommendations'] as IRecommendedResource[]) ?? [];
   const sessionSummary = (session['summary'] as string) ?? '';
   const shortId = sessionId.substring(0, 6).toUpperCase();
 
-  const resourceIds = recommendations.map((r) => r.resourceId);
+  const resourceIds = recommendations.map((r) => r.resourceId).filter(Boolean);
   const resourceMap = new Map<string, ILocalResource>();
 
   await Promise.all(
@@ -137,7 +142,7 @@ export const sendBriefingEmail = onCall<
 
   <div style="padding:40px 40px 32px;">
     <h1 style="font-family:'Georgia',serif;font-size:28px;font-weight:700;color:#0f172a;margin:0 0 20px;line-height:1.2;letter-spacing:-0.02em;">
-      Your briefing for a ${profile.stage.toLowerCase()} startup in ${profile.county} County.
+      Your briefing for a ${profile.stage ? profile.stage.toLowerCase() : 'early-stage'} startup${profile.county ? ` in ${profile.county} County` : ''}.
     </h1>
 
     ${sessionSummary ? `<p style="font-size:14px;color:#6b7280;line-height:1.75;margin:0 0 32px;padding:14px 16px;background:#f8fafc;border-radius:8px;">${sessionSummary}</p>` : ''}
@@ -145,10 +150,10 @@ export const sendBriefingEmail = onCall<
     <div style="padding:16px 18px;background:#f8fafc;border-radius:8px;margin-bottom:32px;">
       <p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#9ca3af;">Based on what you told us</p>
       <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;">
-        <strong>Stage:</strong> ${profile.stage} &nbsp;·&nbsp;
-        <strong>Sectors:</strong> ${profile.industries.join(', ')} &nbsp;·&nbsp;
-        <strong>County:</strong> ${profile.county} &nbsp;·&nbsp;
-        <strong>Needs:</strong> ${profile.needs.join(', ')}
+        <strong>Stage:</strong> ${profile.stage || '—'} &nbsp;·&nbsp;
+        <strong>Sectors:</strong> ${profile.industries.length ? profile.industries.join(', ') : '—'} &nbsp;·&nbsp;
+        <strong>County:</strong> ${profile.county || '—'} &nbsp;·&nbsp;
+        <strong>Needs:</strong> ${profile.needs.length ? profile.needs.join(', ') : '—'}
       </p>
     </div>
 
@@ -161,7 +166,7 @@ export const sendBriefingEmail = onCall<
 
   <div style="padding:24px 40px;border-top:1px solid #f3f4f6;text-align:center;">
     <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.6;">
-      Sent from <a href="https://ai-builder-2026-startup-state.web.app" style="color:#6b7280;">Startup State</a> · Utah's founder briefing platform
+      Sent from <a href="http://startup.juanlizarazo.com" style="color:#6b7280;">startup.juanlizarazo.com</a> · Utah's founder briefing platform
     </p>
   </div>
 </div>
@@ -172,7 +177,7 @@ export const sendBriefingEmail = onCall<
     to: toEmail,
     subject: `Your Startup State Briefing — N°${shortId}`,
     html: htmlBody,
-    text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: https://ai-builder-2026-startup-state.web.app/b/${sessionId}`
+    text: `Your Startup State Briefing N°${shortId}\n\nStage: ${profile.stage} | County: ${profile.county}\n\nView your full briefing at: http://startup.juanlizarazo.com/b/${sessionId}`
   });
 
   logger.info('Briefing email sent', { uid: request.auth.uid, sessionId, toEmail });
