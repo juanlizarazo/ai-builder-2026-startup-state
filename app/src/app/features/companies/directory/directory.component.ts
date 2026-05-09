@@ -5,12 +5,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatCardModule } from '@angular/material/card';
 import { FormsModule } from '@angular/forms';
 
-import { ScreenToolbarComponent } from '@app/shared/components/screen-toolbar/screen-toolbar.component';
 import { CompanyService, ICompanyRecord } from '../services/company.service';
 import { COMPANY_SECTOR_OPTIONS, COMPANY_STAGE_OPTIONS } from '../company.constants';
 
@@ -23,10 +20,7 @@ import { COMPANY_SECTOR_OPTIONS, COMPANY_STAGE_OPTIONS } from '../company.consta
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatChipsModule,
-    MatProgressSpinnerModule,
-    MatCardModule,
-    ScreenToolbarComponent
+    MatProgressSpinnerModule
   ],
   templateUrl: './directory.component.html',
   styleUrl: './directory.component.scss'
@@ -96,6 +90,10 @@ export class DirectoryComponent implements OnInit, OnDestroy {
 
   public openCompany(company: ICompanyRecord): void {
     this._router.navigate(['/companies', company.id]);
+  }
+
+  public goBack(): void {
+    this._router.navigate(['/']);
   }
 
   public openMap(): void {
