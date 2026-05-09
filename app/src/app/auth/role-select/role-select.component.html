@@ -1,0 +1,33 @@
+<div class="role-container">
+  <div class="role-card">
+    <div class="hackathon-disclosure">
+      <mat-icon class="disclosure-icon">info_outline</mat-icon>
+      <p class="disclosure-text">
+        For this hackathon demo, you can select your own role to explore all possibilities.
+        In production, admin access is invite-only.
+      </p>
+    </div>
+
+    <h1 class="role-title">Startup State</h1>
+
+    @if (displayName) {
+      <p class="role-welcome">Welcome, {{ displayName }}</p>
+    }
+
+    <p class="role-subtitle">How would you like to explore the app?</p>
+
+    <div class="role-options">
+      <button class="role-option" (click)="selectAdmin()">
+        <mat-icon class="role-icon">admin_panel_settings</mat-icon>
+        <span class="role-label">I am an admin</span>
+        <span class="role-desc">Manage resources and companies</span>
+      </button>
+
+      <button class="role-option" (click)="selectUser()">
+        <mat-icon class="role-icon">person</mat-icon>
+        <span class="role-label">I am a user</span>
+        <span class="role-desc">Explore startups and blueprints</span>
+      </button>
+    </div>
+  </div>
+</div>

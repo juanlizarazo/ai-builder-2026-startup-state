@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Layout } from '@app/core';
+import { authGuard } from '@app/core/guards/auth.guard';
 import { adminGuard } from '@app/core/guards/admin.guard';
 
 export const adminRoutes: Routes = [
@@ -11,7 +12,7 @@ export const adminRoutes: Routes = [
   {
     path: 'admin',
     data: { layout: Layout.Main },
-    canActivate: [adminGuard],
+    canActivate: [authGuard, adminGuard],
     children: [
       {
         path: '',

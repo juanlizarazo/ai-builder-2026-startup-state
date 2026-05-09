@@ -12,7 +12,7 @@ export interface IIntakeData {
 }
 
 export interface ISessionWithResources {
-  session: StartupState.Firestore.Session.ISession & { id: string };
+  session: StartupState.Firestore.Session.IFounderSession & { id: string };
   resources: Map<string, StartupState.Firestore.Resource.IResource & { id: string }>;
 }
 
@@ -33,6 +33,7 @@ export class NavigatorService {
 
     await setDoc(profileRef, {
       uid,
+      kind: 'founder',
       ...data,
       updatedAt: serverTimestamp()
     });
@@ -51,6 +52,20 @@ export class NavigatorService {
     return result.data;
   }
 
+  public async getSession(sessionId: string): Promise<StartupState.Firestore.Session.ISession & { id: string }> {
+    const sessionRef = doc(this._firestore, 'sessions', sessionId);
+    const sessionSnap = await getDoc(sessionRef);
+
+    if (!sessionSnap.exists()) {
+      throw new Error('Session not found');
+    }
+
+    return {
+      id: sessionSnap.id,
+      ...(sessionSnap.data() as StartupState.Firestore.Session.ISession)
+    };
+  }
+
   public async getSessionWithResources(sessionId: string): Promise<ISessionWithResources> {
     const sessionRef = doc(this._firestore, 'sessions', sessionId);
     const sessionSnap = await getDoc(sessionRef);
@@ -61,7 +76,7 @@ export class NavigatorService {
 
     const session = {
       id: sessionSnap.id,
-      ...(sessionSnap.data() as StartupState.Firestore.Session.ISession)
+      ...(sessionSnap.data() as StartupState.Firestore.Session.IFounderSession)
     };
 
     const resourceIds = session.recommendations.map((rec) => rec.resourceId);

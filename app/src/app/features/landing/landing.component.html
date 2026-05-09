@@ -17,7 +17,7 @@
           <span class="hero-cycle">{{ typewriterText }}</span><span class="hero-cursor">|</span>
         </h1>
 
-        <p class="hero-subhead anim-3">Answer five questions. We score 213 Utah programs, funds, and organizations — then build you a custom blueprint of the ones that actually fit your startup.</p>
+        <p class="hero-subhead anim-3">The complete picture of Utah's startup ecosystem — for founders looking for resources and investors discovering companies.</p>
 
         <div class="hero-stats anim-4">
           <span class="stat-item">213 resources</span>
@@ -32,17 +32,46 @@
           }
         </div>
 
-        <div class="hero-actions anim-5">
-          <button mat-flat-button class="cta-primary" (click)="startBriefing()">
-            <div class="btn-content">
-              <mat-icon>auto_awesome</mat-icon>
-              <span>Build my blueprint</span>
+        <!-- Dual path CTAs -->
+        <div class="hero-dual-paths anim-5">
+          <div class="path-card path-founder">
+            <div class="path-label">
+              <mat-icon>rocket_launch</mat-icon>
+              <span>I'm a founder</span>
             </div>
-          </button>
-          <button mat-stroked-button class="cta-secondary" (click)="exploreMap()">
+            <p class="path-desc">Answer 5 questions. Get a personalized blueprint of the 6 resources that fit your startup.</p>
+            <button mat-flat-button class="cta-primary" (click)="startBriefing()">
+              <div class="btn-content">
+                <mat-icon>auto_awesome</mat-icon>
+                <span>Build my blueprint</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="path-divider">
+            <span class="path-or">or</span>
+          </div>
+
+          <div class="path-card path-investor">
+            <div class="path-label">
+              <mat-icon>trending_up</mat-icon>
+              <span>I'm an investor</span>
+            </div>
+            <p class="path-desc">Filter by sector, stage, and geography. Get a curated view of Utah companies that match your thesis.</p>
+            <button mat-stroked-button class="cta-investor" (click)="exploreAsInvestor()">
+              <div class="btn-content">
+                <mat-icon>search</mat-icon>
+                <span>Show me the ecosystem</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-secondary anim-5">
+          <button mat-button class="cta-map" (click)="exploreMap()">
             <div class="btn-content">
               <mat-icon>map</mat-icon>
-              <span>Explore the ecosystem</span>
+              <span>Explore the map</span>
             </div>
           </button>
         </div>

@@ -15,6 +15,21 @@ declare namespace StartupState.API {
     }
   }
 
+  namespace RecommendCompanies {
+    export interface IRequest {
+      profileId: string;
+    }
+    export interface IResponse {
+      sessionId: string;
+      summary: string;
+      recommendations: Array<{
+        companyId: string;
+        tier: 'most-aligned' | 'worth-watching' | 'adjacent';
+        rationale: string;
+      }>;
+    }
+  }
+
   namespace SendBriefingEmail {
     export interface IRequest {
       sessionId: string;

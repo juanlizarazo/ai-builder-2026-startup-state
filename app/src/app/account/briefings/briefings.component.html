@@ -1,0 +1,60 @@
+<div class="briefings-page">
+  <div class="briefings-inner">
+
+    <div class="ss-page-header">
+      <div class="ss-page-header-left">
+        <h1 class="ss-page-title">My Blueprints</h1>
+        <p class="ss-page-subtitle">Your saved founder blueprints and investor views</p>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+    } @else if (errorMessage) {
+      <p class="error-text">{{ errorMessage }}</p>
+    } @else if (briefings.length === 0) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">description</mat-icon>
+        <p class="empty-title">No saved blueprints yet</p>
+        <p class="empty-sub">Build a founder blueprint or investor view to get started.</p>
+        <div class="empty-actions">
+          <a mat-flat-button routerLink="/intake">
+            <div class="btn-content">
+              <mat-icon>auto_awesome</mat-icon>
+              <span>Build my blueprint</span>
+            </div>
+          </a>
+          <a mat-stroked-button routerLink="/explore">
+            <div class="btn-content">
+              <mat-icon>search</mat-icon>
+              <span>Explore as investor</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    } @else {
+      <div class="briefing-list">
+        @for (briefing of briefings; track briefing.id) {
+          <a class="briefing-card" [routerLink]="['/b', briefing.id]">
+            <div class="card-left">
+              <span class="kind-badge" [class.investor]="briefing.kind === 'investor'">
+                {{ briefing.kind === 'investor' ? 'Investor' : 'Founder' }}
+              </span>
+              <p class="profile-label">{{ briefing.profileLabel }}</p>
+              @if (briefing.summary) {
+                <p class="briefing-summary">{{ briefing.summary }}</p>
+              }
+            </div>
+            <div class="card-right">
+              <span class="briefing-date">{{ briefing.createdAt | date: 'MMM d, y' }}</span>
+              <mat-icon class="open-arrow">arrow_forward</mat-icon>
+            </div>
+          </a>
+        }
+      </div>
+    }
+
+  </div>
+</div>

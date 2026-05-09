@@ -34,10 +34,13 @@ declare namespace StartupState {
     namespace Profile {
       type FounderStage = 'Pre-Revenue' | 'Early Stage Growth' | 'Late Stage Growth';
       type FounderUrgency = 'fast' | 'steady' | 'exploring';
+      type InvestorStage = 'Pre-Seed' | 'Seed' | 'Series A' | 'Series B+' | 'Growth';
+      type InvestorCheckSize = 'lt50k' | '50k-250k' | '250k-1m' | '1m-plus';
 
-      interface IProfile {
+      interface IFounderProfile {
         id?: string;
         uid: string;
+        kind: 'founder';
         stage: FounderStage;
         industries: string[];
         county: string;
@@ -45,6 +48,20 @@ declare namespace StartupState {
         urgency: FounderUrgency;
         updatedAt: Timestamp;
       }
+
+      interface IInvestorProfile {
+        id?: string;
+        uid: string;
+        kind: 'investor';
+        sectors: string[];
+        stages: InvestorStage[];
+        geoCounties: string[];
+        checkSize: InvestorCheckSize;
+        lookingFor: string[];
+        updatedAt: Timestamp;
+      }
+
+      type IProfile = IFounderProfile | IInvestorProfile;
     }
 
     namespace Session {
@@ -54,14 +71,33 @@ declare namespace StartupState {
         rationale: string;
       }
 
-      interface ISession {
+      interface IRecommendedCompany {
+        companyId: string;
+        tier: 'most-aligned' | 'worth-watching' | 'adjacent';
+        rationale: string;
+      }
+
+      interface IFounderSession {
         id?: string;
         uid: string;
-        profileSnapshot: Profile.IProfile;
+        kind: 'founder';
+        profileSnapshot: Profile.IFounderProfile;
         recommendations: IRecommendedResource[];
         summary?: string;
         createdAt: Timestamp;
       }
+
+      interface IInvestorSession {
+        id?: string;
+        uid: string;
+        kind: 'investor';
+        profileSnapshot: Profile.IInvestorProfile;
+        recommendations: IRecommendedCompany[];
+        summary?: string;
+        createdAt: Timestamp;
+      }
+
+      type ISession = IFounderSession | IInvestorSession;
     }
 
     namespace User {
@@ -70,8 +106,8 @@ declare namespace StartupState {
         uid: string;
         email?: string;
         displayName?: string;
-        isAnonymous: boolean;
-        claimedCompanyIds: string[];
+        photoURL?: string;
+        kind: 'founder' | 'investor' | 'both';
         createdAt: Timestamp;
       }
     }

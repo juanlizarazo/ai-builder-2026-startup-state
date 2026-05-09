@@ -45,8 +45,8 @@
   </div>
 }
 
-<!-- Ready state -->
-@if (state === 'ready' && profile) {
+<!-- Ready state — Founder briefing -->
+@if (state === 'ready' && profile && !isInvestorSession) {
   <div class="briefing-page">
   <div class="briefing-inner">
 
@@ -63,6 +63,18 @@
             <mat-icon>visibility</mat-icon>
             Read only
           </span>
+        }
+        @if (isOwner && isSaved) {
+          <span class="saved-pill">
+            <mat-icon>bookmark</mat-icon>
+            Saved to your account
+          </span>
+        }
+        @if (isOwner && isAnonymous && !isSaved) {
+          <button class="save-btn" (click)="openSavePanel()">
+            <mat-icon>bookmark_add</mat-icon>
+            <span>Save this briefing</span>
+          </button>
         }
         <button class="share-btn" (click)="copyShareLink()" [class.copied]="linkCopied">
           <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
@@ -310,7 +322,6 @@
     </div>
   }
 
-
   <!-- Edit pickers (owner only) -->
   @if (isOwner) {
     <ss-side-panel
@@ -403,6 +414,303 @@
           </button>
         }
       </div>
+    </ss-side-panel>
+  }
+
+  <!-- Save briefing panel (anonymous owner only) -->
+  @if (isOwner && isAnonymous) {
+    <ss-side-panel
+      title="Save this briefing"
+      [isOpen]="isSavePanelOpen"
+      [closable]="true"
+      (closed)="onSavePanelClosed()">
+      <ss-save-briefing (closed)="onSavePanelClosed()"></ss-save-briefing>
+    </ss-side-panel>
+  }
+}
+
+<!-- Ready state — Investor briefing -->
+@if (state === 'ready' && investorProfile && isInvestorSession) {
+  <div class="briefing-page">
+  <div class="briefing-inner">
+
+    <!-- Masthead -->
+    <header class="briefing-masthead">
+      <div class="masthead-brand">
+        <span class="brand-name">Startup State</span>
+        <span class="brand-pipe">|</span>
+        <span class="brand-sub investor-badge">Investor View</span>
+      </div>
+      <div class="masthead-actions">
+        @if (!isOwner) {
+          <span class="read-only-badge">
+            <mat-icon>visibility</mat-icon>
+            Read only
+          </span>
+        }
+        @if (isOwner && isSaved) {
+          <span class="saved-pill">
+            <mat-icon>bookmark</mat-icon>
+            Saved to your account
+          </span>
+        }
+        @if (isOwner && isAnonymous && !isSaved) {
+          <button class="save-btn" (click)="openSavePanel()">
+            <mat-icon>bookmark_add</mat-icon>
+            <span>Save this view</span>
+          </button>
+        }
+        <button class="share-btn" (click)="copyShareLink()" [class.copied]="linkCopied">
+          <mat-icon>{{ linkCopied ? 'check' : 'share' }}</mat-icon>
+          <span>{{ linkCopied ? 'Copied!' : 'Share' }}</span>
+        </button>
+        <div class="masthead-meta">
+          <span class="briefing-number">VIEW N°{{ shortId }}</span>
+          <span class="briefing-date">{{ sessionDate }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Two-column body -->
+    <div class="briefing-body">
+
+      <!-- Main column -->
+      <div class="briefing-main">
+
+        <section class="briefing-intro">
+          <h1 class="briefing-headline">
+            Utah companies matching your {{ investorProfile.stages.join(' / ') }} focus in {{ investorProfile.sectors.slice(0, 2).join(' &amp; ') }}.
+          </h1>
+        </section>
+
+        <!-- Company recommendations header -->
+        <div class="recommendations-header">
+          <div class="recommendations-title-row">
+            <h2 class="recommendations-title">Your Company Shortlist</h2>
+            <span class="recommendations-count">{{ mostAligned.length + worthWatching.length + adjacent.length }} of 223</span>
+          </div>
+          @if (summary) {
+            <p class="recommendations-summary">{{ summary }}</p>
+          }
+        </div>
+
+        <!-- Most Aligned -->
+        @if (mostAligned.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-most-relevant">
+              <span class="tier-badge">Most Aligned</span>
+              <span class="tier-count">{{ mostAligned.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of mostAligned; track rec.companyId) {
+                <div class="resource-card card-most-relevant" [id]="'company-' + rec.companyId">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @if (rec.company.sector) {
+                        <span class="card-chip">{{ rec.company.sector }}</span>
+                      }
+                      @if (rec.company.stage) {
+                        <span class="card-chip card-chip--stage">{{ rec.company.stage }}</span>
+                      }
+                      @if (rec.company.isHiring) {
+                        <span class="card-chip card-chip--hiring">Hiring</span>
+                      }
+                    </div>
+                    <h3 class="card-title">{{ rec.company.name }}</h3>
+                    @if (rec.company.description) {
+                      <p class="card-description">{{ rec.company.description }}</p>
+                    }
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits your thesis</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      <a mat-flat-button [routerLink]="['/companies', rec.companyId]">
+                        View company<mat-icon class="btn-arrow">arrow_forward</mat-icon>
+                      </a>
+                      @if (rec.company.website) {
+                        <a mat-stroked-button [href]="rec.company.website" target="_blank" rel="noopener noreferrer">Website</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Worth Watching -->
+        @if (worthWatching.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-worth-knowing">
+              <span class="tier-badge">Worth Watching</span>
+              <span class="tier-count">{{ worthWatching.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of worthWatching; track rec.companyId) {
+                <div class="resource-card card-worth-knowing" [id]="'company-' + rec.companyId">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @if (rec.company.sector) {
+                        <span class="card-chip">{{ rec.company.sector }}</span>
+                      }
+                      @if (rec.company.stage) {
+                        <span class="card-chip card-chip--stage">{{ rec.company.stage }}</span>
+                      }
+                      @if (rec.company.isHiring) {
+                        <span class="card-chip card-chip--hiring">Hiring</span>
+                      }
+                    </div>
+                    <h3 class="card-title">{{ rec.company.name }}</h3>
+                    @if (rec.company.description) {
+                      <p class="card-description">{{ rec.company.description }}</p>
+                    }
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits your thesis</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      <a mat-flat-button [routerLink]="['/companies', rec.companyId]">
+                        View company<mat-icon class="btn-arrow">arrow_forward</mat-icon>
+                      </a>
+                      @if (rec.company.website) {
+                        <a mat-stroked-button [href]="rec.company.website" target="_blank" rel="noopener noreferrer">Website</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Adjacent -->
+        @if (adjacent.length > 0) {
+          <section class="briefing-tier">
+            <div class="tier-header tier-save-for-later">
+              <span class="tier-badge">Adjacent</span>
+              <span class="tier-count">{{ adjacent.length }}</span>
+              <div class="tier-rule"></div>
+            </div>
+            <div class="resource-cards">
+              @for (rec of adjacent; track rec.companyId) {
+                <div class="resource-card card-save-for-later" [id]="'company-' + rec.companyId">
+                  <div class="card-body">
+                    <div class="card-meta-chips">
+                      @if (rec.company.sector) {
+                        <span class="card-chip">{{ rec.company.sector }}</span>
+                      }
+                      @if (rec.company.stage) {
+                        <span class="card-chip card-chip--stage">{{ rec.company.stage }}</span>
+                      }
+                      @if (rec.company.isHiring) {
+                        <span class="card-chip card-chip--hiring">Hiring</span>
+                      }
+                    </div>
+                    <h3 class="card-title">{{ rec.company.name }}</h3>
+                    @if (rec.company.description) {
+                      <p class="card-description">{{ rec.company.description }}</p>
+                    }
+                    <div class="card-rationale">
+                      <span class="rationale-label">Why this fits your thesis</span>
+                      <p class="rationale-text">{{ rec.rationale }}</p>
+                    </div>
+                    <div class="card-actions">
+                      <a mat-flat-button [routerLink]="['/companies', rec.companyId]">
+                        View company<mat-icon class="btn-arrow">arrow_forward</mat-icon>
+                      </a>
+                      @if (rec.company.website) {
+                        <a mat-stroked-button [href]="rec.company.website" target="_blank" rel="noopener noreferrer">Website</a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+      </div>
+
+      <!-- Investor Sidebar -->
+      <aside class="briefing-sidebar">
+        <div class="what-we-heard">
+          <p class="section-eyebrow">Based on your focus</p>
+          <div class="heard-grid">
+
+            <div class="heard-row">
+              <span class="heard-label">Sectors</span>
+              <div class="heard-values">
+                @for (sector of investorProfile.sectors; track sector) {
+                  <span class="heard-tag">{{ sector }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Stage</span>
+              <div class="heard-values">
+                @for (stage of investorProfile.stages; track stage) {
+                  <span class="heard-tag">{{ stage }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Geography</span>
+              <div class="heard-values">
+                @for (county of investorProfile.geoCounties; track county) {
+                  <span class="heard-tag">{{ county }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="heard-row">
+              <span class="heard-label">Check size</span>
+              <div class="heard-values">
+                <span class="heard-tag">{{ checkSizeLabel(investorProfile.checkSize) }}</span>
+              </div>
+            </div>
+
+            @if (investorProfile.lookingFor.length > 0) {
+              <div class="heard-row">
+                <span class="heard-label">Looking for</span>
+                <div class="heard-values">
+                  @for (item of investorProfile.lookingFor; track item) {
+                    <span class="heard-tag">{{ item }}</span>
+                  }
+                </div>
+              </div>
+            }
+
+          </div>
+          <p class="sidebar-context">We scanned 223 Utah companies and surfaced the ones that fit your investment thesis.</p>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer class="briefing-footer">
+      @if (isOwner) {
+        <button mat-stroked-button routerLink="/explore">Build a new investor view</button>
+      } @else {
+        <button mat-flat-button routerLink="/explore">Build your own investor view</button>
+      }
+    </footer>
+
+  </div>
+  </div>
+
+  <!-- Save briefing panel (anonymous owner only) -->
+  @if (isOwner && isAnonymous) {
+    <ss-side-panel
+      title="Save this view"
+      [isOpen]="isSavePanelOpen"
+      [closable]="true"
+      (closed)="onSavePanelClosed()">
+      <ss-save-briefing (closed)="onSavePanelClosed()"></ss-save-briefing>
     </ss-side-panel>
   }
 }

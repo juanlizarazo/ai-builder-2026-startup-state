@@ -1,0 +1,34 @@
+<div class="save-briefing">
+  <div class="save-icon">
+    <mat-icon>bookmark_add</mat-icon>
+  </div>
+
+  <p class="save-description">
+    Sign in with Google to save this blueprint to your account. Your recommendations and profile stay with the same link — no data is lost.
+  </p>
+
+  @if (saveError) {
+    <ss-alert-banner [message]="saveError" (dismissed)="saveError = ''"></ss-alert-banner>
+  }
+
+  <div class="save-actions">
+    <button
+      mat-flat-button
+      class="google-btn"
+      [disabled]="isSubmitting"
+      (click)="onSaveWithGoogle()">
+      @if (isSubmitting) {
+        <mat-spinner diameter="20"></mat-spinner>
+      } @else {
+        <div class="btn-content">
+          <mat-icon>login</mat-icon>
+          <span>Continue with Google</span>
+        </div>
+      }
+    </button>
+
+    <button mat-button [disabled]="isSubmitting" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</div>

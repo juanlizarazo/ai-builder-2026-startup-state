@@ -44,38 +44,21 @@
     <div class="detail-content">
 
       <!-- Hero -->
-      @if (getStaticMapUrl(company); as mapUrl) {
-        <div class="detail-hero">
-          @if (company.isHiring) {
-            <div class="detail-hiring">
-              <span class="detail-hiring-dot"></span>
-              <span>Actively hiring</span>
-            </div>
-          }
-          <img [src]="mapUrl" [alt]="company.name + ' location'" class="detail-hero-img">
-          <div class="detail-hero-overlay">
-            <h1 class="detail-hero-name">{{ company.name }}</h1>
-            @if (company.city) {
-              <div class="detail-hero-meta">{{ company.city }} · UT</div>
-            }
+      <div class="detail-hero">
+        @if (company.isHiring) {
+          <div class="detail-hiring">
+            <span class="detail-hiring-dot"></span>
+            <span>Actively hiring</span>
           </div>
-        </div>
-      } @else {
-        <div class="detail-hero detail-hero--no-img">
-          @if (company.isHiring) {
-            <div class="detail-hiring">
-              <span class="detail-hiring-dot"></span>
-              <span>Actively hiring</span>
-            </div>
+        }
+        <img [src]="getStaticMapUrl(company)" [alt]="company.name + ' location'" class="detail-hero-img">
+        <div class="detail-hero-overlay">
+          <h1 class="detail-hero-name">{{ company.name }}</h1>
+          @if (company.city) {
+            <div class="detail-hero-meta">{{ company.city }} · UT</div>
           }
-          <div class="detail-hero-overlay">
-            <h1 class="detail-hero-name">{{ company.name }}</h1>
-            @if (company.city) {
-              <div class="detail-hero-meta">{{ company.city }} · UT</div>
-            }
-          </div>
         </div>
-      }
+      </div>
 
       <!-- Body -->
       <div class="detail-body">

@@ -1,1 +1,29 @@
-<router-outlet></router-outlet>
+<nav class="public-nav">
+  <a routerLink="/" class="nav-brand">Startup State</a>
+  <div class="nav-actions">
+    @if (isAuthenticated) {
+      <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+        <div class="user-btn-inner">
+          <div class="user-avatar">{{ userInitials }}</div>
+          <span class="user-email">{{ userEmail }}</span>
+        </div>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/account/briefings">
+          <mat-icon>bookmark</mat-icon>
+          My blueprints
+        </button>
+        <button mat-menu-item (click)="signOut()">
+          <mat-icon>logout</mat-icon>
+          Sign out
+        </button>
+      </mat-menu>
+    } @else {
+      <a mat-button routerLink="/auth/login" class="sign-in-link">Sign in</a>
+    }
+  </div>
+</nav>
+
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>

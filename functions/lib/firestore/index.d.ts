@@ -29,10 +29,13 @@ declare namespace StartupState.Firestore {
   namespace Profile {
     export type FounderStage = 'Pre-Revenue' | 'Early Stage Growth' | 'Late Stage Growth';
     export type FounderUrgency = 'fast' | 'steady' | 'exploring';
+    export type InvestorStage = 'Pre-Seed' | 'Seed' | 'Series A' | 'Series B+' | 'Growth';
+    export type InvestorCheckSize = 'lt50k' | '50k-250k' | '250k-1m' | '1m-plus';
 
-    export interface IProfile {
+    export interface IFounderProfile {
       id?: string;
       uid: string;
+      kind: 'founder';
       stage: FounderStage;
       industries: string[];
       county: string;
@@ -40,6 +43,20 @@ declare namespace StartupState.Firestore {
       urgency: FounderUrgency;
       updatedAt: Timestamp | FieldValue;
     }
+
+    export interface IInvestorProfile {
+      id?: string;
+      uid: string;
+      kind: 'investor';
+      sectors: string[];
+      stages: InvestorStage[];
+      geoCounties: string[];
+      checkSize: InvestorCheckSize;
+      lookingFor: string[];
+      updatedAt: Timestamp | FieldValue;
+    }
+
+    export type IProfile = IFounderProfile | IInvestorProfile;
   }
 
   namespace Session {
@@ -49,14 +66,33 @@ declare namespace StartupState.Firestore {
       rationale: string;
     }
 
-    export interface ISession {
+    export interface IRecommendedCompany {
+      companyId: string;
+      tier: 'most-aligned' | 'worth-watching' | 'adjacent';
+      rationale: string;
+    }
+
+    export interface IFounderSession {
       id?: string;
       uid: string;
-      profileSnapshot: Profile.IProfile;
+      kind: 'founder';
+      profileSnapshot: Profile.IFounderProfile;
       recommendations: IRecommendedResource[];
       summary?: string;
       createdAt: Timestamp | FieldValue;
     }
+
+    export interface IInvestorSession {
+      id?: string;
+      uid: string;
+      kind: 'investor';
+      profileSnapshot: Profile.IInvestorProfile;
+      recommendations: IRecommendedCompany[];
+      summary?: string;
+      createdAt: Timestamp | FieldValue;
+    }
+
+    export type ISession = IFounderSession | IInvestorSession;
   }
 
   namespace User {
@@ -65,8 +101,8 @@ declare namespace StartupState.Firestore {
       uid: string;
       email?: string;
       displayName?: string;
-      isAnonymous: boolean;
-      claimedCompanyIds: string[];
+      photoURL?: string;
+      kind: 'founder' | 'investor' | 'both';
       createdAt: Timestamp | FieldValue;
     }
   }

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LowerCasePipe } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Auth } from '@angular/fire/auth';
+import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -10,7 +11,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SidePanelComponent } from '@app/shared/components/side-panel/side-panel.component';
 import { AlertBannerComponent } from '@app/shared/components/alert-banner/alert-banner.component';
 import { ChatDockComponent } from '../chat-dock/chat-dock.component';
+import { SaveBriefingComponent } from '../save-briefing/save-briefing.component';
 import { NavigatorService } from '../services/navigator.service';
+import { AuthService } from '@app/core/services/auth.service';
 import {
   INTAKE_STAGE_OPTIONS,
   INTAKE_INDUSTRY_OPTIONS,
@@ -29,11 +32,25 @@ const PREPARING_MESSAGES = [
   'Drafting your next moves…'
 ];
 
+const INVESTOR_PREPARING_MESSAGES = [
+  'Reading your focus…',
+  'Scanning 223 companies…',
+  'Ranking the top matches…',
+  'Building your view…'
+];
+
 interface IDisplayRecommendation {
   resourceId: string;
   tier: 'most-relevant' | 'worth-knowing' | 'save-for-later';
   rationale: string;
   resource: StartupState.Firestore.Resource.IResource & { id: string };
+}
+
+interface IDisplayCompanyRecommendation {
+  companyId: string;
+  tier: 'most-aligned' | 'worth-watching' | 'adjacent';
+  rationale: string;
+  company: StartupState.Firestore.Company.ICompany & { id: string };
 }
 
 @Component({
@@ -47,7 +64,8 @@ interface IDisplayRecommendation {
     MatProgressSpinnerModule,
     SidePanelComponent,
     AlertBannerComponent,
-    ChatDockComponent
+    ChatDockComponent,
+    SaveBriefingComponent
   ],
   templateUrl: './briefing.component.html',
   styleUrl: './briefing.component.scss'
@@ -56,7 +74,9 @@ export class BriefingComponent implements OnInit, OnDestroy {
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
   private readonly _auth = inject(Auth);
+  private readonly _firestore = inject(Firestore);
   private readonly _navigatorService = inject(NavigatorService);
+  private readonly _authService = inject(AuthService);
 
   public readonly stageOptions = INTAKE_STAGE_OPTIONS;
   public readonly industryOptions = INTAKE_INDUSTRY_OPTIONS;
@@ -69,27 +89,43 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public sessionId = '';
   public shortId = '';
   public sessionDate = '';
-  public profile: StartupState.Firestore.Profile.IProfile | null = null;
+  public profile: StartupState.Firestore.Profile.IFounderProfile | null = null;
+  public investorProfile: StartupState.Firestore.Profile.IInvestorProfile | null = null;
   public isOwner = false;
   public linkCopied = false;
+  public isAnonymous = true;
+  public isSaved = false;
+  public isSavePanelOpen = false;
+  public isInvestorSession = false;
 
   public summary = '';
   public mostRelevant: IDisplayRecommendation[] = [];
   public worthKnowing: IDisplayRecommendation[] = [];
   public saveForLater: IDisplayRecommendation[] = [];
 
+  public mostAligned: IDisplayCompanyRecommendation[] = [];
+  public worthWatching: IDisplayCompanyRecommendation[] = [];
+  public adjacent: IDisplayCompanyRecommendation[] = [];
+
   public errorMessage = '';
   public activePicker: PickerToken | null = null;
 
   private _preparingTimeouts: ReturnType<typeof setTimeout>[] = [];
   private _routeSub?: Subscription;
+  private _authSub?: Subscription;
   private _linkCopiedTimeout?: ReturnType<typeof setTimeout>;
 
   public get preparingMessage(): string {
-    return PREPARING_MESSAGES[this.preparingMessageIndex];
+    const messages = this.isInvestorSession ? INVESTOR_PREPARING_MESSAGES : PREPARING_MESSAGES;
+
+    return messages[this.preparingMessageIndex];
   }
 
   public ngOnInit(): void {
+    this._authSub = this._authService.isAnonymous$.subscribe((anonymous) => {
+      this.isAnonymous = anonymous;
+    });
+
     this._routeSub = this._route.paramMap.subscribe((params) => {
       const id = params.get('id');
 
@@ -106,10 +142,22 @@ export class BriefingComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this._clearTimers();
     this._routeSub?.unsubscribe();
+    this._authSub?.unsubscribe();
   }
 
   public urgencyLabel(urgency: string): string {
     return this.urgencyOptions.find((option) => option.value === urgency)?.label ?? urgency;
+  }
+
+  public checkSizeLabel(checkSize: string): string {
+    const labels: Record<string, string> = {
+      'lt50k': '< $50k',
+      '50k-250k': '$50k – $250k',
+      '250k-1m': '$250k – $1M',
+      '1m-plus': '$1M+'
+    };
+
+    return labels[checkSize] ?? checkSize;
   }
 
   public openPicker(token: PickerToken): void {
@@ -118,6 +166,15 @@ export class BriefingComponent implements OnInit, OnDestroy {
 
   public closePicker(): void {
     this.activePicker = null;
+  }
+
+  public openSavePanel(): void {
+    this.isSavePanelOpen = true;
+  }
+
+  public onSavePanelClosed(): void {
+    this.isSavePanelOpen = false;
+    this.isSaved = !this.isAnonymous;
   }
 
   public async copyShareLink(): Promise<void> {
@@ -236,7 +293,6 @@ export class BriefingComponent implements OnInit, OnDestroy {
     this.preparingMessageIndex = 0;
     this._clearTimers();
 
-    // Show each message exactly once — no looping
     const messagePacing = [1800, 1800, 2200];
     let elapsed = 0;
 
@@ -272,15 +328,14 @@ export class BriefingComponent implements OnInit, OnDestroy {
     this.state = 'loading';
 
     try {
-      const { session, resources } = await this._navigatorService.getSessionWithResources(sessionId);
+      const session = await this._navigatorService.getSession(sessionId);
 
-      this.sessionId = session.id;
-      this.shortId = session.id.substring(0, 6).toUpperCase();
-      this.profile = session.profileSnapshot;
-      this.summary = session.summary ?? '';
+      this.sessionId = session.id ?? sessionId;
+      this.shortId = this.sessionId.substring(0, 6).toUpperCase();
 
       const currentUid = this._auth.currentUser?.uid;
       this.isOwner = !!currentUid && currentUid === session.uid;
+      this.isSaved = this.isOwner && !this.isAnonymous;
 
       const createdAtTs = session.createdAt as StartupState.Firestore.Timestamp;
       const createdAtDate = createdAtTs?.toDate ? createdAtTs.toDate() : new Date();
@@ -290,27 +345,96 @@ export class BriefingComponent implements OnInit, OnDestroy {
         day: 'numeric'
       });
 
-      const allRecs: IDisplayRecommendation[] = session.recommendations
-        .map((rec) => {
-          const resource = resources.get(rec.resourceId);
+      this.summary = session.summary ?? '';
+      this.isInvestorSession = session.kind === 'investor';
 
-          if (!resource) {
-            return null;
-          }
-
-          return { ...rec, resource };
-        })
-        .filter((rec): rec is IDisplayRecommendation => rec !== null);
-
-      this.mostRelevant = allRecs.filter((r) => r.tier === 'most-relevant');
-      this.worthKnowing = allRecs.filter((r) => r.tier === 'worth-knowing');
-      this.saveForLater = allRecs.filter((r) => r.tier === 'save-for-later');
+      if (session.kind === 'investor') {
+        this.investorProfile = session.profileSnapshot as StartupState.Firestore.Profile.IInvestorProfile;
+        await this._loadCompanyRecommendations(session as StartupState.Firestore.Session.IInvestorSession);
+      } else {
+        this.profile = session.profileSnapshot as StartupState.Firestore.Profile.IFounderProfile;
+        await this._loadResourceRecommendations(session as StartupState.Firestore.Session.IFounderSession);
+      }
 
       this.state = 'ready';
     } catch {
       this.errorMessage = 'Could not load this briefing. Please try starting over.';
       this.state = 'error';
     }
+  }
+
+  private async _loadResourceRecommendations(
+    session: StartupState.Firestore.Session.IFounderSession
+  ): Promise<void> {
+    const resourceIds = session.recommendations.map((rec) => rec.resourceId);
+    const resourceMap = new Map<string, StartupState.Firestore.Resource.IResource & { id: string }>();
+
+    await Promise.all(
+      resourceIds.map(async (resourceId) => {
+        const resourceRef = doc(this._firestore, 'resources', resourceId);
+        const resourceSnap = await getDoc(resourceRef);
+
+        if (resourceSnap.exists()) {
+          resourceMap.set(resourceId, {
+            id: resourceSnap.id,
+            ...(resourceSnap.data() as StartupState.Firestore.Resource.IResource)
+          });
+        }
+      })
+    );
+
+    const allRecs: IDisplayRecommendation[] = session.recommendations
+      .map((rec) => {
+        const resource = resourceMap.get(rec.resourceId);
+
+        if (!resource) {
+          return null;
+        }
+
+        return { ...rec, resource };
+      })
+      .filter((rec): rec is IDisplayRecommendation => rec !== null);
+
+    this.mostRelevant = allRecs.filter((r) => r.tier === 'most-relevant');
+    this.worthKnowing = allRecs.filter((r) => r.tier === 'worth-knowing');
+    this.saveForLater = allRecs.filter((r) => r.tier === 'save-for-later');
+  }
+
+  private async _loadCompanyRecommendations(
+    session: StartupState.Firestore.Session.IInvestorSession
+  ): Promise<void> {
+    const companyIds = session.recommendations.map((rec) => rec.companyId);
+    const companyMap = new Map<string, StartupState.Firestore.Company.ICompany & { id: string }>();
+
+    await Promise.all(
+      companyIds.map(async (companyId) => {
+        const companyRef = doc(this._firestore, 'companies', companyId);
+        const companySnap = await getDoc(companyRef);
+
+        if (companySnap.exists()) {
+          companyMap.set(companyId, {
+            id: companySnap.id,
+            ...(companySnap.data() as StartupState.Firestore.Company.ICompany)
+          });
+        }
+      })
+    );
+
+    const allRecs: IDisplayCompanyRecommendation[] = session.recommendations
+      .map((rec) => {
+        const company = companyMap.get(rec.companyId);
+
+        if (!company) {
+          return null;
+        }
+
+        return { ...rec, company };
+      })
+      .filter((rec): rec is IDisplayCompanyRecommendation => rec !== null);
+
+    this.mostAligned = allRecs.filter((r) => r.tier === 'most-aligned');
+    this.worthWatching = allRecs.filter((r) => r.tier === 'worth-watching');
+    this.adjacent = allRecs.filter((r) => r.tier === 'adjacent');
   }
 
   private async _rerun(): Promise<void> {
@@ -332,11 +456,6 @@ export class BriefingComponent implements OnInit, OnDestroy {
   private _clearTimers(): void {
     this._preparingTimeouts.forEach((timeout) => clearTimeout(timeout));
     this._preparingTimeouts = [];
-
-    if (this._linkCopiedTimeout) {
-      clearTimeout(this._linkCopiedTimeout);
-      this._linkCopiedTimeout = undefined;
-    }
 
     if (this._linkCopiedTimeout) {
       clearTimeout(this._linkCopiedTimeout);
