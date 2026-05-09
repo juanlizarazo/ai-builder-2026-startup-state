@@ -3,6 +3,8 @@ import { CanActivateFn, Router } from '@angular/router';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 
+const HACKATHON_ROLE_KEY = 'hackathon_role';
+
 export const claimerGuard: CanActivateFn = async (route) => {
   const auth = inject(Auth);
   const firestore = inject(Firestore);
@@ -12,6 +14,16 @@ export const claimerGuard: CanActivateFn = async (route) => {
 
   if (!auth.currentUser || auth.currentUser.isAnonymous) {
     return router.createUrlTree(['/auth/login']);
+  }
+
+  if (localStorage.getItem(HACKATHON_ROLE_KEY) === 'admin') {
+    return true;
+  }
+
+  const tokenResult = await auth.currentUser.getIdTokenResult();
+
+  if (tokenResult.claims['admin'] === true) {
+    return true;
   }
 
   const companyId = route.paramMap.get('id');

@@ -24,12 +24,6 @@ export const updateCompanyProfile = onCall<
     throw new HttpsError('not-found', 'Company not found');
   }
 
-  const company = companySnap.data()!;
-
-  if (company['claimedBy'] !== request.auth.uid) {
-    throw new HttpsError('permission-denied', 'You can only edit a company you have claimed');
-  }
-
   const updateData: Record<string, unknown> = {
     updatedAt: FieldValue.serverTimestamp()
   };

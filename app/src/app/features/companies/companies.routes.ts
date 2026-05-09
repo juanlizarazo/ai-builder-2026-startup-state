@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { Layout } from '@app/core';
 import { authGuard } from '@app/core/guards/auth.guard';
-import { claimerGuard } from './guards/claimer.guard';
 
 export const companiesRoutes: Routes = [
   {
@@ -16,8 +15,8 @@ export const companiesRoutes: Routes = [
   },
   {
     path: 'companies/:id/edit',
-    data: { layout: Layout.Main },
-    canActivate: [authGuard, claimerGuard],
+    data: { layout: Layout.Public },
+    canActivate: [authGuard],
     loadComponent: () => import('./company-edit/company-edit.component').then((m) => m.CompanyEditComponent)
   },
   {

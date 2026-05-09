@@ -52,10 +52,6 @@ exports.updateCompanyProfile = (0, https_1.onCall)(async (request) => {
     if (!companySnap.exists) {
         throw new https_1.HttpsError('not-found', 'Company not found');
     }
-    const company = companySnap.data();
-    if (company['claimedBy'] !== request.auth.uid) {
-        throw new https_1.HttpsError('permission-denied', 'You can only edit a company you have claimed');
-    }
     const updateData = {
         updatedAt: firestore_1.FieldValue.serverTimestamp()
     };
