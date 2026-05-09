@@ -1,1 +1,192 @@
+.company-detail-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
 
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 64px;
+}
+
+.company-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  &--sector {
+    background: #e8eaf6;
+    color: #3B4CCA;
+  }
+
+  &--stage {
+    background: #f3e5f5;
+    color: #7b1fa2;
+  }
+
+  &--hiring {
+    background: var(--app-theme--tertiary-bg, #e8f5e9);
+    color: var(--app-theme--tertiary, #32a32f);
+  }
+}
+
+.linkedin-link {
+  color: #666;
+  flex-shrink: 0;
+}
+
+.detail-section {
+  padding: 20px;
+  background: var(--app-theme--surface, #fafafa);
+  border-radius: 12px;
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+}
+
+.detail-description {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.7;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+  border-radius: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #333;
+}
+
+.detail-link {
+  font-size: 14px;
+  color: var(--app-theme--primary, #3B4CCA);
+  text-decoration: none;
+  word-break: break-all;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.job-postings-section {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+  border-radius: 12px;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.job-posting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--app-theme--surface, #fafafa);
+  border-radius: 8px;
+}
+
+.job-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.no-postings-text {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.gallery-section {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--app-theme--border, #e0e0e0);
+  border-radius: 12px;
+}
+
+.gallery-placeholder {
+  margin: 0;
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 599.98px) {
+  .company-detail-page {
+    padding: 12px 16px 32px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

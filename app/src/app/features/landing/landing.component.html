@@ -1,72 +1,178 @@
 <div class="landing-page">
 
-  <!-- Hero -->
+  <!-- ── Section 1: Hero ─────────────────────────────────────────────── -->
   <section class="hero">
+    <div class="hex-grid"></div>
     <div class="hero-inner">
 
-      <div class="hero-wordmark">
-        <span class="wordmark-name">Startup State</span>
-        <span class="wordmark-pill">Utah</span>
+      <!-- Left column -->
+      <div class="hero-left">
+        <div class="hero-wordmark anim-1">
+          <span class="wordmark-name">Startup State</span>
+          <span class="wordmark-pill">Utah</span>
+        </div>
+
+        <h1 class="hero-headline anim-2">Utah's startup ecosystem, distilled for you.</h1>
+
+        <p class="hero-subhead anim-3">Answer five questions about your company. We filter 213 programs, funds, and organizations — and give you the six that actually fit.</p>
+
+        <div class="hero-stats anim-4">
+          <span class="stat-item">213 resources</span>
+          <span class="stat-sep">·</span>
+          <span class="stat-item">223 companies</span>
+          @if (briefingsCount > 0) {
+            <span class="stat-sep">·</span>
+            <span class="stat-item stat-live">
+              <span class="counter-dot"></span>
+              {{ briefingsCount }} briefings
+            </span>
+          }
+        </div>
+
+        <div class="hero-actions anim-5">
+          <button mat-flat-button class="cta-primary" (click)="startBriefing()">
+            <div class="btn-content">
+              <mat-icon>auto_awesome</mat-icon>
+              <span>Prepare my briefing</span>
+            </div>
+          </button>
+          <button mat-stroked-button class="cta-secondary" (click)="exploreMap()">
+            <div class="btn-content">
+              <mat-icon>map</mat-icon>
+              <span>Explore the ecosystem</span>
+            </div>
+          </button>
+        </div>
       </div>
 
-      <h1 class="hero-headline">Your personal briefing on Utah's startup resources.</h1>
-      <p class="hero-subhead">Answer five questions about your company. We filter 213 programs, funds, and organizations — and give you the six that actually fit.</p>
-
-      @if (briefingsCount > 0) {
-        <div class="counter-badge">
-          <span class="counter-dot"></span>
-          <span class="counter-text">{{ briefingsCount }} briefings prepared</span>
+      <!-- Right column: floating briefing preview -->
+      <div class="hero-right">
+        <div class="briefing-card">
+          <div class="briefing-card-header">
+            <mat-icon class="briefing-icon">description</mat-icon>
+            <span class="briefing-label">Your briefing</span>
+            <span class="briefing-badge">6 matches</span>
+          </div>
+          <div class="briefing-rows">
+            <div class="briefing-row">
+              <div class="briefing-row-rank">01</div>
+              <div class="briefing-row-body">
+                <div class="briefing-row-title redacted"></div>
+                <div class="briefing-row-sub redacted short"></div>
+              </div>
+              <div class="briefing-row-score">98</div>
+            </div>
+            <div class="briefing-row">
+              <div class="briefing-row-rank">02</div>
+              <div class="briefing-row-body">
+                <div class="briefing-row-title redacted med"></div>
+                <div class="briefing-row-sub redacted shorter"></div>
+              </div>
+              <div class="briefing-row-score">94</div>
+            </div>
+            <div class="briefing-row">
+              <div class="briefing-row-rank">03</div>
+              <div class="briefing-row-body">
+                <div class="briefing-row-title redacted long"></div>
+                <div class="briefing-row-sub redacted short"></div>
+              </div>
+              <div class="briefing-row-score">91</div>
+            </div>
+          </div>
+          <div class="briefing-footer">
+            <span>Personalized by Claude AI · Utah GOED</span>
+          </div>
         </div>
-      }
+      </div>
 
-      <div class="hero-actions">
-        <button mat-flat-button class="cta-primary" (click)="startBriefing()">
-          <div class="btn-content">
+    </div>
+  </section>
+
+  <!-- ── Section 2: How It Works ──────────────────────────────────────── -->
+  <section class="how-it-works">
+    <div class="how-inner">
+      <h2 class="how-title">How it works</h2>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <mat-icon>edit_note</mat-icon>
+          </div>
+          <h3 class="step-title">Answer 5 questions</h3>
+          <p class="step-desc">Stage, industry, county, needs — five sentence-builder tokens that take under a minute.</p>
+        </div>
+
+        <div class="step-arrow">
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon">
             <mat-icon>auto_awesome</mat-icon>
-            <span>Prepare my briefing</span>
           </div>
-        </button>
-        <button mat-stroked-button class="cta-secondary" (click)="exploreMap()">
+          <h3 class="step-title">AI matches you</h3>
+          <p class="step-desc">Claude reads your profile and scores 213 resources — ranking each by fit with a reason for your situation.</p>
+        </div>
+
+        <div class="step-arrow">
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <mat-icon>bolt</mat-icon>
+          </div>
+          <h3 class="step-title">Get your briefing</h3>
+          <p class="step-desc">Six curated resources, ranked and explained — your briefing is ready in under four seconds.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 3: Ecosystem Teaser ──────────────────────────────────── -->
+  <section class="ecosystem" #ecosystemSection>
+    <div class="ecosystem-inner">
+      <div class="ecosystem-text">
+        <h2 class="ecosystem-headline">213 resources.<br>223 companies.<br>All mapped.</h2>
+        <p class="ecosystem-sub">The most complete picture of Utah's startup ecosystem — from accelerators and funds to universities and SBDC offices.</p>
+        <button mat-stroked-button class="ecosystem-cta" (click)="exploreMap()">
           <div class="btn-content">
-            <mat-icon>map</mat-icon>
             <span>Explore the ecosystem</span>
+            <mat-icon>arrow_forward</mat-icon>
           </div>
         </button>
       </div>
-
-    </div>
-  </section>
-
-  <!-- What's inside -->
-  <section class="features">
-    <div class="features-inner">
-      <div class="feature-card">
-        <div class="feature-icon">
-          <mat-icon>filter_list</mat-icon>
+      <div class="ecosystem-stats">
+        <div class="eco-stat">
+          <div class="eco-stat-number">{{ resourcesCount }}</div>
+          <div class="eco-stat-label">Resources</div>
         </div>
-        <h3 class="feature-title">Filtered for you</h3>
-        <p class="feature-desc">Not a list dump. We match your stage, industry, county, and needs to surface the resources worth your time.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <mat-icon>auto_awesome</mat-icon>
+        <div class="eco-stat">
+          <div class="eco-stat-number">{{ companiesCount }}</div>
+          <div class="eco-stat-label">Companies</div>
         </div>
-        <h3 class="feature-title">AI-ranked</h3>
-        <p class="feature-desc">Claude reads your profile and ranks candidates — with a reason for each one, written for your specific situation.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <mat-icon>bolt</mat-icon>
-        </div>
-        <h3 class="feature-title">60 seconds</h3>
-        <p class="feature-desc">Five sentence-builder tokens. One button. A tailored briefing in under four seconds.</p>
       </div>
     </div>
   </section>
 
-  <!-- Footer nudge -->
+  <!-- ── Section 4: Footer ─────────────────────────────────────────────── -->
   <footer class="landing-footer">
-    <p class="footer-text">Powered by Utah Governor's Office of Economic Opportunity · AI Builder Day 2026</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">Startup State</span>
+        <span class="footer-sub">Utah Governor's Office of Economic Opportunity</span>
+      </div>
+      <nav class="footer-links">
+        <a routerLink="/resources" class="footer-link">Resources</a>
+        <a routerLink="/map" class="footer-link">Map</a>
+        <a routerLink="/admin" class="footer-link">Admin</a>
+      </nav>
+      <p class="footer-attr">AI Builder Day 2026</p>
+    </div>
   </footer>
 
 </div>

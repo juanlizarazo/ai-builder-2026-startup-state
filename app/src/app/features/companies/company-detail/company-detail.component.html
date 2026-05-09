@@ -1,1 +1,144 @@
-<h1 class="page-title">Company</h1>
+<div class="company-detail-page">
+
+  <ss-screen-toolbar title="{{ company?.name || 'Company' }}" backRoute="/directory">
+    @if (company?.website) {
+      <a mat-stroked-button [href]="company!.website" target="_blank" rel="noopener noreferrer">
+        <div class="btn-content">
+          <mat-icon>open_in_new</mat-icon>
+          <span>Website</span>
+        </div>
+      </a>
+    }
+  </ss-screen-toolbar>
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="loading-state">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <ss-alert-banner [message]="errorMessage"></ss-alert-banner>
+  }
+
+  <!-- Company detail -->
+  @if (!isLoading && company) {
+    <div class="company-detail">
+
+      <!-- Header -->
+      <div class="detail-header">
+        <div class="detail-chips">
+          @if (company.sector) {
+            <span class="detail-chip detail-chip--sector">{{ company.sector }}</span>
+          }
+          @if (company.stage) {
+            <span class="detail-chip detail-chip--stage">{{ company.stage }}</span>
+          }
+          @if (company.isHiring) {
+            <span class="detail-chip detail-chip--hiring">
+              <mat-icon>work</mat-icon>
+              Hiring
+            </span>
+          }
+        </div>
+
+        @if (company.linkedin) {
+          <a class="linkedin-link" [href]="company.linkedin" target="_blank" rel="noopener noreferrer" mat-icon-button aria-label="LinkedIn">
+            <mat-icon>link</mat-icon>
+          </a>
+        }
+      </div>
+
+      <!-- Description -->
+      @if (company.description) {
+        <div class="detail-section">
+          <p class="detail-description">{{ company.description }}</p>
+        </div>
+      }
+
+      <!-- Details grid -->
+      <div class="detail-grid">
+        @if (company.address) {
+          <div class="detail-item">
+            <span class="detail-label">Address</span>
+            <span class="detail-value">{{ company.address }}</span>
+          </div>
+        }
+
+        @if (company.city) {
+          <div class="detail-item">
+            <span class="detail-label">City</span>
+            <span class="detail-value">{{ company.city }}, {{ company.state ?? 'UT' }}</span>
+          </div>
+        }
+
+        @if (company.yearFounded) {
+          <div class="detail-item">
+            <span class="detail-label">Founded</span>
+            <span class="detail-value">{{ company.yearFounded }}</span>
+          </div>
+        }
+
+        @if (company.employeeCount) {
+          <div class="detail-item">
+            <span class="detail-label">Employees</span>
+            <span class="detail-value">{{ company.employeeCount }}</span>
+          </div>
+        }
+
+        @if (company.website) {
+          <div class="detail-item">
+            <span class="detail-label">Website</span>
+            <a class="detail-link" [href]="company.website" target="_blank" rel="noopener noreferrer">
+              {{ company.website }}
+            </a>
+          </div>
+        }
+
+        @if (company.linkedin) {
+          <div class="detail-item">
+            <span class="detail-label">LinkedIn</span>
+            <a class="detail-link" [href]="company.linkedin" target="_blank" rel="noopener noreferrer">
+              View profile
+            </a>
+          </div>
+        }
+      </div>
+
+      <!-- Job postings -->
+      @if (company.isHiring) {
+        <div class="job-postings-section">
+          <h3 class="section-title">Open Roles</h3>
+
+          @if (company.jobPostings.length > 0) {
+            <div class="job-list">
+              @for (posting of company.jobPostings; track posting.title) {
+                <div class="job-posting">
+                  <span class="job-title">{{ posting.title }}</span>
+                  @if (posting.link) {
+                    <a mat-stroked-button [href]="posting.link" target="_blank" rel="noopener noreferrer">Apply</a>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="no-postings-text">This company is hiring — check their website for open roles.</p>
+            @if (company.website) {
+              <a mat-flat-button [href]="company.website" target="_blank" rel="noopener noreferrer">Visit website</a>
+            }
+          }
+        </div>
+      }
+
+      <!-- Photo gallery placeholder -->
+      <div class="gallery-section">
+        <h3 class="section-title">Photos</h3>
+        <p class="gallery-placeholder">No photos yet. Photos can be added once a company claims its profile.</p>
+      </div>
+
+    </div>
+  }
+
+</div>

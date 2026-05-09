@@ -1,1 +1,127 @@
-<h1 class="page-title">Resources</h1>
+<div class="resources-page">
+
+  <!-- Top CTA banner -->
+  <div class="resources-banner">
+    <div class="banner-inner">
+      <div class="banner-text">
+        <mat-icon class="banner-icon">auto_awesome</mat-icon>
+        <span>Don't know where to start? Get a personalized briefing in 60 seconds.</span>
+      </div>
+      <button mat-flat-button class="banner-cta" (click)="startBriefing()">Prepare my briefing</button>
+    </div>
+  </div>
+
+  <!-- Page header -->
+  <div class="resources-header">
+    <ss-screen-toolbar title="All Resources" subtitle="{{ filteredCount }} of {{ totalCount }} resources">
+    </ss-screen-toolbar>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search resources</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" placeholder="Title or description...">
+      </mat-form-field>
+
+      <div class="filter-group">
+        <span class="filter-label">Stage</span>
+        <div class="chip-row">
+          @for (stage of stageOptions; track stage) {
+            <button
+              class="filter-chip"
+              [class.active]="selectedStages.has(stage)"
+              (click)="toggleStage(stage)">
+              {{ stage }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Need</span>
+        <div class="chip-row">
+          @for (need of needsOptions; track need.value) {
+            <button
+              class="filter-chip"
+              [class.active]="selectedNeeds.has(need.value)"
+              (click)="toggleNeed(need.value)">
+              {{ need.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Industry</span>
+        <div class="chip-row chip-row--wrap">
+          @for (industry of industryOptions; track industry) {
+            <button
+              class="filter-chip"
+              [class.active]="selectedIndustries.has(industry)"
+              (click)="toggleIndustry(industry)">
+              {{ industry }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (hasActiveFilters) {
+        <button mat-button class="clear-btn" (click)="clearFilters()">
+          <mat-icon>close</mat-icon>
+          Clear filters
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="loading-state">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (!isLoading && filteredResources.length === 0) {
+    <div class="ss-empty-state">
+      <mat-icon class="ss-empty-icon">search_off</mat-icon>
+      <p class="ss-empty-title">No resources match your filters</p>
+      <p class="ss-empty-subtitle">Try clearing the filters or adjusting your search</p>
+      <button mat-flat-button (click)="clearFilters()">Clear filters</button>
+    </div>
+  }
+
+  <!-- Resource list -->
+  @if (!isLoading && filteredResources.length > 0) {
+    <div class="resource-list">
+      @for (resource of filteredResources; track resource.id) {
+        <div class="resource-card">
+          <div class="resource-card-body">
+            <div class="resource-chips">
+              <span class="resource-chip resource-chip--stage">{{ resource.stage }}</span>
+              @for (need of resource.needs.slice(0, 3); track need) {
+                <span class="resource-chip">{{ need }}</span>
+              }
+            </div>
+            <h3 class="resource-title">{{ resource.title }}</h3>
+            <p class="resource-description">{{ resource.description }}</p>
+            <div class="resource-actions">
+              @if (resource.link) {
+                <a mat-stroked-button [href]="resource.link" target="_blank" rel="noopener noreferrer">
+                  <div class="btn-content">
+                    <mat-icon>open_in_new</mat-icon>
+                    <span>Visit website</span>
+                  </div>
+                </a>
+              } @else if (resource.email) {
+                <a mat-stroked-button [href]="'mailto:' + resource.email">Get in touch</a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>

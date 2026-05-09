@@ -1,1 +1,82 @@
-<h1 class="page-title">Utah Startup Map</h1>
+<div class="map-page">
+
+  <!-- Toolbar overlay -->
+  <div class="map-toolbar">
+    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="toolbar-info">
+      <span class="toolbar-title">Utah Startup Ecosystem</span>
+      @if (!isLoading) {
+        <span class="toolbar-count">{{ companies.length }} companies</span>
+      }
+    </div>
+    <a mat-stroked-button class="directory-btn" routerLink="/directory">
+      <div class="btn-content">
+        <mat-icon>list</mat-icon>
+        <span>List view</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Loading overlay -->
+  @if (isLoading) {
+    <div class="map-loading">
+      <mat-spinner diameter="36"></mat-spinner>
+      <span>Loading companies...</span>
+    </div>
+  }
+
+  <!-- Map container -->
+  <div id="map-container" class="map-container"></div>
+
+  <!-- Company side panel -->
+  <ss-side-panel
+    [title]="selectedCompany?.name ?? ''"
+    [isOpen]="isPanelOpen"
+    (closed)="closePanel()">
+
+    @if (selectedCompany) {
+      <div class="panel-company">
+
+        <div class="panel-chips">
+          @if (selectedCompany.sector) {
+            <span class="panel-chip panel-chip--sector">{{ selectedCompany.sector }}</span>
+          }
+          @if (selectedCompany.stage) {
+            <span class="panel-chip panel-chip--stage">{{ selectedCompany.stage }}</span>
+          }
+          @if (selectedCompany.isHiring) {
+            <span class="panel-chip panel-chip--hiring">Hiring</span>
+          }
+        </div>
+
+        @if (selectedCompany.description) {
+          <p class="panel-description">{{ selectedCompany.description }}</p>
+        }
+
+        @if (selectedCompany.city) {
+          <p class="panel-location">
+            <mat-icon>location_on</mat-icon>
+            {{ selectedCompany.city }}, UT
+          </p>
+        }
+
+        <div class="panel-actions">
+          <button mat-flat-button (click)="viewProfile()">
+            <div class="btn-content">
+              <mat-icon>open_in_new</mat-icon>
+              <span>View profile</span>
+            </div>
+          </button>
+          @if (selectedCompany.website) {
+            <a mat-stroked-button [href]="selectedCompany.website" target="_blank" rel="noopener noreferrer">Website</a>
+          }
+        </div>
+
+      </div>
+    }
+
+  </ss-side-panel>
+
+</div>
