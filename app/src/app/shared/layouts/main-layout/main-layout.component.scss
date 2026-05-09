@@ -12,13 +12,32 @@
 }
 
 .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-brand-name {
   font-family: 'Fraunces', serif;
   font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
-  text-decoration: none;
   letter-spacing: -0.01em;
-  flex-shrink: 0;
+}
+
+.nav-brand-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  line-height: 1.4;
 }
 
 .nav-links {
@@ -52,6 +71,33 @@
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+}
+
+.view-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.15s;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .nav-user {
