@@ -74,17 +74,6 @@ export const requestCompanyClaim = onCall<
     return { claimId: claimRef.id, autoApproved: true, companyId };
   }
 
-  const existingSnap = await db.collection('claims')
-    .where('companyId', '==', companyId)
-    .where('uid', '==', request.auth.uid)
-    .where('status', 'in', ['pending', 'pending_review'])
-    .limit(1)
-    .get();
-
-  if (!existingSnap.empty) {
-    throw new HttpsError('already-exists', 'You already have a pending claim for this company. Check your email for the verification link.');
-  }
-
   const verificationToken = crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + TOKEN_TTL_HOURS * 60 * 60 * 1000);
 
