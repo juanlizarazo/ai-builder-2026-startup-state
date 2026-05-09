@@ -42,11 +42,24 @@
   color: #818cf8;
 }
 
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .banner-cta {
   background: #ffffff !important;
   color: #0d1526 !important;
-  flex-shrink: 0;
   font-weight: 600 !important;
+  border-radius: 6px !important;
+  font-size: 0.82rem !important;
+}
+
+.banner-map-btn {
+  color: #94a3b8 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
   border-radius: 6px !important;
   font-size: 0.82rem !important;
 }
@@ -331,7 +344,13 @@
     align-items: flex-start;
   }
 
-  .banner-cta {
+  .banner-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .banner-cta,
+  .banner-map-btn {
     width: 100%;
   }
 

@@ -59,12 +59,130 @@
   letter-spacing: 0.05em;
 }
 
-.directory-btn {
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.filter-toggle-btn,
+.resources-btn,
+.directory-btn {
   color: #cbd5e1 !important;
   border-color: rgba(255, 255, 255, 0.15) !important;
   font-size: 0.8rem !important;
   border-radius: 6px !important;
+
+  &.active {
+    color: #a5b4fc !important;
+    border-color: #818cf8 !important;
+    background: rgba(129, 140, 248, 0.12) !important;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .resources-btn {
+    display: none;
+  }
+}
+
+// ── Filter panel ──────────────────────────────────────────────────────────────
+
+.filter-panel {
+  position: absolute;
+  top: 65px;
+  left: 0;
+  right: 0;
+  z-index: 9;
+  background: rgba(8, 14, 26, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  &--inline {
+    align-items: center;
+    margin-top: 2px;
+  }
+}
+
+.filter-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  color: #94a3b8;
+
+  &:hover {
+    border-color: #818cf8;
+    color: #a5b4fc;
+    background: rgba(129, 140, 248, 0.08);
+  }
+
+  &.active {
+    background: rgba(129, 140, 248, 0.15);
+    border-color: #818cf8;
+    color: #c7d2fe;
+    font-weight: 600;
+  }
+}
+
+.hiring-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #94a3b8;
+  }
 }
 
 // ── Loading overlay ───────────────────────────────────────────────────────────
