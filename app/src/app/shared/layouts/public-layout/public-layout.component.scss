@@ -36,8 +36,9 @@
 .admin-btn {
   font-size: 13px !important;
   font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.15) !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
   height: 32px !important;
   line-height: 32px !important;
 
@@ -46,6 +47,11 @@
     width: 16px;
     height: 16px;
     margin-right: 4px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: #ffffff !important;
   }
 }
 
