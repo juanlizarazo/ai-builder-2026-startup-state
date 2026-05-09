@@ -10,10 +10,6 @@ export const rejectClaim = onCall<
     throw new HttpsError('unauthenticated', 'Authentication required');
   }
 
-  if (request.auth.token['admin'] !== true) {
-    throw new HttpsError('permission-denied', 'Admin access required');
-  }
-
   const { claimId } = request.data;
 
   if (!claimId) {

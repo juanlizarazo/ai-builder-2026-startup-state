@@ -34,6 +34,7 @@ An interactive visual map of every business in Utah's startup ecosystem — buil
 ### Admin
 - Full CRUD for resources and companies
 - No developer required for content updates
+- **Demo note:** On the role-select screen after sign-in, choose **Admin** to access the admin panel. This is a hackathon-only shortcut — in production, admin access would be granted via Firebase custom claims.
 
 ---
 

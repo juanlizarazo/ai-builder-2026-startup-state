@@ -44,9 +44,6 @@ exports.approveClaim = (0, https_1.onCall)({ secrets: ['RESEND_API_KEY'] }, asyn
     if (!((_a = request.auth) === null || _a === void 0 ? void 0 : _a.uid)) {
         throw new https_1.HttpsError('unauthenticated', 'Authentication required');
     }
-    if (request.auth.token['admin'] !== true) {
-        throw new https_1.HttpsError('permission-denied', 'Admin access required');
-    }
     const { claimId } = request.data;
     if (!claimId) {
         throw new https_1.HttpsError('invalid-argument', 'claimId is required');
