@@ -1,8 +1,8 @@
 # Startup State
 
-> Built solo by [Juan Lizarazo](https://juanlizarazo.com) for **AI Builder Day** — Utah Governor's Office of Economic Development
+> Built solo by [Juan Lizarazo](https://juanlizarazo.com) of [Mindignite Group](https://mindignitegroup.com) for **AI Builder Day** — Utah Governor's Office of Economic Development
 
-## Live at [startup.juanlizarazo.com](http://startup.juanlizarazo.com/)
+## Live at [startupstate.mindignitegroup.com](https://startupstate.mindignitegroup.com/)
 
 Utah's startup ecosystem has world-class resources — free capital, mentorship, programs for every stage. The problem is findability. Founders working 100-hour weeks don't have time to hunt a government website. **Startup State** fixes that with two tools.
 
@@ -21,7 +21,7 @@ An interactive map of every business in Utah's startup ecosystem. Founders find 
 ## Demo Flow
 
 **As a founder:**
-1. [startup.juanlizarazo.com](http://startup.juanlizarazo.com/) → **Build my blueprint**
+1. [startupstate.mindignitegroup.com](https://startupstate.mindignitegroup.com/) → **Build my blueprint**
 2. Fill out the intake form → get your personalized briefing
 3. Chat with the AI, ask follow-up questions
 4. Email yourself the briefing
